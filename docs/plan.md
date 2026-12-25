@@ -1,0 +1,195 @@
+# Research Agent: Implementation Plan
+
+Read with [spec.md](spec.md) (what to build) and [architecture.md](architecture.md) (how it connects).
+
+**How to use this plan**
+- Do the phases in order. A phase is finished only when its **Test** passes.
+- Tick a box when the task is done.
+- **You** means work only the project owner can do. Everything else is code.
+- The owner makes all git commits. Each phase ends with a suggested commit message.
+- Never put a real key in chat, in code or in git. Keys go in `.env` files and host settings.
+
+## Additions to the spec
+
+Found while planning. Add them to `spec.md` when the related phase is built.
+
+1. **Daily limit and deleting:** if usage is counted from `research_runs`, deleting a report frees a
+   slot. A `usage_events` table records each started report and survives deletion.
+2. **Samples:** `research_runs` needs an `is_sample` flag.
+3. **Script runs:** `research_runs.user_id` is nullable for CLI and evaluation runs, so they do not
+   use one of the 10 user slots. The API never returns them unless `is_sample` is true.
+4. **RLS:** LangGraph checkpoint tables and `alembic_version` also need Row Level Security,
+   otherwise the browser key can read them.
+5. **Evaluation page:** it shows a static JSON file built by the evaluation script. No new API.
+
+## Phase 0: Accounts and keys (You)
+
+- [ ] Supabase: create a project. Keep the URL, publishable key, secret key, database password
+      and the **session pooler** connection string
+- [ ] Groq: API key. Note the limits shown for `gpt-oss-20b` and `gpt-oss-120b`
+- [ ] Google AI Studio: API key. Note the limits for `gemini-3.1-flash-lite`
+- [ ] NVIDIA (build.nvidia.com): API key
+- [ ] Tavily: API key
+- [ ] LangSmith: API key
+- [ ] Render and Vercel: sign in with GitHub
+- [ ] Share the limit numbers (not the keys), to set the global daily cap
+
+Already installed: Python 3.12, uv, Node, pnpm, Docker.
+
+## Phase 1: Skeleton and test deploy
+
+**Task 1 (first):** ignore secrets before any key exists.
+- [ ] `.gitignore`: `.env`, `.env.*` (but not `.env.example`), `.venv/`, `node_modules/`, `dist/`,
+      `__pycache__/`, local data and cache folders
+- [ ] `backend/.env.example` (names only): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
+      `GROQ_API_KEY`, `GOOGLE_API_KEY`, `NVIDIA_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY`,
+      `LANGSMITH_TRACING`, `PLANNER_MODEL`, `WRITER_MODEL`, `VERIFIER_MODEL`, `FALLBACK_MODEL`,
+      `EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS`, `FRONTEND_ORIGIN`, `MAX_USERS`,
+      `DAILY_REPORTS_PER_USER`, `GLOBAL_DAILY_REPORTS`
+- [ ] `frontend/.env.example`: `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+**Skeleton**
+- [ ] `backend/pyproject.toml` (uv), `backend/app/main.py`, `backend/app/config.py`
+- [ ] `GET /health`, plus a temporary `GET /health/deps` that connects to the database and makes
+      one embedding call
+- [ ] `backend/Dockerfile` (non-root, listens on `$PORT`), `backend/.dockerignore`
+- [ ] `frontend/` with Vite, React, TypeScript, Tailwind, shadcn; one page that calls `/health`
+- [ ] On Windows, async psycopg needs the selector event loop. Set it for local runs
+
+**Deploy (You, with guidance)**
+- [ ] Render: web service from `backend/` with Docker; add the environment variables
+- [ ] Vercel: project from `frontend/`; add the `VITE_*` variables
+- [ ] Set `FRONTEND_ORIGIN` on Render to the Vercel address
+
+**Test:** the live Vercel page shows "backend OK". `/health/deps` passes on Render. Then remove
+`/health/deps`.
+
+Commit: `chore: project skeleton and test deploy`
+
+## Phase 2: Database, model clients and baseline
+
+- [ ] `app/database/models.py` for all tables in spec section 8, plus `usage_events`, `is_sample`
+      and nullable `user_id`
+- [ ] `alembic/`: first migration enables `vector`, adds the HNSW and full-text indexes, and turns
+      on RLS. Exclude LangGraph tables from autogenerate
+- [ ] `app/llm/clients.py`: Groq and Gemini through LangChain, chosen by configuration
+- [ ] `app/llm/reliability.py`: retry on rate limit, fallback model, response cache, `llm_calls` log
+- [ ] `app/retrieval/search.py`: Tavily, arXiv, Wikipedia, with cached results
+- [ ] `evals/baseline.py`: one search, one LLM call, cited answer
+- [ ] **You:** run the migration and check the tables in Supabase
+
+**Test:** unit tests for cache and fallback with fake models. `baseline.py` answers one real
+question with links. A repeated run uses the cache.
+
+Commit: `feat: database, model clients and baseline`
+
+## Phase 3: Retrieval
+
+- [ ] `app/retrieval/fetch.py`: fetch and clean pages, with size and time limits and blocking of
+      private addresses, including after redirects
+- [ ] `app/retrieval/chunk.py`, `embed.py` (NVIDIA, batched), `store.py`
+- [ ] `app/retrieval/hybrid.py`: vector and full-text search fused with RRF, filtered by `run_id`
+- [ ] Check the current NVIDIA request format and the embedding size before storing data
+
+**Test:** private and internal addresses are refused (`localhost`, `10.x`, `169.254.x`). RRF order
+is correct on a small fixture. A real question returns relevant chunks.
+
+Commit: `feat: fetching, embeddings and hybrid search`
+
+## Phase 4: Agent graph
+
+- [ ] `app/agent/state.py` and `schemas.py` (Pydantic: `SubQuestion`, `Evidence`, `Claim`, `Report`)
+- [ ] `app/agent/nodes/`: `plan.py`, `research.py`, `gap_check.py`, `write.py`, `conflicts.py`,
+      `finish.py`
+- [ ] `app/agent/graph.py`: parallel researchers, interrupt for approval, Postgres checkpointer
+- [ ] `app/agent/budget.py`: 20 LLM calls, 10 minutes, 2 search rounds
+- [ ] `app/agent/prompts/`: web text is marked as data, never as instructions
+- [ ] `scripts/run_research.py`: ask, approve and print a report in the terminal
+
+**Test:** with fake models, the graph pauses, resumes after approval, resumes after a restart and
+stops at the budget. One real question gives a cited report within the limits.
+
+Commit: `feat: research agent graph`
+
+## Phase 5: Verifier
+
+- [ ] `app/verification/quote.py`: normalised quote match in code
+- [ ] `app/verification/judge.py`: batches of 5 to 8, returns `status` and `reason`
+- [ ] One rewrite, then removal; removed claims are stored
+- [ ] `unverified` when no verifier is available; verifier and writer models must differ
+- [ ] Save quote and surrounding paragraph in `citations`
+
+**Test:** a made-up quote fails without an LLM call. The medical-dataset over-generalisation case is
+`partial`. A quota error gives `unverified`, never `supported`.
+
+Commit: `feat: claim verification`
+
+## Phase 6: Evaluation harness
+
+Built now, so results can be collected over several days.
+
+- [ ] `evals/questions.jsonl`: 30 or more questions in five groups, with expected key points
+- [ ] `evals/injection/`: at least 10 attack pages
+- [ ] `evals/run.py` (resumable) and `evals/metrics.py` (all metrics in spec section 11)
+- [ ] `evals/label.py`: export about 50 claims for hand labelling
+- [ ] **You:** review the questions and key points; label the claims **before** seeing the
+      verifier's answers
+- [ ] Start baseline and agent runs; fix the biggest failures; run again
+
+**Test:** stopping and restarting the run skips finished questions. Metrics are correct on a small
+hand-made fixture.
+
+Commit: `feat: evaluation harness and first results`
+
+## Phase 7: Auth, API and limits
+
+- [ ] `app/auth/`: verify the Supabase token
+- [ ] `app/api/`: all routes in spec section 9
+- [ ] Signup with a database lock, so two requests cannot pass the 10-user limit
+- [ ] Daily limits from `usage_events` (Asia/Kolkata), plus the global cap and a signup rate limit
+- [ ] Background runs, progress stream, resume of unfinished runs at startup
+- [ ] Cleanup of chunks and page text older than 7 days, run at startup and daily
+- [ ] **You:** turn off public signup in Supabase; create your own account first
+
+**Test:** user B gets 404 for user A's run. The 11th signup and 4th report are refused. Deleting a
+report does not free a slot. The browser key reads no table.
+
+Commit: `feat: auth, API and limits`
+
+## Phase 8: Frontend
+
+- [ ] Pages: landing, sample report, signup/login, new research, progress, report, history,
+      evaluation
+- [ ] Sub-question editor, streamed `fetch` for progress, reconnect on drop
+- [ ] Claim panel: quote, context, source, status; note that sources are not proven true
+- [ ] Clear messages for limits, errors and a sleeping server
+
+**Test:** the full flow works in the browser; a report is still there after logout and login; the
+layout works on a phone.
+
+Commit: `feat: web interface`
+
+## Phase 9: Hardening, release and resume
+
+- [ ] Run all injection attacks; record proof
+- [ ] Search the repo and history for secrets
+- [ ] Final deploy; create 2 to 3 sample reports
+- [ ] Final evaluation on the deployed models; build the evaluation page data
+- [ ] `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
+      breaks at 100x traffic", "how to halve the cost"
+- [ ] `CLAUDE.md` is kept up to date
+- [ ] **You:** get someone else to use it; record a 2 to 3 minute demo; write resume lines from
+      measured numbers only
+
+**Test:** every line in spec section 12 is true.
+
+Commit: `docs: results and README`
+
+## Rough schedule (full time)
+
+- Week 1: phases 0 to 3
+- Week 2: phases 4 to 6
+- Week 3: phases 7 to 9
+
+This is an estimate. Free-tier limits can slow evaluation. If time runs short, cut screen polish
+first, not the verifier or the evaluation.
