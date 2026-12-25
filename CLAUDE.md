@@ -34,4 +34,14 @@ and measured results matter.
 - Report only measured numbers.
 
 ## Commands
-Added in Phase 1, when the projects exist: run, test, lint and migration commands.
+Backend (run inside `backend/`):
+- `uv sync`: install
+- `uv run python run_dev.py`: server on http://localhost:8000 (use this on Windows, not `uvicorn`)
+- `uv run pytest`: tests
+- `uv run ruff check .`: lint
+
+Frontend (run inside `frontend/`):
+- `pnpm install`: install
+- `pnpm dev`: app on http://localhost:5173
+- `pnpm build`: type check and build
+- `pnpm lint`: lint

@@ -39,22 +39,22 @@ Already installed: Python 3.12, uv, Node, pnpm, Docker.
 ## Phase 1: Skeleton and test deploy
 
 **Task 1 (first):** ignore secrets before any key exists.
-- [ ] `.gitignore`: `.env`, `.env.*` (but not `.env.example`), `.venv/`, `node_modules/`, `dist/`,
+- [x] `.gitignore`: `.env`, `.env.*` (but not `.env.example`), `.venv/`, `node_modules/`, `dist/`,
       `__pycache__/`, local data and cache folders
-- [ ] `backend/.env.example` (names only): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
+- [x] `backend/.env.example` (names only): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
       `GROQ_API_KEY`, `GOOGLE_API_KEY`, `NVIDIA_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY`,
       `LANGSMITH_TRACING`, `PLANNER_MODEL`, `WRITER_MODEL`, `VERIFIER_MODEL`, `FALLBACK_MODEL`,
       `EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS`, `FRONTEND_ORIGIN`, `MAX_USERS`,
       `DAILY_REPORTS_PER_USER`, `GLOBAL_DAILY_REPORTS`
-- [ ] `frontend/.env.example`: `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+- [x] `frontend/.env.example`: `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
 
 **Skeleton**
-- [ ] `backend/pyproject.toml` (uv), `backend/app/main.py`, `backend/app/config.py`
-- [ ] `GET /health`, plus a temporary `GET /health/deps` that connects to the database and makes
+- [x] `backend/pyproject.toml` (uv), `backend/app/main.py`, `backend/app/config.py`
+- [x] `GET /health`, plus a temporary `GET /health/deps` that connects to the database and makes
       one embedding call
-- [ ] `backend/Dockerfile` (non-root, listens on `$PORT`), `backend/.dockerignore`
-- [ ] `frontend/` with Vite, React, TypeScript, Tailwind, shadcn; one page that calls `/health`
-- [ ] On Windows, async psycopg needs the selector event loop. Set it for local runs
+- [x] `backend/Dockerfile` (non-root, listens on `$PORT`), `backend/.dockerignore`
+- [x] `frontend/` with Vite, React, TypeScript, Tailwind, shadcn; one page that calls `/health`
+- [x] On Windows, async psycopg needs the selector event loop. Set it for local runs
 
 **Deploy (You, with guidance)**
 - [ ] Render: web service from `backend/` with Docker; add the environment variables
