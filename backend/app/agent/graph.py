@@ -1,7 +1,7 @@
 """The research graph:
 
 plan -> approve (waits for the user) -> research (parallel) -> check gaps -> write
-     -> conflicts -> finish
+     -> verify -> conflicts -> finish
 """
 
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -20,6 +20,7 @@ def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver) -> CompiledStateG
     graph.add_node("research", nodes.research)
     graph.add_node("check_gaps", nodes.check_gaps, destinations=("research", "write"))
     graph.add_node("write", nodes.write)
+    graph.add_node("verify", nodes.verify)
     graph.add_node("conflicts", nodes.find_conflicts)
     graph.add_node("finish", nodes.finish)
 
@@ -27,7 +28,8 @@ def build_graph(deps: Deps, checkpointer: BaseCheckpointSaver) -> CompiledStateG
     graph.add_edge("plan", "approve")
     graph.add_conditional_edges("approve", nodes.start_research, ["research"])
     graph.add_edge("research", "check_gaps")
-    graph.add_edge("write", "conflicts")
+    graph.add_edge("write", "verify")
+    graph.add_edge("verify", "conflicts")
     graph.add_edge("conflicts", "finish")
     graph.add_edge("finish", END)
     return graph.compile(checkpointer=checkpointer)

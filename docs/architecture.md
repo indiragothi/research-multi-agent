@@ -138,7 +138,7 @@ backend/app/
 ├── agent/           # graph, nodes, schemas, prompts, checkpoints, service
 ├── llm/             # model clients, fallback, cache
 ├── retrieval/       # search, fetch, chunk, embed, hybrid search
-├── verification/    # quote check, judge
+├── verification/    # quote check, judge, verifier (correct or remove)
 └── database/        # SQLAlchemy models, sessions, cache and call log
 backend/alembic/     # migrations
 backend/scripts/     # run the agent in the terminal

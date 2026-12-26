@@ -31,6 +31,7 @@ from app.retrieval.embed import EmbeddingError
 from app.retrieval.retriever import Passage, Retriever
 from app.retrieval.search import Search, SearchResult
 from app.verification.quote import context_of, find_quote
+from app.verification.verifier import Verifier
 
 logger = logging.getLogger(__name__)
 
@@ -55,6 +56,7 @@ class Nodes:
     def __init__(self, deps: Deps) -> None:
         self.d = deps
         self.s = deps.settings
+        self.verifier = Verifier(deps.settings, deps.llm, deps.runs)
 
     async def plan(self, state: State) -> State:
         tell("Planning sub-questions")
@@ -187,6 +189,22 @@ class Nodes:
         )
         return {"title": result.output.title, "claims": cited_claims(result.output, evidence)}
 
+    async def verify(self, state: State) -> State:
+        await self.d.runs.set_status(state["run_id"], RunStatus.VERIFYING)
+        if not state["claims"]:
+            return {"first_check": {}}
+        tell(f"Checking {len(state['claims'])} claims against their sources")
+        result = await self.verifier.verify(
+            state["run_id"], state["claims"], self._seconds_left(state["started_at"])
+        )
+        removed = sum(claim.removed for claim in result.claims)
+        tell(f"{len(result.claims) - removed} claims stay in the report")
+        return {
+            "claims": result.claims,
+            "first_check": result.first_check,
+            "limits_hit": result.limits_hit,
+        }
+
     async def find_conflicts(self, state: State) -> State:
         evidence = select_evidence(state.get("evidence", []))
         if len({item.url for item in evidence}) < 2:
@@ -215,7 +233,7 @@ class Nodes:
         await self.d.runs.save_result(
             state["run_id"],
             state["claims"],
-            report={"title": state["title"]},
+            report={"title": state["title"], "first_check": state["first_check"]},
             disagreements={"items": state["disagreements"]},
             thin_evidence={"sub_questions": thin},
             limits_hit={"items": limits},

@@ -95,6 +95,7 @@ class State(TypedDict, total=False):
     limits_hit: Annotated[list[str], operator.add]
     title: str
     claims: list[Claim]
+    first_check: dict[str, int]
     disagreements: list[dict]
     thin_evidence: list[int]
 

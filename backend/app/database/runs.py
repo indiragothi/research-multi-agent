@@ -7,7 +7,15 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.agent.schemas import Claim as ReportClaim
-from app.database.models import Citation, Claim, LlmCall, ResearchRun, RunStatus, SubQuestion
+from app.database.models import (
+    Citation,
+    Claim,
+    LlmCall,
+    ResearchRun,
+    RunStatus,
+    Source,
+    SubQuestion,
+)
 
 
 class RunRepository:
@@ -29,6 +37,11 @@ class RunRepository:
         query = select(func.count()).select_from(LlmCall).where(LlmCall.run_id == run_id)
         async with self._sessions() as session:
             return await session.scalar(query)
+
+    async def source_texts(self, source_ids: set[uuid.UUID]) -> dict[uuid.UUID, str]:
+        query = select(Source.id, Source.text).where(Source.id.in_(source_ids))
+        async with self._sessions() as session:
+            return {row.id: row.text or "" for row in await session.execute(query)}
 
     async def save_sub_questions(self, run_id: uuid.UUID, texts: list[str]) -> None:
         async with self._sessions.begin() as session:

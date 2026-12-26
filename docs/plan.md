@@ -116,14 +116,19 @@ Commit: `feat: research agent graph`
 
 ## Phase 5: Verifier
 
-- [ ] Run the quote check again on every claim before the judge (`app/verification/quote.py` exists)
-- [ ] `app/verification/judge.py`: batches of 5 to 8, returns `status` and `reason`
-- [ ] One rewrite, then removal; removed claims are stored
-- [ ] `unverified` when no verifier is available; verifier and writer models must differ
-- [ ] Save quote and surrounding paragraph in `citations`
+- [x] `app/verification/judge.py`: batches of 6, returns `status` and `reason`
+- [x] `app/verification/verifier.py`: quote check on every claim, judge, one rewrite, then removal.
+      The first version of a failed claim is stored as removed, with its reason
+- [x] `unverified` when no verifier is available; the app does not start if the verifier could be
+      the same model as the writer
+- [x] Quote and surrounding paragraph are saved in `citations`
+- [x] `evals/check_judge.py`: 14 small cases with known answers
 
 **Test:** a made-up quote fails without an LLM call. The medical-dataset over-generalisation case is
 `partial`. A quota error gives `unverified`, never `supported`.
+
+Checked on 2026-12-26: 12 of 14 small cases correct, and both mistakes were too strict. In a real
+report with 4 of 14 claims changed on purpose, all 4 were caught and corrected.
 
 Commit: `feat: claim verification`
 

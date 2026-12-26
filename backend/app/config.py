@@ -2,8 +2,9 @@
 
 import os
 from functools import lru_cache
+from typing import Self
 
-from pydantic import SecretStr
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -44,7 +45,8 @@ class Settings(BaseSettings):
     max_chunks_per_report: int = 60
     max_search_rounds: int = 2
     max_llm_calls: int = 20
-    calls_reserved_for_writing: int = 7
+    # write 1, verify 4, rewrite 1, verify again 2, conflicts 1
+    calls_reserved_for_writing: int = 9
     max_run_seconds: float = 600
     seconds_reserved_for_writing: float = 180
 
@@ -52,6 +54,13 @@ class Settings(BaseSettings):
     langsmith_tracing: bool = False
     langsmith_api_key: SecretStr | None = None
     langsmith_project: str = "research-agent"
+
+    @model_validator(mode="after")
+    def verifier_is_independent(self) -> Self:
+        writers = {self.writer_model, self.fallback_model}
+        if writers & {self.verifier_model, self.verifier_fallback_model}:
+            raise ValueError("a model must not check claims that it may have written")
+        return self
 
 
 def configure_tracing(settings: Settings) -> None:

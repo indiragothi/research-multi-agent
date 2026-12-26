@@ -5,7 +5,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from app.agent.checkpoints import serializer
 from app.agent.nodes import CALL_LIMIT, Deps, mix_providers, select_evidence
-from app.agent.schemas import Disagreements, Draft, Evidence, Extraction, Plan
+from app.agent.schemas import Evidence
 from app.agent.service import ResearchService
 from app.config import Settings
 from app.database.models import RunStatus
@@ -47,6 +47,9 @@ class World:
         self.steps: list[str] = []
         self.places = 0
         self.result = None
+        self.page = f"Intro. {FACT} More."
+        self.verdicts: list = []
+        self.rewrite = "In one test, RAG halved wrong answers."
 
     # runs
     async def create(self, question, user_id=None):
@@ -57,6 +60,9 @@ class World:
 
     async def llm_calls_used(self, run_id):
         return self.calls_used
+
+    async def source_texts(self, source_ids):
+        return dict.fromkeys(source_ids, self.page)
 
     async def save_sub_questions(self, run_id, texts):
         self.approved = texts
@@ -84,11 +90,17 @@ class World:
             question = user.split("\n")[0].removeprefix("Sub-question: ")
             answers = self.extractions.get(question)
             answer = answers.pop(0) if answers else GOOD
+        elif step == "verify":
+            self.checked_by = models
+            answer = self.verdicts.pop(0) if self.verdicts else "supported"
+            if isinstance(answer, str):
+                answer = {"verdicts": [{"claim": 1, "reason": "why", "status": answer}]}
+        elif step == "rewrite":
+            answer = {"rewrites": [{"claim": 1, "text": self.rewrite}]}
         else:
             answer = {"plan": PLAN, "write": DRAFT, "conflicts": {"items": []}}[step]
         if isinstance(answer, Exception):
             raise answer
-        assert schema in (Plan, Extraction, Draft, Disagreements)
         return LlmResult(schema.model_validate(answer), models[0], cached=False)
 
     def service(self, checkpointer) -> ResearchService:
@@ -138,7 +150,7 @@ async def test_claims_without_real_evidence_are_dropped(saver) -> None:
     await research(world, saver, ALL)
     [claim] = world.result["claims"]
     assert claim.evidence[0].quote == FACT
-    assert claim.status == "unverified"
+    assert claim.status == "supported"
 
 
 async def test_invented_quote_is_dropped_and_starts_a_second_round(saver) -> None:
@@ -150,7 +162,7 @@ async def test_invented_quote_is_dropped_and_starts_a_second_round(saver) -> Non
 
 
 async def test_no_second_round_without_calls_left(saver) -> None:
-    world = World({"Question 2?": [INVENTED]}, calls_used=13)
+    world = World({"Question 2?": [INVENTED]}, calls_used=11)
     await research(world, saver, ALL)
     assert world.steps.count("extract") == 3
     assert world.result["limits_hit"] == {"items": [CALL_LIMIT]}

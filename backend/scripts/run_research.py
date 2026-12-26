@@ -27,10 +27,10 @@ def show(state: State) -> None:
     headings = [state["question"], *(item.text for item in state["sub_questions"])]
     for position, heading in enumerate(headings):
         print(f"\n## {heading}")
-        claims = [claim for claim in state["claims"] if claim.sub_question == position]
+        claims = [c for c in state["claims"] if c.sub_question == position and not c.removed]
         for claim in claims:
             marks = {numbers.setdefault(item.url, len(numbers) + 1) for item in claim.evidence}
-            print(f"- {claim.text} {sorted(marks)}")
+            print(f"- {claim.text} {sorted(marks)} ({claim.status})")
             for item in claim.evidence:
                 print(f'    "{item.quote}"')
         if not claims:
@@ -44,6 +44,11 @@ def show(state: State) -> None:
             print(f"    {position['view']} ({', '.join(s['url'] for s in position['sources'])})")
     if not state["disagreements"]:
         print("- No disagreement found.")
+    print("\n## Checker")
+    print("First check:", state["first_check"])
+    for claim in state["claims"]:
+        if claim.removed:
+            print(f"- removed ({claim.status}): {claim.text}\n    why: {claim.reason}")
     print("\n## Sources")
     for url, number in numbers.items():
         print(f"[{number}] {url}")

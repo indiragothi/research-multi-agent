@@ -42,6 +42,7 @@ Backend (run inside `backend/`):
 - `uv run alembic upgrade head`: apply migrations
 - `uv run alembic revision --autogenerate -m "..."`: new migration; review it before applying
 - `uv run python -m scripts.run_research "question" [--yes]`: full report (uses API quota)
+- `uv run python -m evals.check_judge`: run after changing the verifier's model or prompt
 - `uv run python -m evals.baseline "question"`: baseline answer (uses API quota)
 
 Frontend (run inside `frontend/`):
