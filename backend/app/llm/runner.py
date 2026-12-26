@@ -4,7 +4,6 @@ import asyncio
 import hashlib
 import json
 import logging
-import re
 import time
 import uuid
 from collections.abc import Awaitable, Callable
@@ -18,6 +17,7 @@ from pydantic import BaseModel
 from app.config import Settings
 from app.database.store import CallRecord, Store
 from app.llm.clients import is_gemini, structured_model
+from app.retry import is_daily_limit, retry_seconds
 
 logger = logging.getLogger(__name__)
 
@@ -140,7 +140,7 @@ def wait_before_retry(error: Exception, attempt: int) -> float | None:
     message = str(error)
     if isinstance(error, ModelRateLimitError | groq.RateLimitError):
         # The daily limit does not come back soon, so go to the fallback model.
-        if re.search(r"per ?day|\(TPD\)|\(RPD\)", message, re.IGNORECASE):
+        if is_daily_limit(message):
             return None
         return retry_seconds(message) or 10 * attempt
     if isinstance(error, InvalidOutputError):
@@ -152,13 +152,3 @@ def wait_before_retry(error: Exception, attempt: int) -> float | None:
     if isinstance(error, ModelError):
         return 2**attempt if error.is_retryable else None
     return 2**attempt  # connection problems and timeouts
-
-
-def retry_seconds(message: str) -> float | None:
-    """Read "retry in 58.1s" (Gemini) or "try again in 1m2.5s" (Groq), plus one second."""
-    found = re.search(r"(?:retry|try again) in (?:(\d+)m)?([\d.]+)(ms|s)", message)
-    if found is None:
-        return None
-    minutes, amount, unit = found.groups()
-    seconds = float(amount.rstrip(".")) / (1000 if unit == "ms" else 1)
-    return int(minutes or 0) * 60 + seconds + 1

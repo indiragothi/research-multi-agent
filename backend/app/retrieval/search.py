@@ -14,16 +14,18 @@ from pydantic import BaseModel
 
 from app.config import Settings
 from app.database.store import Store
+from app.retrieval.words import keywords
 
 logger = logging.getLogger(__name__)
 
 HEADERS = {"User-Agent": "research-agent/0.1"}
 ATOM = "{http://www.w3.org/2005/Atom}"
-STOP_WORDS = set(
-    "a an and are as at be by can do does for from how in is it of on or than that the this to "
-    "was what when where which who why will with".split()
-)
 ARXIV_PAUSE_SECONDS = 3  # arXiv asks for at most one request every three seconds
+
+
+def wikipedia_headers(settings: Settings) -> dict[str, str]:
+    """Wikipedia refuses automated clients that give no contact address."""
+    return {"User-Agent": f"research-agent/0.1 ({settings.wikipedia_contact})"}
 
 
 def describe(error: BaseException) -> str:
@@ -111,8 +113,7 @@ class Search:
         ]
 
     async def _arxiv(self, query: str, limit: int) -> list[SearchResult]:
-        words = [word for word in re.findall(r"[\w-]+", query.lower()) if word not in STOP_WORDS]
-        terms = [f"all:{word}" for word in words[:8]]
+        terms = [f"all:{word}" for word in keywords(query)[:8]]
         # Papers that contain every word are the best match. Any word is the second choice.
         return await self._arxiv_query(" AND ".join(terms), limit) or await self._arxiv_query(
             " OR ".join(terms), limit
@@ -145,8 +146,7 @@ class Search:
     async def _wikipedia(self, query: str, limit: int) -> list[SearchResult]:
         response = await self._client.get(
             "https://en.wikipedia.org/w/api.php",
-            # Wikipedia refuses automated clients that give no contact address.
-            headers={"User-Agent": f"research-agent/0.1 ({self._settings.wikipedia_contact})"},
+            headers=wikipedia_headers(self._settings),
             params={
                 "action": "query",
                 "list": "search",

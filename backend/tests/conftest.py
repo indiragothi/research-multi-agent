@@ -1,3 +1,4 @@
+import socket
 from typing import Any
 
 import pytest
@@ -30,3 +31,10 @@ def store() -> MemoryStore:
 @pytest.fixture
 def anyio_backend() -> str:
     return "asyncio"
+
+
+@pytest.fixture
+def unused_tcp_port() -> int:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]

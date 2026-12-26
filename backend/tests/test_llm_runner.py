@@ -6,7 +6,8 @@ from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel
 
 from app.config import Settings
-from app.llm.runner import LlmError, LlmRunner, retry_seconds
+from app.llm.runner import LlmError, LlmRunner
+from app.retry import retry_seconds
 
 pytestmark = pytest.mark.anyio
 
