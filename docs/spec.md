@@ -63,7 +63,7 @@ Screens: landing, sample report, signup/login, new research, progress, report, h
 
 - Frontend: React, Vite, TypeScript, Tailwind, shadcn. Hosted on Vercel.
 - Backend: Python 3.12, FastAPI, Pydantic, managed with uv. Docker on Render.
-- Agent: LangGraph for the flow, LangChain for models, tools and text splitting.
+- Agent: LangGraph for the flow, LangChain for models and text splitting.
 - Database: Supabase Postgres with pgvector and full-text search.
 - Migrations: SQLAlchemy models and Alembic.
 - Auth: Supabase Auth (email and password).
@@ -121,14 +121,15 @@ states this.
 ## 8. Data model
 
 - `profiles`: id (same as Supabase Auth user), email, created_at
-- `research_runs`: id, user_id, question, status, report, disagreements, thin_evidence,
-  limits_hit, duration, tokens, estimated_cost, error, created_at
+- `research_runs`: id, user_id (empty for script runs), question, status, is_sample, report, disagreements, thin_evidence,
+  limits_hit, duration, tokens, estimated_cost, error, created_at, finished_at
 - `sub_questions`: id, run_id, text, position
 - `sources`: id, run_id, url, title, type, fetched_at, text
 - `chunks`: id, source_id, run_id, text, embedding, search_vector
 - `claims`: id, run_id, sub_question_id, text, status, reason, position, removed
 - `citations`: id, claim_id, source_id, quote, context (the surrounding paragraph)
 - `llm_calls`: id, run_id, step, model, tokens_in, tokens_out, latency
+- `usage_events`: id, user_id, run_id, created_at (daily limits; survives deleting a run)
 - `response_cache`: key, value, created_at
 - LangGraph checkpoint tables: created by LangGraph, excluded from Alembic
 

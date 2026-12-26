@@ -139,7 +139,7 @@ backend/app/
 ├── llm/             # model clients, fallback, cache
 ├── retrieval/       # search, fetch, chunk, embed, hybrid search
 ├── verification/    # quote check, judge
-└── database/        # SQLAlchemy models and queries
+└── database/        # SQLAlchemy models, sessions, cache and call log
 backend/alembic/     # migrations
 backend/evals/       # test set, baseline, metrics
 backend/tests/

@@ -66,15 +66,16 @@ Commit: `chore: project skeleton`
 
 ## Phase 2: Database, model clients and baseline
 
-- [ ] `app/database/models.py` for all tables in spec section 8, plus `usage_events`, `is_sample`
+- [x] `app/database/models.py` for all tables in spec section 8, plus `usage_events`, `is_sample`
       and nullable `user_id`
-- [ ] `alembic/`: first migration enables `vector`, adds the HNSW and full-text indexes, and turns
-      on RLS. Exclude LangGraph tables from autogenerate
-- [ ] `app/llm/clients.py`: Groq and Gemini through LangChain, chosen by configuration
-- [ ] `app/llm/reliability.py`: retry on rate limit, fallback model, response cache, `llm_calls` log
-- [ ] `app/retrieval/search.py`: Tavily, arXiv, Wikipedia, with cached results
-- [ ] `evals/baseline.py`: one search, one LLM call, cited answer
-- [ ] **You:** run the migration and check the tables in Supabase
+- [x] `alembic/`: first migration enables `vector` and turns on RLS. No vector index: each search
+      covers one run with at most 60 chunks, so exact search is fast and more accurate. Exclude LangGraph tables from autogenerate
+- [x] `app/llm/clients.py`: Groq and Gemini through LangChain, chosen by configuration
+- [x] `app/llm/runner.py`: retry on rate limit, fallback model, response cache, `llm_calls` log
+- [x] `app/retrieval/search.py`: Tavily, arXiv, Wikipedia, with cached results
+- [x] `evals/baseline.py`: one search, one LLM call, cited answer
+- [x] Run the migration (done 2026-12-26, 10 tables)
+- [ ] **You:** look at the tables in Supabase; set `WIKIPEDIA_CONTACT` to turn on Wikipedia search
 
 **Test:** unit tests for cache and fallback with fake models. `baseline.py` answers one real
 question with links. A repeated run uses the cache.

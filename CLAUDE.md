@@ -39,6 +39,9 @@ Backend (run inside `backend/`):
 - `uv run python run_dev.py`: server on http://localhost:8000 (use this on Windows, not `uvicorn`)
 - `uv run pytest`: tests
 - `uv run ruff check .`: lint
+- `uv run alembic upgrade head`: apply migrations
+- `uv run alembic revision --autogenerate -m "..."`: new migration; review it before applying
+- `uv run python -m evals.baseline "question"`: baseline answer (uses API quota)
 
 Frontend (run inside `frontend/`):
 - `pnpm install`: install
