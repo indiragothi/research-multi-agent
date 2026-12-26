@@ -37,7 +37,8 @@ All values are configuration (environment variables), not hard-coded.
 
 - Users: 10 in total. Signup is open until the limit is reached.
 - Reports: 3 per user per day (day boundary: Asia/Kolkata). Failed runs do not count.
-- Global daily report cap: set after checking the real Groq and Gemini account limits.
+- Global daily report cap: 8, to be adjusted after measuring real reports.
+- Groq requests stay under 7,000 tokens, prompt and output together (free limit: 8,000 per minute).
 - Question length: 10 to 500 characters.
 - Sub-questions: 3 to 5. Sources per sub-question: up to 4.
 - Embedded chunks: 60 per report, chosen by keyword match. The free tier allows 100 texts per
@@ -68,9 +69,11 @@ Screens: landing, sample report, signup/login, new research, progress, report, h
 - Auth: Supabase Auth (email and password).
 - Search: Tavily, arXiv, Wikipedia.
 - Embeddings: Gemini gemini-embedding-2 (1024 dimensions).
-- Planner and evidence extraction: Groq gpt-oss-20b.
+- Planner: Groq gpt-oss-20b.
+- Evidence extraction: Gemini gemini-3.5-flash-lite.
 - Writer: Groq gpt-oss-120b.
-- Verifier: Gemini gemini-3.1-flash-lite.
+- Verifier: Gemini gemini-3.1-flash-lite. Fallback: gemini-3.5-flash-lite.
+- Fallback for planner, extraction and writer: Groq qwen/qwen3.8-27b.
 - Tracing: LangSmith.
 - Optional, local development only: Ollama.
 
@@ -202,10 +205,11 @@ does not use user report limits. Only measured numbers are published.
 
 ## 13. Risks and open items
 
-- Free-tier limits are unconfirmed and public reports of them disagree. Check them in the Groq
-  console and Google AI Studio before the build.
+- Free-tier limits can change. Checked by the owner on 2026-12-26, per model: Groq 10 requests per
+  minute, 100 per day, 8K tokens per minute, 200K per day; Gemini Flash-Lite 500 requests per day;
+  gemini-embedding-2 100 texts per minute, 1,000 per day, 30K tokens per minute.
 - Render free instances sleep when idle, and a restart interrupts a running report.
 - A Supabase free project can pause after a period of inactivity, and storage is limited.
 - Use the Supabase session pooler or a direct connection, not the transaction pooler. Check that
   Render can reach the one chosen.
-- Deploy a small test version in the first phase to find hosting problems early.
+- The first deploy happens in the last phase, so hosting problems will show up late. Leave time for them.

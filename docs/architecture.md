@@ -24,8 +24,8 @@ flowchart LR
     end
 
     subgraph llm["Model APIs"]
-        groq["Groq<br/>planner, evidence, writer"]
-        gemini["Gemini<br/>verifier, embeddings"]
+        groq["Groq<br/>planner, writer"]
+        gemini["Gemini<br/>evidence, verifier, embeddings"]
     end
 
     sources["Tavily, arXiv,<br/>Wikipedia, web pages"]
@@ -88,7 +88,7 @@ flowchart LR
     sq --> embed2["Embed sub-question<br/>(Gemini)"]
     embed2 --> hybrid["Hybrid search<br/>vector + full-text, RRF"]
     store --> hybrid
-    hybrid --> extract["Extract quotes<br/>(Groq)"]
+    hybrid --> extract["Extract quotes<br/>(Gemini)"]
     extract --> evidence["Evidence list"]
 ```
 

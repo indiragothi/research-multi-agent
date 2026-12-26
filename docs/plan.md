@@ -26,24 +26,25 @@ Found while planning. Add them to `spec.md` when the related phase is built.
 
 - [ ] Supabase: create a project. Keep the URL, publishable key, secret key, database password
       and the **session pooler** connection string
-- [ ] Groq: API key. Note the limits shown for `gpt-oss-20b` and `gpt-oss-120b`
-- [ ] Google AI Studio: API key. Note the limits for `gemini-3.1-flash-lite`
+- [x] Groq: API key. Note the limits shown for `gpt-oss-20b` and `gpt-oss-120b`
+- [x] Google AI Studio: API key. Note the limits for `gemini-3.1-flash-lite`
       and `gemini-embedding-2`
-- [ ] Tavily: API key
+- [x] Tavily: API key
 - [ ] LangSmith: API key
 - [ ] Render and Vercel: sign in with GitHub
-- [ ] Share the limit numbers (not the keys), to set the global daily cap
+- [x] Share the limit numbers (not the keys), to set the global daily cap
 
 Already installed: Python 3.12, uv, Node, pnpm, Docker.
 
-## Phase 1: Skeleton and test deploy
+## Phase 1: Skeleton
 
 **Task 1 (first):** ignore secrets before any key exists.
 - [x] `.gitignore`: `.env`, `.env.*` (but not `.env.example`), `.venv/`, `node_modules/`, `dist/`,
       `__pycache__/`, local data and cache folders
 - [x] `backend/.env.example` (names only): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
       `GROQ_API_KEY`, `GOOGLE_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY`,
-      `LANGSMITH_TRACING`, `PLANNER_MODEL`, `WRITER_MODEL`, `VERIFIER_MODEL`, `FALLBACK_MODEL`,
+      `LANGSMITH_TRACING`, `PLANNER_MODEL`, `EXTRACTOR_MODEL`, `WRITER_MODEL`, `VERIFIER_MODEL`,
+      `FALLBACK_MODEL`, `VERIFIER_FALLBACK_MODEL`,
       `EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS`, `FRONTEND_ORIGIN`, `MAX_USERS`,
       `DAILY_REPORTS_PER_USER`, `GLOBAL_DAILY_REPORTS`
 - [x] `frontend/.env.example`: `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
@@ -56,15 +57,12 @@ Already installed: Python 3.12, uv, Node, pnpm, Docker.
 - [x] `frontend/` with Vite, React, TypeScript, Tailwind, shadcn; one page that calls `/health`
 - [x] On Windows, async psycopg needs the selector event loop. Set it for local runs
 
-**Deploy (You, with guidance)**
-- [ ] Render: web service from `backend/` with Docker; add the environment variables
-- [ ] Vercel: project from `frontend/`; add the `VITE_*` variables
-- [ ] Set `FRONTEND_ORIGIN` on Render to the Vercel address
+**Test:** `/health/deps` returns `ok` for the database and the embedding call on the laptop.
+Passed on 2026-12-26.
 
-**Test:** the live Vercel page shows "backend OK". `/health/deps` passes on Render. Then remove
-`/health/deps`.
+The first deploy was moved to Phase 9 by the owner's decision.
 
-Commit: `chore: project skeleton and test deploy`
+Commit: `chore: project skeleton`
 
 ## Phase 2: Database, model clients and baseline
 
@@ -174,7 +172,11 @@ Commit: `feat: web interface`
 
 - [ ] Run all injection attacks; record proof
 - [ ] Search the repo and history for secrets
-- [ ] Final deploy; create 2 to 3 sample reports
+- [ ] **You:** Render web service from `backend/` with Docker; add the environment variables
+- [ ] **You:** Vercel project from `frontend/`; add the `VITE_*` variables
+- [ ] Set `FRONTEND_ORIGIN` on Render to the Vercel address
+- [ ] Check `/health/deps` on Render, then remove it
+- [ ] Create 2 to 3 sample reports on the live app
 - [ ] Final evaluation on the deployed models; build the evaluation page data
 - [ ] `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
       breaks at 100x traffic", "how to halve the cost"

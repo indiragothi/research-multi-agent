@@ -19,7 +19,7 @@ and measured results matter.
 - `backend/`: Python 3.12, uv, FastAPI, Pydantic, LangGraph, LangChain, SQLAlchemy, Alembic
 - `frontend/`: React, Vite, TypeScript, Tailwind, shadcn, pnpm
 - Supabase (Auth, Postgres, pgvector); Render for the backend, Vercel for the frontend
-- Groq (planner, writer), Gemini (verifier, embeddings); Tavily, arXiv, Wikipedia
+- Groq (planner, writer), Gemini (evidence extraction, verifier, embeddings); Tavily, arXiv, Wikipedia
 - Do not add Pydantic AI. LangGraph does the orchestration.
 
 ## Rules
