@@ -40,6 +40,8 @@ All values are configuration (environment variables), not hard-coded.
 - Global daily report cap: set after checking the real Groq and Gemini account limits.
 - Question length: 10 to 500 characters.
 - Sub-questions: 3 to 5. Sources per sub-question: up to 4.
+- Embedded chunks: 60 per report, chosen by keyword match. The free tier allows 100 texts per
+  minute and counts every text in a batch (measured 2026-12-26).
 - Search rounds: 2 at most. Claim rewrites: 1 per claim.
 - Per report: 20 LLM calls and 10 minutes at most (waiting for approval is not counted).
   On hitting a limit, the report is finished with the evidence collected and says so.
@@ -65,7 +67,7 @@ Screens: landing, sample report, signup/login, new research, progress, report, h
 - Migrations: SQLAlchemy models and Alembic.
 - Auth: Supabase Auth (email and password).
 - Search: Tavily, arXiv, Wikipedia.
-- Embeddings: NVIDIA nemotron-3.5-embed-1b (1024 dimensions).
+- Embeddings: Gemini gemini-embedding-2 (1024 dimensions).
 - Planner and evidence extraction: Groq gpt-oss-20b.
 - Writer: Groq gpt-oss-120b.
 - Verifier: Gemini gemini-3.1-flash-lite.
@@ -78,7 +80,8 @@ Model names are configuration. Pydantic AI is not used; LangGraph does the orche
 
 1. **Plan:** turn the question into 3 to 5 sub-questions.
 2. **Approve:** pause (LangGraph interrupt) until the user approves.
-3. **Research (parallel, one per sub-question):** search, fetch pages, clean text, chunk, embed, store.
+3. **Research (parallel, one per sub-question):** search, fetch pages, clean text, chunk,
+   keep the best chunks by keyword match, embed, store.
 4. **Retrieve:** hybrid search (vector and full-text, fused with RRF), limited to this run.
 5. **Extract evidence:** quote, source and the point it supports.
 6. **Gap check:** if evidence is thin, run one more search round.

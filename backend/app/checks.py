@@ -25,21 +25,20 @@ async def check_database(settings: Settings) -> str:
 
 
 async def check_embedding(settings: Settings) -> str:
-    if settings.nvidia_api_key is None:
-        return "NVIDIA_API_KEY is not set"
+    if settings.google_api_key is None:
+        return "GOOGLE_API_KEY is not set"
     try:
         async with httpx.AsyncClient(timeout=30) as client:
             response = await client.post(
-                f"{settings.nvidia_base_url}/embeddings",
-                headers={"Authorization": f"Bearer {settings.nvidia_api_key.get_secret_value()}"},
+                f"{settings.gemini_base_url}/models/{settings.embedding_model}:embedContent",
+                headers={"x-goog-api-key": settings.google_api_key.get_secret_value()},
                 json={
-                    "model": settings.embedding_model,
-                    "input": ["hello world"],
-                    "encoding_format": "float",
+                    "content": {"parts": [{"text": "hello world"}]},
+                    "outputDimensionality": settings.embedding_dimensions,
                 },
             )
         response.raise_for_status()
-        size = len(response.json()["data"][0]["embedding"])
+        size = len(response.json()["embedding"]["values"])
     except httpx.HTTPStatusError as error:
         logger.error("embedding check failed: %s", error.response.text[:500])
         return f"failed: HTTP {error.response.status_code}"

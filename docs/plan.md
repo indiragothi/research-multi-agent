@@ -28,7 +28,7 @@ Found while planning. Add them to `spec.md` when the related phase is built.
       and the **session pooler** connection string
 - [ ] Groq: API key. Note the limits shown for `gpt-oss-20b` and `gpt-oss-120b`
 - [ ] Google AI Studio: API key. Note the limits for `gemini-3.1-flash-lite`
-- [ ] NVIDIA (build.nvidia.com): API key
+      and `gemini-embedding-2`
 - [ ] Tavily: API key
 - [ ] LangSmith: API key
 - [ ] Render and Vercel: sign in with GitHub
@@ -42,7 +42,7 @@ Already installed: Python 3.12, uv, Node, pnpm, Docker.
 - [x] `.gitignore`: `.env`, `.env.*` (but not `.env.example`), `.venv/`, `node_modules/`, `dist/`,
       `__pycache__/`, local data and cache folders
 - [x] `backend/.env.example` (names only): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
-      `GROQ_API_KEY`, `GOOGLE_API_KEY`, `NVIDIA_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY`,
+      `GROQ_API_KEY`, `GOOGLE_API_KEY`, `TAVILY_API_KEY`, `LANGSMITH_API_KEY`,
       `LANGSMITH_TRACING`, `PLANNER_MODEL`, `WRITER_MODEL`, `VERIFIER_MODEL`, `FALLBACK_MODEL`,
       `EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS`, `FRONTEND_ORIGIN`, `MAX_USERS`,
       `DAILY_REPORTS_PER_USER`, `GLOBAL_DAILY_REPORTS`
@@ -87,12 +87,13 @@ Commit: `feat: database, model clients and baseline`
 
 - [ ] `app/retrieval/fetch.py`: fetch and clean pages, with size and time limits and blocking of
       private addresses, including after redirects
-- [ ] `app/retrieval/chunk.py`, `embed.py` (NVIDIA, batched), `store.py`
+- [ ] `app/retrieval/chunk.py`, `embed.py` (Gemini, batched, waits on rate limits), `store.py`
+- [ ] `app/retrieval/preselect.py`: keyword match keeps at most 60 chunks per report for embedding
 - [ ] `app/retrieval/hybrid.py`: vector and full-text search fused with RRF, filtered by `run_id`
-- [ ] Check the current NVIDIA request format and the embedding size before storing data
+- [ ] Check how `gemini-embedding-2` expects queries and documents to be marked before storing data
 
 **Test:** private and internal addresses are refused (`localhost`, `10.x`, `169.254.x`). RRF order
-is correct on a small fixture. A real question returns relevant chunks.
+is correct on a small fixture. No report embeds more than 60 chunks. A real question returns relevant chunks.
 
 Commit: `feat: fetching, embeddings and hybrid search`
 

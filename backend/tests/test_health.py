@@ -14,7 +14,7 @@ def test_health() -> None:
 
 def test_deps_without_keys_reports_what_is_missing() -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(
-        _env_file=None, database_url=None, nvidia_api_key=None
+        _env_file=None, database_url=None, google_api_key=None
     )
     try:
         response = client.get("/health/deps")
@@ -23,5 +23,5 @@ def test_deps_without_keys_reports_what_is_missing() -> None:
     assert response.status_code == 503
     assert response.json() == {
         "database": "DATABASE_URL is not set",
-        "embedding": "NVIDIA_API_KEY is not set",
+        "embedding": "GOOGLE_API_KEY is not set",
     }

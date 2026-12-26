@@ -25,8 +25,7 @@ flowchart LR
 
     subgraph llm["Model APIs"]
         groq["Groq<br/>planner, evidence, writer"]
-        gemini["Gemini<br/>verifier"]
-        nvidia["NVIDIA<br/>embeddings"]
+        gemini["Gemini<br/>verifier, embeddings"]
     end
 
     sources["Tavily, arXiv,<br/>Wikipedia, web pages"]
@@ -44,7 +43,6 @@ flowchart LR
     agent -- "search and fetch" --> sources
     agent --> groq
     agent --> gemini
-    agent --> nvidia
     agent -. "traces" .-> smith
 ```
 
@@ -84,9 +82,10 @@ flowchart LR
     sq["Sub-question"] --> search["Search"]
     search --> fetch["Fetch and clean pages"]
     fetch --> chunk["Split into chunks"]
-    chunk --> embed1["Embed chunks<br/>(NVIDIA)"]
+    chunk --> pick["Keyword match picks<br/>the best chunks"]
+    pick --> embed1["Embed chunks<br/>(Gemini)"]
     embed1 --> store[("chunks table")]
-    sq --> embed2["Embed sub-question<br/>(NVIDIA)"]
+    sq --> embed2["Embed sub-question<br/>(Gemini)"]
     embed2 --> hybrid["Hybrid search<br/>vector + full-text, RRF"]
     store --> hybrid
     hybrid --> extract["Extract quotes<br/>(Groq)"]
@@ -94,6 +93,7 @@ flowchart LR
 ```
 
 Embeddings are used in two places: when chunks are stored, and when a sub-question is searched.
+The keyword step keeps each report within 60 embedded chunks, because the free tier counts every text.
 
 ## Request flow
 
