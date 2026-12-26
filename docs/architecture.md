@@ -135,12 +135,13 @@ backend/app/
 ├── config.py        # settings and limits
 ├── api/             # routes: auth, runs, samples, health
 ├── auth/            # token check
-├── agent/           # graph, state, nodes, prompts
+├── agent/           # graph, nodes, schemas, prompts, checkpoints, service
 ├── llm/             # model clients, fallback, cache
 ├── retrieval/       # search, fetch, chunk, embed, hybrid search
 ├── verification/    # quote check, judge
 └── database/        # SQLAlchemy models, sessions, cache and call log
 backend/alembic/     # migrations
+backend/scripts/     # run the agent in the terminal
 backend/evals/       # test set, baseline, metrics
 backend/tests/
 frontend/src/        # React app

@@ -74,3 +74,17 @@ async def test_wikipedia_is_skipped_without_a_contact(store) -> None:
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         await Search(settings, store, client).all("RAG")
     assert not any("wikipedia" in host for host in hosts)
+
+
+async def test_busy_wikipedia_is_asked_again(store) -> None:
+    waits = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"error": {}}) if not waits else reply(request)
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+
+    settings = Settings(_env_file=None, wikipedia_contact="contact")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        assert len(await Search(settings, store, client, sleep).wikipedia("RAG")) == 1

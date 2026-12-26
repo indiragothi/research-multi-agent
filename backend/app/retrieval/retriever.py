@@ -47,9 +47,17 @@ class Retriever:
         self._embedder = embedder
 
     async def collect(
-        self, run_id: uuid.UUID, question: str, results: list[SearchResult], max_chunks: int
+        self,
+        run_id: uuid.UUID,
+        question: str,
+        results: list[SearchResult],
+        max_chunks: int,
+        max_sources: int,
     ) -> int:
         """Fetch, split, choose, embed and store. Returns the number of stored chunks."""
+        async with self._sessions() as session:
+            known = set(await session.scalars(select(Source.url).where(Source.run_id == run_id)))
+        results = [result for result in results if result.url not in known][:max_sources]
         texts = await asyncio.gather(*(self._read(result) for result in results))
         chunks = pick_best(split_sources(texts), question, max_chunks)
         if not chunks:
@@ -116,14 +124,16 @@ class Retriever:
                 list(await session.scalars(by_meaning)),
                 list(await session.scalars(by_words)),
             ]
-            best = fuse(rankings)[:limit]
+            best = fuse(rankings)
             rows = await session.execute(
                 select(Chunk.id, Source.id, Source.title, Source.url, Chunk.text)
                 .join(Source, Source.id == Chunk.source_id)
                 .where(Chunk.id.in_(best))
             )
             passages = {row[0]: Passage(*row) for row in rows}
-        return [passages[chunk_id] for chunk_id in best]
+        # Two researchers can store the same page, so skip repeated text.
+        unique = {passages[chunk_id].text: passages[chunk_id] for chunk_id in reversed(best)}
+        return list(reversed(unique.values()))[:limit]
 
 
 def fuse[T](rankings: list[list[T]]) -> list[T]:

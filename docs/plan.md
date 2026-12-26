@@ -30,7 +30,7 @@ Found while planning. Add them to `spec.md` when the related phase is built.
 - [x] Google AI Studio: API key. Note the limits for `gemini-3.1-flash-lite`
       and `gemini-embedding-2`
 - [x] Tavily: API key
-- [ ] LangSmith: API key
+- [x] LangSmith: API key
 - [ ] Render and Vercel: sign in with GitHub
 - [x] Share the limit numbers (not the keys), to set the global daily cap
 
@@ -75,7 +75,7 @@ Commit: `chore: project skeleton`
 - [x] `app/retrieval/search.py`: Tavily, arXiv, Wikipedia, with cached results
 - [x] `evals/baseline.py`: one search, one LLM call, cited answer
 - [x] Run the migration (done 2026-12-26, 10 tables)
-- [ ] **You:** look at the tables in Supabase; set `WIKIPEDIA_CONTACT` to turn on Wikipedia search
+- [ ] **You:** look at the tables in Supabase; `WIKIPEDIA_CONTACT` is set
 
 **Test:** unit tests for cache and fallback with fake models. `baseline.py` answers one real
 question with links. A repeated run uses the cache.
@@ -84,12 +84,12 @@ Commit: `feat: database, model clients and baseline`
 
 ## Phase 3: Retrieval
 
-- [ ] `app/retrieval/fetch.py`: fetch and clean pages, with size and time limits and blocking of
+- [x] `app/retrieval/fetch.py`: fetch and clean pages, with size and time limits and blocking of
       private addresses, including after redirects
-- [ ] `app/retrieval/chunk.py`, `embed.py` (Gemini, batched, waits on rate limits), `store.py`
-- [ ] `app/retrieval/preselect.py`: keyword match keeps at most 60 chunks per report for embedding
-- [ ] `app/retrieval/hybrid.py`: vector and full-text search fused with RRF, filtered by `run_id`
-- [ ] Check how `gemini-embedding-2` expects queries and documents to be marked before storing data
+- [x] `app/retrieval/embed.py`: Gemini, batched, waits on rate limits
+- [x] `app/retrieval/chunk.py`: splitting, and keyword match (BM25) that keeps at most 60 chunks per report for embedding
+- [x] `app/retrieval/retriever.py`: collects and stores sources; vector and full-text search fused with RRF, filtered by `run_id`
+- [x] Queries and documents are marked in the text, as `gemini-embedding-2` expects
 
 **Test:** private and internal addresses are refused (`localhost`, `10.x`, `169.254.x`). RRF order
 is correct on a small fixture. No report embeds more than 60 chunks. A real question returns relevant chunks.
@@ -98,13 +98,16 @@ Commit: `feat: fetching, embeddings and hybrid search`
 
 ## Phase 4: Agent graph
 
-- [ ] `app/agent/state.py` and `schemas.py` (Pydantic: `SubQuestion`, `Evidence`, `Claim`, `Report`)
-- [ ] `app/agent/nodes/`: `plan.py`, `research.py`, `gap_check.py`, `write.py`, `conflicts.py`,
-      `finish.py`
-- [ ] `app/agent/graph.py`: parallel researchers, interrupt for approval, Postgres checkpointer
-- [ ] `app/agent/budget.py`: 20 LLM calls, 10 minutes, 2 search rounds
-- [ ] `app/agent/prompts/`: web text is marked as data, never as instructions
-- [ ] `scripts/run_research.py`: ask, approve and print a report in the terminal
+- [x] `app/agent/schemas.py`: state and Pydantic models
+- [x] `app/agent/nodes.py`: plan, approval, research, gap check, write, conflicts, finish; also the
+      limits (20 LLM calls, 10 minutes, 2 search rounds, 60 chunks)
+- [x] `app/agent/graph.py`: parallel researchers and interrupt for approval
+- [x] `app/agent/checkpoints.py`: Postgres checkpointer, with RLS on its tables
+- [x] `app/agent/prompts.py`: web text is marked as data, never as instructions
+- [x] `app/agent/service.py`: start, approve and resume a run
+- [x] `app/verification/quote.py`: quote check, used while collecting evidence
+- [x] `scripts/run_research.py`: ask, approve and print a report in the terminal
+- [ ] Estimated cost per report: needs current model prices (do it with Phase 6)
 
 **Test:** with fake models, the graph pauses, resumes after approval, resumes after a restart and
 stops at the budget. One real question gives a cited report within the limits.
@@ -113,7 +116,7 @@ Commit: `feat: research agent graph`
 
 ## Phase 5: Verifier
 
-- [ ] `app/verification/quote.py`: normalised quote match in code
+- [ ] Run the quote check again on every claim before the judge (`app/verification/quote.py` exists)
 - [ ] `app/verification/judge.py`: batches of 5 to 8, returns `status` and `reason`
 - [ ] One rewrite, then removal; removed claims are stored
 - [ ] `unverified` when no verifier is available; verifier and writer models must differ

@@ -7,6 +7,7 @@ import logging
 import re
 import time
 from collections.abc import Awaitable, Callable
+from typing import Any
 
 import httpx
 from defusedxml import ElementTree
@@ -144,6 +145,22 @@ class Search:
         return results
 
     async def _wikipedia(self, query: str, limit: int) -> list[SearchResult]:
+        # When it is busy, Wikipedia answers with status 200 and an error instead of results.
+        data = await self._wikipedia_query(query, limit)
+        if "query" not in data:
+            await self._sleep(2)
+            data = await self._wikipedia_query(query, limit)
+        return [
+            SearchResult(
+                title=item["title"],
+                url=f"https://en.wikipedia.org/?curid={item['pageid']}",
+                snippet=html.unescape(re.sub(r"<[^>]+>", "", item["snippet"])),
+                type="wikipedia",
+            )
+            for item in data["query"]["search"]
+        ]
+
+    async def _wikipedia_query(self, query: str, limit: int) -> dict[str, Any]:
         response = await self._client.get(
             "https://en.wikipedia.org/w/api.php",
             headers=wikipedia_headers(self._settings),
@@ -156,12 +173,4 @@ class Search:
             },
         )
         response.raise_for_status()
-        return [
-            SearchResult(
-                title=item["title"],
-                url=f"https://en.wikipedia.org/?curid={item['pageid']}",
-                snippet=html.unescape(re.sub(r"<[^>]+>", "", item["snippet"])),
-                type="wikipedia",
-            )
-            for item in response.json()["query"]["search"]
-        ]
+        return response.json()

@@ -1,5 +1,6 @@
 """Settings read from environment variables and the local .env file."""
 
+import os
 from functools import lru_cache
 
 from pydantic import SecretStr
@@ -34,6 +35,32 @@ class Settings(BaseSettings):
     max_output_tokens: int = 2500
     llm_max_attempts: int = 3
     llm_max_wait_seconds: float = 65
+
+    # Limits for one report
+    min_sub_questions: int = 3
+    max_sub_questions: int = 5
+    max_sources_per_sub_question: int = 4
+    max_quotes_per_search: int = 5
+    max_chunks_per_report: int = 60
+    max_search_rounds: int = 2
+    max_llm_calls: int = 20
+    calls_reserved_for_writing: int = 7
+    max_run_seconds: float = 600
+    seconds_reserved_for_writing: float = 180
+
+    # Tracing
+    langsmith_tracing: bool = False
+    langsmith_api_key: SecretStr | None = None
+    langsmith_project: str = "research-agent"
+
+
+def configure_tracing(settings: Settings) -> None:
+    """LangSmith reads environment variables only, so pass the values from .env on to it."""
+    enabled = settings.langsmith_tracing and settings.langsmith_api_key is not None
+    os.environ["LANGSMITH_TRACING"] = str(enabled).lower()
+    if enabled:
+        os.environ["LANGSMITH_API_KEY"] = settings.langsmith_api_key.get_secret_value()
+        os.environ["LANGSMITH_PROJECT"] = settings.langsmith_project
 
 
 @lru_cache
