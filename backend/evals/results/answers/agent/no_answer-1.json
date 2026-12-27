@@ -5,7 +5,7 @@
  "first_check": {},
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 113.8,
- "tokens": 22264,
- "cost_usd": 0.011871
+ "seconds": 80.1,
+ "tokens": 20577,
+ "cost_usd": 0.01171
 }

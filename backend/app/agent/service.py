@@ -52,6 +52,10 @@ class ResearchService:
     async def state(self, run_id: uuid.UUID) -> State:
         return (await self._graph.aget_state(config(run_id))).values
 
+    async def forget(self, run_id: uuid.UUID) -> None:
+        """Delete the saved steps of a run."""
+        await self._checkpointer.adelete_thread(str(run_id))
+
     async def _stream(self, run_id: uuid.UUID, graph_input: Any) -> AsyncIterator[str]:
         try:
             async for event in self._graph.astream(

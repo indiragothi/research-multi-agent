@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     wikipedia_contact: str | None = None
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
     frontend_origin: str = "http://localhost:5173"
+    supabase_url: str | None = None
+    supabase_secret_key: SecretStr | None = None
 
     # Models. Names starting with "gemini" go to Google, all others go to Groq.
     planner_model: str = "openai/gpt-oss-20b"
@@ -49,6 +51,16 @@ class Settings(BaseSettings):
     calls_reserved_for_writing: int = 9
     max_run_seconds: float = 600
     seconds_reserved_for_writing: float = 180
+
+    # Limits for users
+    max_users: int = 10
+    daily_reports_per_user: int = 3
+    global_daily_reports: int = 8
+    day_timezone: str = "Asia/Kolkata"
+    signup_attempts_per_hour: int = 20
+    # The free model limits are shared, so more reports at once would only slow each other down.
+    max_parallel_reports: int = 2
+    retention_days: int = 7
 
     # Tracing
     langsmith_tracing: bool = False

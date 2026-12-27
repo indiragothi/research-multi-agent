@@ -38,6 +38,7 @@ Backend (run inside `backend/`):
 - `uv sync`: install
 - `uv run python run_dev.py`: server on http://localhost:8000 (use this on Windows, not `uvicorn`)
 - `uv run pytest`: tests
+- `RUN_DB_TESTS=1 uv run pytest tests/test_database.py`: tests on the real database, undone at the end
 - `uv run ruff check .`: lint
 - `uv run alembic upgrade head`: apply migrations
 - `uv run alembic revision --autogenerate -m "..."`: new migration; review it before applying

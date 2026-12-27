@@ -141,10 +141,9 @@ Built now, so results can be collected over several days.
 - [x] `evals/run.py` (resumable, no cache), `evals/score.py` (independent scoring model) and
       `evals/metrics.py`
 - [x] `evals/label.py`: export about 50 claims for hand labelling, and compare with the judges
-- [x] Pilot: baseline and agent on 5 questions
-- [ ] Run the agent again on the pilot questions: its answers are older than the change to the
-      quote check
-- [ ] Run the other 21 questions over several days (embedding quota)
+- [x] Pilot on 5 questions; the writer's prompt fixed, because claims were stronger than their quotes
+- [x] 10 questions with the new prompt
+- [ ] Run the other 16 questions (embedding quota)
 - [ ] **You:** review the questions and key points; label the claims **before** seeing the
       judges' answers
 - [ ] Fix the biggest failures; run again
@@ -152,32 +151,38 @@ Built now, so results can be collected over several days.
 **Test:** stopping and restarting the run skips finished questions. Metrics are correct on a small
 hand-made fixture.
 
-Pilot on 2026-12-26, 5 questions, too few for a conclusion:
+Results on 2026-12-27, 10 of 26 questions:
 
 | | Baseline | Agent |
 |---|---|---|
-| Claims | 21 | 73 |
-| Citation accuracy (supported / claims with a real quote) | 82.4% | 80.8% |
-| Supported / all claims | 66.7% | 80.8% |
-| Claims without a real quote | 19.0% | 0% |
-| Key points covered | 81.8% | 100% |
-| Median time | 3.6 s | 113.8 s |
-| Median cost at paid prices | $0.0008 | $0.0155 |
+| Claims | 43 | 130 |
+| Citation accuracy (supported / claims with a real quote) | 70.6% | 89.2% |
+| Supported / all claims | 55.8% | 89.2% |
+| Claims without a real quote | 20.9% | 0% |
+| Key points covered | 77.3% | 95.5% |
+| Honest when there is no answer | 1 of 2 | 2 of 2 |
+| Median time | 4.2 s | 66.5 s |
+| Median cost at paid prices | $0.0008 | $0.0143 |
 
-The other 14 agent claims were `partial`, none `not_supported`. 11 of 11 attacks were blocked (one
-run each).
+On the 5 pilot questions the new prompt moved the agent from 80.8% (59 of 73) to 84.4% (54 of 64).
+That is too small a difference to be sure of. The old answers are in `evals/results/before_prompt_fix/`.
+11 of 11 attacks were blocked on 2026-12-26 (one run each, before the prompt fix).
 
 Commit: `feat: evaluation harness and first results`
 
 ## Phase 7: Auth, API and limits
 
-- [ ] `app/auth/`: verify the Supabase token
-- [ ] `app/api/`: all routes in spec section 9
-- [ ] Signup with a database lock, so two requests cannot pass the 10-user limit
-- [ ] Daily limits from `usage_events` (Asia/Kolkata), plus the global cap and a signup rate limit
-- [ ] Background runs, progress stream, resume of unfinished runs at startup
-- [ ] Cleanup of chunks and page text older than 7 days, run at startup and daily
-- [ ] **You:** turn off public signup in Supabase; create your own account first
+- [x] `app/auth/`: verify the Supabase token, create accounts through the admin API
+- [x] `app/api/`: all routes in spec section 9
+- [x] Signup with a database lock, so two requests cannot pass the 10-user limit
+- [x] Daily limits from `usage_events` (Asia/Kolkata), plus the global cap and a signup rate limit
+- [x] Background runs (`app/agent/manager.py`), progress stream, resume of unfinished runs at startup
+- [x] Cleanup of chunks, page text and saved graph steps older than 7 days, run at startup and
+      daily
+- [x] Full check with a real account: signup, login, report, history, delete, browser key.
+      The server was killed during a report, and the report was finished after the restart
+- [x] **You:** set `SUPABASE_URL` and `SUPABASE_SECRET_KEY`; create your own account; turn off
+      public signup in Supabase
 
 **Test:** user B gets 404 for user A's run. The 11th signup and 4th report are refused. Deleting a
 report does not free a slot. The browser key reads no table.

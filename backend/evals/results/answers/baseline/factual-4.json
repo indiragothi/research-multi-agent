@@ -1,0 +1,92 @@
+{
+ "question_id": "factual-4",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Reciprocal rank fusion merges several ranked result lists by giving each document a score based on its position in each list and then sorting by the total score.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a8e6ee07-d924-4cb9-a64e-2898d38f1e37",
+     "url": "https://exabase.io/glossary/reciprocal-rank-fusion",
+     "title": "What is reciprocal rank fusion? | Exabase glossary",
+     "quote": "Reciprocal rank fusion (RRF) is a method for merging several ranked result lists into one, by scoring each document on its position in each list rather than on the raw scores the retrievers produced. Each list gives a document 1 / (k + rank) points, the points are added up, and the combined list is sorted by the total.",
+     "context": "# Reciprocal rank fusion\nReciprocal rank fusion (RRF) is a method for merging several ranked result lists into one, by scoring each document on its position in each list rather than on the raw scores the retrievers produced. Each list gives a document 1 / (k + rank) points, the points are added up, and the combined list is sorted by the total. RRF is the most common way to combine keyword and vector results in hybrid search, because it needs no score normalisation and almost no tuning. [...] \n## Weighted RRF and other variants\nIt was first evaluated on combining dozens of runs from different retrieval systems, and it works the same way for three or four retrievers: BM25, a dense model, a sparse vector model such as SPLADE, and perhaps a title-only index. It is also a common way to merge results across rewritten queries. With query expansion, query rewriting or query decomposition, each variant of the query produces its own ranked list, and RRF merges them into one without needing comparable scores.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The RRF algorithm adds a reciprocal rank score of 1 / (k + rank) for each document in each list and sums these scores across all lists.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "998756d3-c41d-451f-8501-126cdc22f550",
+     "url": "https://app-lab.ai/blog/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: The Algorithm Behind Hybrid Search",
+     "quote": "for rank, doc_id in enumerate(ranking, start=1): scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank) return sorted(scores.items(), key=lambda item: -item[1])",
+     "context": "# Reciprocal Rank Fusion: The Algorithm Behind Hybrid Search\nReciprocal Rank Fusion is the algorithm that makes hybrid search work. It combines ranked result lists from multiple retrievers — typically BM25 (keyword) and vector (semantic) — into a single ranking without needing to normalize their scores.\n\nThe algorithm is seven lines of Python. It has one parameter. It was published in 2009 and has since become the default fusion method in Elasticsearch, OpenSearch, Weaviate, Qdrant, Azure AI Search, and MongoDB Atlas. [...] \n## The RRF Formula\n```\ndef rrf(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]: \"\"\"Reciprocal Rank Fusion — combine rankings from multiple retrievers.\"\"\" scores: dict[str, float] = {} for ranking in rankings: for rank, doc_id in enumerate(ranking, start=1): scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank) return sorted(scores.items(), key=lambda item: -item[1]) # Example: fuse BM25 and vector search results bm25_results = [\"docA\", \"docC\", \"docB\", \"docE\", \"docD\"] vector_results = [\"docC\", ",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Documents that appear near the top of multiple searches receive a stronger combined score, pushing them higher in the final ranking.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "43bb9719-488c-4d33-9d0d-c99e3d2aa617",
+     "url": "https://www.linkedin.com/posts/musharraf-bubere007_rag-rrf-retrievalaugmentedgeneration-activity-7509612293341523968-b6ct",
+     "title": "Combining Search Results with Reciprocal Rank Fusion (RRF) in RAG | Musharraf Bubere posted on the topic | LinkedIn",
+     "quote": "A document that appears near the top in multiple searches gets a stronger score. For example: Semantic Search → D1, D2, D3, D4 Keyword Search → D3, D5, D1, D6 RRF combines these rankings and can push documents like D1 and D3 higher because both retrieval methods found them.",
+     "context": "The basic idea: 1️⃣ Get results from multiple retrievers 2️⃣ Give each document a score based on its rank 3️⃣ Combine the scores 4️⃣ Create one final ranking A document that appears near the top in multiple searches gets a stronger score. For example: Semantic Search → D1, D2, D3, D4 Keyword Search → D3, D5, D1, D6 RRF combines these rankings and can push documents like D1 and D3 higher because both retrieval methods found them.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Weighted RRF can apply different weights to each search method before summing the reciprocal rank scores.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: For each method of search, apply different weights ( [...] `w`) to give more importance to that method of search. For each document, the weighted reciprocal rank is calculated by multiplying the weight by the reciprocal rank of the document. weighted_reciprocal_rank=wxreciprocal_rank",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The final RRF score for a document is the sum of 1 / (k + rank) across all lists, optionally weighted, producing a single ranking without needing score normalisation.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "4400a99e-c8bc-4790-a0d6-8767a7981d10",
+     "url": "https://medium.com/@eitbiz/how-reciprocal-rank-fusion-improves-hybrid-rag-retrieval-733aa6e4b536",
+     "title": "Medium",
+     "quote": "RRF combines multiple ranked lists into one final list. It assigns a score to each document based on its position in every retrieval result. The formula for Reciprocal Rank Fusion is: RRF Score = 1 / (k + Rank in List 1) + 1 / (k + Rank in List 2) + …",
+     "context": "# How Reciprocal Rank Fusion Improves Hybrid RAG Retrieval\n## What Is Reciprocal Rank Fusion (RRF)?\nReciprocal Rank Fusion is a ranking method that combines search results from multiple retrieval systems. Instead of comparing their original relevance scores, it uses the position of each document in different result lists.\n\nFor example, a keyword search may rank a document at position two, while vector search may rank the same document at position four. RRF considers both positions and calculates a combined score. [...] \n## Why Combine Both Methods?\nHybrid retrieval combines their strengths to find a wider range of relevant information.\n\nHowever, their results need a common ranking method. RRF solves this problem.\n\n## How Does Reciprocal Rank Fusion Work?\n\nRRF combines multiple ranked lists into one final list. It assigns a score to each document based on its position in every retrieval result.\n\nThe formula for Reciprocal Rank Fusion is:\n\nRRF Score = 1 / (k + Rank in List 1) + 1 / (k + Rank in List 2) + …\n\nHere:",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.5,
+ "tokens": 2017,
+ "cost_usd": 0.0009099500000000001
+}

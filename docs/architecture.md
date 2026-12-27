@@ -133,13 +133,13 @@ erDiagram
 backend/app/
 ├── main.py          # FastAPI app
 ├── config.py        # settings and limits
-├── api/             # routes: auth, runs, samples, health
-├── auth/            # token check
-├── agent/           # graph, nodes, schemas, prompts, checkpoints, service
+├── api/             # routes: account, runs, samples; limits on signup
+├── auth/            # token check, account creation in Supabase
+├── agent/           # graph, nodes, schemas, prompts, checkpoints, service, background runs
 ├── llm/             # model clients, fallback, cache
 ├── retrieval/       # search, fetch, chunk, embed, hybrid search
 ├── verification/    # quote check, judge, verifier (correct or remove)
-└── database/        # SQLAlchemy models, sessions, cache and call log
+└── database/        # models, sessions, cache, runs, users and limits, history, cleanup
 backend/alembic/     # migrations
 backend/scripts/     # run the agent in the terminal
 backend/evals/       # test set, baseline, runs, scoring, attacks, labelling

@@ -4,444 +4,308 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "Sequential multi‑agent pipelines are slower than single‑agent execution, while parallel multi‑agent workflows can be faster when subtasks are independent.",
+   "text": "Multi-agent LLM systems can achieve lower p99 latency than single-agent systems.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "c619a31e-5592-4dfd-aa31-1ca1d24d712f",
-     "url": "https://n4n.ai/blog/multi-agent-workflow-latency-vs-single-agent-baselines",
-     "title": "Multi-agent workflow latency vs single-agent baselines · n4n AI",
-     "quote": "Sequential multi-agent (planner → worker → synthesizer) is strictly slower than single-agent for the same model. Parallel multi-agent can beat single-agent when subtasks are independent and you bound concurrency.",
-     "context": "Sequential multi-agent (planner → worker → synthesizer) is strictly slower than single-agent for the same model. Parallel multi-agent can beat single-agent when subtasks are independent and you bound concurrency.",
-     "point": "Sequential multi-agent is slower than single-agent, while parallel multi-agent can outperform it under independent subtasks."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "context": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "point": "Sequential multi-agent systems compound latency across multiple LLM round-trips and tool calls."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "Compare that to the single agent handling the same request with all 20 tools in context: ~3.1–5.5s. The router adds a hop but reduces the context the specialist sees, which cuts inference time.",
-     "context": "Compare that to the single agent handling the same request with all 20 tools in context: ~3.1–5.5s. The router adds a hop but reduces the context the specialist sees, which cuts inference time.",
-     "point": "A router pattern can reduce context length for specialists, cutting inference time compared to a single agent handling numerous tools."
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms.",
+     "context": "In our testing, we deployed both architectures in a simulated environment over 30 days. The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms. Additionally, multi-agent setups could handle 150 requests per second, compared to 80 for single-agent systems.",
+     "point": "Multi-agent systems can achieve lower p99 latency than single-agent systems in certain test environments."
     }
    ],
    "status": "supported",
-   "reason": "The provided text directly states these conditions regarding sequential and parallel multi-agent execution speeds.",
+   "reason": "The provided text indicates the multi-agent system had a lower p99 latency in a specific test, supporting the claim that it can achieve this.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "Multi‑agent architectures can deliver higher throughput and scalability than single‑agent setups, which may become bottlenecks as demand grows.",
+   "text": "Multi-agent LLM systems consume more resources per task than single-agent systems.",
    "evidence": [
     {
-     "sub_question": 3,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "context": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "point": "Single-agent setups suffer from scalability constraints where demand can cause the agent to become a bottleneck."
+     "sub_question": 1,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "context": "* Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "point": "Multi-agent setups consume significantly more resources and budget due to multiple calls and coordination overhead."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that multi-agent systems cost 2 to 5 times more per task due to multiple LLM calls, redundant context, and coordination overhead.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi-agent LLM systems have higher risk of error propagation due to multiple failure points.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "context": "* Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "point": "Error propagation increases in multi-agent systems as more agents introduce additional failure points."
     },
     {
      "sub_question": 3,
-     "source_id": "5c039bcf-b4c3-427d-b5d3-1eb74aa89b13",
-     "url": "https://apxml.com/courses/agentic-llm-memory-architectures/chapter-5-multi-agent-systems/challenges-scaling-mas",
-     "title": "Challenges in Scaling Multi-Agent LLM Systems",
-     "quote": "In a system with \\(N\\)N agents where any agent might potentially communicate with any other, the number of possible direct communication channels grows quadratically, proportional to \\(N^2\\)N2.",
-     "context": "One of the most immediate hurdles in scaling MAS is managing the communication load. In a system with \\(N\\)N agents where any agent might potentially communicate with any other, the number of possible direct communication channels grows quadratically, proportional to \\(N^2\\)N2.",
-     "point": "Scaling multi-agent systems introduces communication overhead where direct channels grow quadratically with the number of agents."
-    },
+     "source_id": "2e8e09ff-d0c2-4592-bdc1-38c4b52b4aa9",
+     "url": "https://pratikdhanave.com/blog/posts/agent-07-multi-agent-patterns.html",
+     "title": "Multi-Agent Patterns — Pratik Dhanave",
+     "quote": "coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates)",
+     "context": "- But multi-agent adds major cost and complexity. The downsides are significant: more LLM calls (each agent, plus coordination = more cost/latency), coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates). Multi-agent multiplies the challenges of single agents. It’s a big step up in complexity and cost.",
+     "point": "Multi-agent systems suffer from coordination overhead, difficult debugging, and error propagation."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly discusses how reliability compounds downward and how mistakes propagate due to multiple interacting agents.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "The multi-agent system processed requests with an average latency of 30 ms at p99, while the single-agent system averaged 43 ms.",
+   "evidence": [
     {
-     "sub_question": 3,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
+     "sub_question": 1,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
      "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
      "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "| Scalability | Limited | High | Multi-Agent |",
+     "quote": "The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms.",
+     "context": "In our testing, we deployed both architectures in a simulated environment over 30 days. The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms. Additionally, multi-agent setups could handle 150 requests per second, compared to 80 for single-agent systems.",
+     "point": "Multi-agent systems can achieve lower p99 latency than single-agent systems in certain test environments."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim verbatim matches the provided quote from the text.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Single-agent setups are more cost‑efficient per token ($0.002 per token) than multi-agent alternatives ($0.01+ per token).",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "Cost Efficiency | $0.002 per token | $0.01+ per token | Single-Agent |",
      "context": "| Feature | Single-Agent LLM | Multi-Agent LLM | Winner | |--------------------|-------------------------------|-------------------------------|-------------------| | Cost Efficiency | $0.002 per token | $0.01+ per token | Single-Agent | | Scalability | Limited | High | Multi-Agent | | Performance | 43ms p99 latency | 30ms p99 latency | Multi-Agent | | Flexibility | Low | High | Multi-Agent | | Complexity | Low | High | Single-Agent |",
-     "point": "Multi-agent systems provide high scalability compared to the limited scalability of single-agent setups."
+     "point": "Single-agent setups are more cost-efficient per token compared to multi-agent alternatives."
     }
    ],
    "status": "supported",
-   "reason": "The data lists high scalability for multi-agent systems and notes that single agents can become bottlenecks, supporting the claim.",
-   "removed": false
-  },
-  {
-   "sub_question": 0,
-   "text": "Multi‑agent systems consume more resources because context length and tool‑call overhead accumulate across agents.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "context": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "point": "Resource usage and input context size grow cumulatively at each step in sequential multi-agent architectures."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "context": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "point": "Sequential multi-agent systems compound latency across multiple LLM round-trips and tool calls."
-    }
-   ],
-   "status": "partial",
-   "reason": "The quotes confirm that context grows at each step in sequential agent workflows and that latency/context overhead increases, but it does not explicitly state that this makes them consume more overall resources in a generalized sense.",
-   "removed": true
-  },
-  {
-   "sub_question": 0,
-   "text": "Multi‑agent systems consume more resources as context length and tool‑call overhead increase with each agent step.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "context": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "point": "Resource usage and input context size grow cumulatively at each step in sequential multi-agent architectures."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "context": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "point": "Sequential multi-agent systems compound latency across multiple LLM round-trips and tool calls."
-    }
-   ],
-   "status": "supported",
-   "reason": "The provided quotes explicitly describe the increase in context length and tool-call overhead during multi-agent processes.",
+   "reason": "The table provided lists these specific cost figures and identifies the single-agent setup as the winner for cost efficiency.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "Sequential multi‑agent designs compound latency, reaching 10–55 seconds for five agents with tool calls, compared with ~3–5 seconds for a single agent handling the same tools.",
+   "text": "Multi-agent setups cost 2 to 5 times more per task because of multiple LLM calls, redundant context, and coordination overhead.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "context": "For 5 sequential agents with an average of 2 tool calls each:\nMinimum: 5 × (1.5s inference + 2 × 300ms tools) = ~10.5s\nTypical: 5 × (2.5s inference + 2 × 600ms tools) = ~18.5s\np95 with retries/context growth: 30–55s",
-     "point": "Sequential multi-agent systems compound latency across multiple LLM round-trips and tool calls."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "Compare that to the single agent handling the same request with all 20 tools in context: ~3.1–5.5s. The router adds a hop but reduces the context the specialist sees, which cuts inference time.",
-     "context": "Compare that to the single agent handling the same request with all 20 tools in context: ~3.1–5.5s. The router adds a hop but reduces the context the specialist sees, which cuts inference time.",
-     "point": "A router pattern can reduce context length for specialists, cutting inference time compared to a single agent handling numerous tools."
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "context": "* Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "point": "Multi-agent setups consume significantly more resources and budget due to multiple calls and coordination overhead."
     }
    ],
    "status": "supported",
-   "reason": "The provided figures for sequential agent latency and single-agent latency match the data provided.",
-   "removed": false
-  },
-  {
-   "sub_question": 1,
-   "text": "Parallel multi‑agent execution can reduce overall latency when agents operate on independent subtasks.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "c619a31e-5592-4dfd-aa31-1ca1d24d712f",
-     "url": "https://n4n.ai/blog/multi-agent-workflow-latency-vs-single-agent-baselines",
-     "title": "Multi-agent workflow latency vs single-agent baselines · n4n AI",
-     "quote": "Sequential multi-agent (planner → worker → synthesizer) is strictly slower than single-agent for the same model. Parallel multi-agent can beat single-agent when subtasks are independent and you bound concurrency.",
-     "context": "Sequential multi-agent (planner → worker → synthesizer) is strictly slower than single-agent for the same model. Parallel multi-agent can beat single-agent when subtasks are independent and you bound concurrency.",
-     "point": "Sequential multi-agent is slower than single-agent, while parallel multi-agent can outperform it under independent subtasks."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly confirms that parallel multi-agent workflows can be faster than single-agent setups when tasks are independent.",
-   "removed": false
-  },
-  {
-   "sub_question": 1,
-   "text": "Resource usage grows with each agent step as accumulated tokens increase, leading to larger inference contexts than in single‑agent processing.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "c372c90d-5b22-44f3-bd69-d606dc54f64d",
-     "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
-     "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
-     "quote": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "context": "And here's the part that surprises people: the context passed between agents grows at each step. The planner outputs 400 tokens. The researcher adds 2,000 tokens of search results. The analyzer adds 800 tokens of insights. By the time the writer agent runs, it's processing 5,000+ tokens of accumulated state plus its own instructions.",
-     "point": "Resource usage and input context size grow cumulatively at each step in sequential multi-agent architectures."
-    }
-   ],
-   "status": "supported",
-   "reason": "The text confirms that context accumulates and grows at each step of a multi-agent process, necessitating larger inference contexts.",
+   "reason": "The claim is an exact restatement of the provided quote.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Multi‑agent chains lower normalized hallucination scores from 0.422 to 0.272 across three agents, showing net attenuation of hallucinations.",
+   "text": "Single-agent LLMs struggle with complex queries that require multi‑step reasoning.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "5ee6ab80-794a-446a-8251-0e5c99007c42",
-     "url": "https://www.alphaxiv.org/abs/2606.07937",
-     "title": "Hallucination Cascade: Analyzing Error Propagation in Multi-Agent LLM Systems | alphaXiv",
-     "quote": "Results show that deeper cascades reduce the normalized hallucination score from 0.422 at the first agent to 0.272 at the final agent in 3-agent chains, with an amplification factor of 0.644, indicating net attenuation.",
-     "context": "ough sequential stages, and reused as context for later reasoning. Hallucination, therefore, becomes a dynamic process shaped by interaction history, cascade depth, and model heterogeneity. This paper analyzes hallucination dynamics in multi-agent LLM cascades by tracking claim-level factual inconsistencies across sequential agent interactions. We conduct 500 cascade experiments across 10 knowledge domains using GPT-5.3, DeepSeek-V3, and LLaMA-3-70B-Instruct, yielding 1,250 evaluated responses. Results show that deeper cascades reduce the normalized hallucination score from 0.422 at the first agent to 0.272 at the final agent in 3-agent chains, with an amplification factor of 0.644, indicating net attenuation. This reduction is accompanied by a decline in factual accuracy from 0.789 to 0.769, revealing a trade-off between hallucination suppression and factual preservation. Transition-level analysis shows that each agent-to-agent refinement reduces hallucination by an average of 0.072, with small but consistent losses in factual consistency and response quality. Model-level results reveal reliability-efficiency trade-offs: LLaMA-3-70B-Instruct achieves the lowest hallucination score, whereas GPT-5.3 p",
-     "point": "Multi-agent chains reduce hallucination scores overall through net attenuation as output moves through sequential agents."
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+     "context": "- Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+     "point": "Single-agent LLMs struggle with complex queries requiring multi-step reasoning."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly confirms the provided data and findings regarding 3-agent chains.",
+   "reason": "The quote explicitly states that single-agent LLMs struggle with complex queries requiring multi-step reasoning.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Reducing hallucinations in multi‑agent pipelines is accompanied by a modest drop in factual accuracy (from 0.789 to 0.769).",
+   "text": "Multi-agent systems can handle complex legal processes more effectively through task decomposition.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "5ee6ab80-794a-446a-8251-0e5c99007c42",
-     "url": "https://www.alphaxiv.org/abs/2606.07937",
-     "title": "Hallucination Cascade: Analyzing Error Propagation in Multi-Agent LLM Systems | alphaXiv",
-     "quote": "This reduction is accompanied by a decline in factual accuracy from 0.789 to 0.769, revealing a trade-off between hallucination suppression and factual preservation.",
-     "context": "ion dynamics in multi-agent LLM cascades by tracking claim-level factual inconsistencies across sequential agent interactions. We conduct 500 cascade experiments across 10 knowledge domains using GPT-5.3, DeepSeek-V3, and LLaMA-3-70B-Instruct, yielding 1,250 evaluated responses. Results show that deeper cascades reduce the normalized hallucination score from 0.422 at the first agent to 0.272 at the final agent in 3-agent chains, with an amplification factor of 0.644, indicating net attenuation. This reduction is accompanied by a decline in factual accuracy from 0.789 to 0.769, revealing a trade-off between hallucination suppression and factual preservation. Transition-level analysis shows that each agent-to-agent refinement reduces hallucination by an average of 0.072, with small but consistent losses in factual consistency and response quality. Model-level results reveal reliability-efficiency trade-offs: LLaMA-3-70B-Instruct achieves the lowest hallucination score, whereas GPT-5.3 provides faster generation with a higher hallucination rate. Domain-level analysis shows that hallucination varies with topic complexity, with lower scores in well-gro",
-     "point": "There is a trade-off where suppressing hallucinations in multi-agent systems also leads to a slight decline in factual accuracy."
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "In essence, MAS have several advantages that can be leveraged for legal reasoning. For example, their capability for task decomposition allows them to handle complex legal processes more effectively",
+     "context": "The continuous development of MAS methods, coupled with their success in other domains, opens up new possibilities for legal tasks. In essence, MAS have several advantages that can be leveraged for legal reasoning. For example, their capability for task decomposition allows them to handle complex legal processes more effectively, which is often required in real-world scenarios. Additionally, MAS with role-based agents enable a structured division of labor that mirrors human collaboration in legal case handling. Unfortunately, few studies have explored the potential of MAS in legal tasks, and the absence of suitable evaluation methods constrains the successful transfer of MAS capabilities to the legal domain.",
+     "point": "Multi-agent systems utilize task decomposition to handle complex processes more effectively."
     }
    ],
    "status": "supported",
-   "reason": "The quote provides the exact numbers and identifies the trade-off described in the claim.",
+   "reason": "The quote directly supports the claim that MAS capability for task decomposition allows them to handle complex legal processes more effectively.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Each refinement step between agents cuts hallucination by about 0.072 but incurs small losses in factual consistency and response quality.",
+   "text": "A Meta‑LLM in a multi‑agent architecture performs macro‑level coordination, decomposing tasks for sub‑agents and providing feedback on their outputs.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "5ee6ab80-794a-446a-8251-0e5c99007c42",
-     "url": "https://www.alphaxiv.org/abs/2606.07937",
-     "title": "Hallucination Cascade: Analyzing Error Propagation in Multi-Agent LLM Systems | alphaXiv",
-     "quote": "Transition-level analysis shows that each agent-to-agent refinement reduces hallucination by an average of 0.072, with small but consistent losses in factual consistency and response quality.",
-     "context": "ss 10 knowledge domains using GPT-5.3, DeepSeek-V3, and LLaMA-3-70B-Instruct, yielding 1,250 evaluated responses. Results show that deeper cascades reduce the normalized hallucination score from 0.422 at the first agent to 0.272 at the final agent in 3-agent chains, with an amplification factor of 0.644, indicating net attenuation. This reduction is accompanied by a decline in factual accuracy from 0.789 to 0.769, revealing a trade-off between hallucination suppression and factual preservation. Transition-level analysis shows that each agent-to-agent refinement reduces hallucination by an average of 0.072, with small but consistent losses in factual consistency and response quality. Model-level results reveal reliability-efficiency trade-offs: LLaMA-3-70B-Instruct achieves the lowest hallucination score, whereas GPT-5.3 provides faster generation with a higher hallucination rate. Domain-level analysis shows that hallucination varies with topic complexity, with lower scores in well-grounded scientific domains and higher scores in more abstract domains.",
-     "point": "Each agent-to-agent refinement decreases hallucination but results in small losses regarding factual consistency and response quality."
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs",
+     "context": "LLM agents have demonstrated strong capabilities across numerous tasks (Anthropic, 2024; Yan et al., 2024), their performance can be limited when addressing complex problems. To overcome these limitations, multi-agent systems (MAS) composed of multiple LLM agents have attracted increasing attention from researchers (Ke et al., 2025a). MAS extends beyond simple agent-environment interactions by facilitating communication among agents. MAS typically consists of a Meta-LLM and multiple sub-agents. The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs (Ke et al., 2025b). Each agent assumes a distinct role (Shinn et al., 2023) and exchanges messages with others. MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "point": "A Meta-LLM in a multi-agent system manages task decomposition and provides output feedback for sub-agents."
     }
    ],
    "status": "supported",
-   "reason": "The quote accurately reflects the findings on transition-level refinement and its associated losses.",
+   "reason": "The quote confirms that the Meta-LLM handles macro-level coordination, task decomposition, and feedback.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Reliability decreases as more agents are added, with five agents at 95 % individual reliability yielding 77 % system reliability.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "context": "* Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "point": "Error propagation increases in multi-agent systems as more agents introduce additional failure points."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides the specific metrics for reliability degradation when five agents with 95% individual reliability are used.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "Single‑agent deployments face scalability constraints, becoming bottlenecks as request volume increases.",
+   "text": "Managing token budgets per agent and controlling associated inference costs becomes a significant operational challenge as interactions increase.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "context": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "point": "Single-agent setups suffer from scalability constraints where demand can cause the agent to become a bottleneck."
-    }
-   ],
-   "status": "partial",
-   "reason": "The quote states that a single agent can become a bottleneck as demand increases, which is a weaker claim than saying they always face these constraints as a definitive fact.",
-   "removed": true
-  },
-  {
-   "sub_question": 3,
-   "text": "Single‑agent deployments can become bottlenecks as request volume increases.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "context": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.",
-     "point": "Single-agent setups suffer from scalability constraints where demand can cause the agent to become a bottleneck."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly states that single agents can become bottlenecks when demand increases.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "Multi‑agent systems have higher architectural complexity and require careful orchestration and management.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Higher Complexity: More intricate to set up, requiring careful orchestration and management.",
-     "context": "- Higher Complexity: More intricate to set up, requiring careful orchestration and management.",
-     "point": "Multi-agent systems present higher complexity and require careful orchestration and management compared to single-agent setups."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote matches the claim about the complexity and management requirements of multi-agent systems.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "The number of possible direct communication channels in a multi‑agent system grows quadratically with the number of agents, adding scaling overhead.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "5c039bcf-b4c3-427d-b5d3-1eb74aa89b13",
+     "source_id": "6c081984-43f7-42bf-981e-f6a7f61d117b",
      "url": "https://apxml.com/courses/agentic-llm-memory-architectures/chapter-5-multi-agent-systems/challenges-scaling-mas",
      "title": "Challenges in Scaling Multi-Agent LLM Systems",
-     "quote": "In a system with \\(N\\)N agents where any agent might potentially communicate with any other, the number of possible direct communication channels grows quadratically, proportional to \\(N^2\\)N2.",
-     "context": "One of the most immediate hurdles in scaling MAS is managing the communication load. In a system with \\(N\\)N agents where any agent might potentially communicate with any other, the number of possible direct communication channels grows quadratically, proportional to \\(N^2\\)N2.",
-     "point": "Scaling multi-agent systems introduces communication overhead where direct channels grow quadratically with the number of agents."
+     "quote": "As the number of interactions increases, managing token budgets per agent and controlling the associated inference costs becomes a significant operational challenge.",
+     "context": "- Token Limits and Cost: Inter-agent messages, often formatted as natural language or structured data passed through LLMs, consume context window tokens. As the number of interactions increases, managing token budgets per agent and controlling the associated inference costs becomes a significant operational challenge. The cost doesn't just scale with the number of agents but also with the frequency and complexity of their interactions.",
+     "point": "Token limits and inference costs present major operational challenges in multi-agent communication."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly supports the claim regarding the quadratic growth of communication channels in relation to the number of agents.",
+   "reason": "The quote directly supports the assertion that managing token budgets and inference costs becomes a significant operational challenge as interactions increase.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "Single‑agent setups offer simpler maintainability, with linear logs and a single prompt to debug.",
+   "text": "Multi-agent systems incur coordination overhead, harder debugging, and compounding errors due to complex inter‑agent communication.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "c619a31e-5592-4dfd-aa31-1ca1d24d712f",
-     "url": "https://n4n.ai/blog/multi-agent-workflow-latency-vs-single-agent-baselines",
-     "title": "Multi-agent workflow latency vs single-agent baselines · n4n AI",
-     "quote": "Single-agent is a function call. You debug one prompt. Logs are linear.",
-     "context": "Single-agent is a function call. You debug one prompt. Logs are linear.",
-     "point": "Single-agent systems offer simpler maintainability because they involve calling a single function with linear logs."
+     "source_id": "2e8e09ff-d0c2-4592-bdc1-38c4b52b4aa9",
+     "url": "https://pratikdhanave.com/blog/posts/agent-07-multi-agent-patterns.html",
+     "title": "Multi-Agent Patterns — Pratik Dhanave",
+     "quote": "coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates)",
+     "context": "- But multi-agent adds major cost and complexity. The downsides are significant: more LLM calls (each agent, plus coordination = more cost/latency), coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates). Multi-agent multiplies the challenges of single agents. It’s a big step up in complexity and cost.",
+     "point": "Multi-agent systems suffer from coordination overhead, difficult debugging, and error propagation."
     }
    ],
    "status": "supported",
-   "reason": "The provided quote directly confirms that single-agent setups involve debugging one prompt and linear logs, which implies simpler maintainability.",
+   "reason": "The quote explicitly identifies coordination overhead, harder debugging, and compounding errors as significant downsides of multi-agent systems.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Multi‑agent LLMs can create compositional privacy leaks where individually safe outputs combine to expose sensitive information.",
+   "text": "Multi-agent LLMs provide significant advantages for multi‑dimensional problems that require varied expertise.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "1b556f27-9ec8-47f8-a320-4a1733e5d0d0",
-     "url": "https://www.linkedin.com/posts/elias-stengel-eskin_we-study-new-privacy-risks-that-emerge-as-activity-7374519117527175168-MB_o",
-     "title": "New privacy risks in multi-agent systems: LLM-backed agents and adversarial queries | Elias Stengel-Eskin posted on the topic | LinkedIn",
-     "quote": "In multi-agent LLM systems, outputs that seem safe to each agent alone can be combined to spill sensitive info! We define this compositional privacy leakage for LLM agents and introduce Theory-of-Mind and multi-agent Collaborative Consensus defenses to mitigate it.",
-     "context": "In multi-agent LLM systems, outputs that seem safe to each agent alone can be combined to spill sensitive info! We define this compositional privacy leakage for LLM agents and introduce Theory-of-Mind and multi-agent Collaborative Consensus defenses to mitigate it.",
-     "point": "Multi-agent systems suffer from compositional privacy leakage where individually safe outputs combine to expose sensitive information."
-    },
-    {
-     "sub_question": 4,
-     "source_id": "3e190791-a262-4200-9569-1c34b7693557",
-     "url": "https://www.promptfoo.dev/lm-security-db/vuln/multi-agent-compositional-leak-3e63e0df",
-     "title": "Multi-Agent Compositional Leak | LLM Security Database",
-     "quote": "Bypasses privacy mechanisms that rely on detecting sensitive keywords or PII within a single prompt-response turn.",
-     "context": "- Guardrail Circumvention: Bypasses privacy mechanisms that rely on detecting sensitive keywords or PII within a single prompt-response turn.",
-     "point": "Compositional privacy leaks in multi-agent setups circumvent standard single-turn privacy filters and guardrails."
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "While powerful, single LLMs often struggle with multi-dimensional problems requiring varied expertise.\nBy combining multiple agents, each with specialized knowledge, MA-LLMs can tackle complex tasks more effectively.",
+     "context": "While powerful, single LLMs often struggle with multi-dimensional problems requiring varied expertise.\nBy combining multiple agents, each with specialized knowledge, MA-LLMs can tackle complex tasks more effectively.",
+     "point": "Multi-agent systems provide significant advantages over single-agent approaches when tackling complex, multi-dimensional problems that require specialized knowledge and varied expertise."
     }
    ],
    "status": "supported",
-   "reason": "The quotes confirm that outputs safe to individual agents can combine to leak sensitive info, defining this as compositional privacy leakage.",
+   "reason": "The quote directly confirms that MA-LLMs effectively handle complex tasks requiring varied expertise where single LLMs struggle.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "These privacy risks go beyond traditional memorization or single‑turn exposure found in single‑agent models.",
+   "text": "In healthcare diagnostics, multi‑agent LLMs can analyze patient data from multiple perspectives, leading to more accurate diagnoses and treatment plans.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "1b556f27-9ec8-47f8-a320-4a1733e5d0d0",
-     "url": "https://www.linkedin.com/posts/elias-stengel-eskin_we-study-new-privacy-risks-that-emerge-as-activity-7374519117527175168-MB_o",
-     "title": "New privacy risks in multi-agent systems: LLM-backed agents and adversarial queries | Elias Stengel-Eskin posted on the topic | LinkedIn",
-     "quote": "Here, privacy risks go beyond memorization or single-agent exposure.",
-     "context": "LLMs are increasingly deployed in multi-agent settings – imagine teams of collaborative assistants, each with their own private data. Here, privacy risks go beyond memorization or single-agent exposure.",
-     "point": "Privacy risks in multi-agent architectures transcend traditional single-agent exposure and model memorization issues."
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "These experts can provide multi-dimensional solutions, reducing human error and increasing efficiency. For example, MA-LLMs can analyze patient data from multiple perspectives in healthcare diagnostics, leading to more accurate diagnoses and treatment plans.",
+     "context": "These experts can provide multi-dimensional solutions, reducing human error and increasing efficiency. For example, MA-LLMs can analyze patient data from multiple perspectives in healthcare diagnostics, leading to more accurate diagnoses and treatment plans.",
+     "point": "Healthcare diagnostics benefit from MA-LLMs analyzing patient data from multiple perspectives to increase accuracy and efficiency."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that these privacy risks extend beyond memorization or single-agent exposure.",
+   "reason": "The quote explicitly confirms this capability and its outcomes in the context of healthcare diagnostics.",
    "removed": false
   },
   {
-   "sub_question": 5,
-   "text": "Single‑agent LLMs are best suited for focused, context‑limited tasks such as FAQ bots.",
+   "sub_question": 4,
+   "text": "Multi‑agent systems have achieved notable successes in medicine, scientific research, and social simulations.",
    "evidence": [
     {
-     "sub_question": 5,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "Best For: Use cases requiring focused tasks where context is limited, like FAQ bots.",
-     "context": "- Best For: Use cases requiring focused tasks where context is limited, like FAQ bots.",
-     "point": "Single-agent LLMs are ideal for focused, context-limited tasks like FAQ bots."
-    },
-    {
-     "sub_question": 5,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Choose Single-Agent LLMs When: \n  - Your use case is straightforward and well-defined.\n  - You have budget constraints or are just starting.\n  - Your team lacks experience in managing complex systems.",
-     "context": "- Choose Single-Agent LLMs When: \n  - Your use case is straightforward and well-defined.\n  - You have budget constraints or are just starting.\n  - Your team lacks experience in managing complex systems.",
-     "point": "Single-agent LLMs are preferable for straightforward tasks, budget constraints, or inexperienced teams."
+     "sub_question": 4,
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "context": "of multiple LLM agents have attracted increasing attention from researchers (Ke et al., 2025a). MAS extends beyond simple agent-environment interactions by facilitating communication among agents. MAS typically consists of a Meta-LLM and multiple sub-agents. The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs (Ke et al., 2025b). Each agent assumes a distinct role (Shinn et al., 2023) and exchanges messages with others. MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "point": "Application domains where multi-agent systems excel include medicine, scientific research, and social simulations."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms single-agent LLMs are best for focused, context-limited tasks like FAQ bots.",
+   "reason": "The quote explicitly lists medicine, scientific research, and social simulations as domains where multi-agent systems have succeeded.",
    "removed": false
   },
   {
-   "sub_question": 5,
-   "text": "Multi‑agent LLMs excel in complex systems requiring adaptive learning, multi‑faceted interactions, high throughput, and sophisticated user experiences.",
+   "sub_question": 4,
+   "text": "Multi‑agent LLMs face challenges such as complex inter‑agent communication, higher risk of compounded errors, and significant computational overheads.",
    "evidence": [
     {
-     "sub_question": 5,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "Best For: Complex systems requiring adaptive learning and multi-faceted interactions, such as customer engagement platforms.",
-     "context": "- Best For: Complex systems requiring adaptive learning and multi-faceted interactions, such as customer engagement platforms.",
-     "point": "Multi-agent LLMs excel in complex systems that need adaptive learning and multi-faceted interactions."
-    },
-    {
-     "sub_question": 5,
-     "source_id": "24a948c4-71e5-44bc-855c-c1a1a3bf9d5e",
-     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
-     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
-     "quote": "- Choose Multi-Agent LLMs When: \n  - You require high throughput and can manage the complexity.\n  - Your business needs to adapt quickly to changing demands.\n  - You aim to provide a more sophisticated user experience.",
-     "context": "- Choose Multi-Agent LLMs When: \n  - You require high throughput and can manage the complexity.\n  - Your business needs to adapt quickly to changing demands.\n  - You aim to provide a more sophisticated user experience.",
-     "point": "Multi-agent LLMs should be selected when high throughput, rapid adaptation, and sophisticated experiences are needed."
+     "sub_question": 4,
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "Despite their potential, MA-LLMs face several challenges. Inter-agent communication can be complex, and the risk of compounded errors is higher when multiple agents are involved. Additionally, computational overheads can be significant, requiring efficient algorithms and architectures.",
+     "context": "Despite their potential, MA-LLMs face several challenges. Inter-agent communication can be complex, and the risk of compounded errors is higher when multiple agents are involved. Additionally, computational overheads can be significant, requiring efficient algorithms and architectures.",
+     "point": "Added complexities and challenges include complex inter-agent communication, higher risk of compounded errors, and significant computational overheads."
     }
    ],
    "status": "supported",
-   "reason": "The quotes support that multi-agent LLMs are suited for complex systems involving adaptive learning, multi-faceted interactions, high throughput, and sophisticated user experiences.",
+   "reason": "The quote directly identifies these three specific challenges as being faced by MA-LLMs.",
    "removed": false
   }
  ],
  "first_check": {
-  "supported": 15,
-  "partial": 2
+  "supported": 16
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 103.6,
- "tokens": 27409,
- "cost_usd": 0.017472
+ "seconds": 87.7,
+ "tokens": 19776,
+ "cost_usd": 0.013752
 }

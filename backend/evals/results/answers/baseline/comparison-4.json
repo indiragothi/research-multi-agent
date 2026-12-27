@@ -1,0 +1,100 @@
+{
+ "question_id": "comparison-4",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "pgvector lets you keep relational data and vectors in a single Postgres store, avoiding a separate sync pipeline.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "1a8fd7b6-71a9-4560-9255-54a023a67cc1",
+     "url": "https://postgresqlhtx.com/what-is-pgvector-and-when-you-should-use-it-instead-of-a-dedicated-vector-db",
+     "title": "pgvector vs Vector Database: When to Use Each",
+     "quote": "Architecture | Single store for relational + vectors; no sync pipeline.",
+     "context": "# What Is pgvector and When You Should Use It Instead of a Dedicated Vector DB\nHigh‑level trade‑offs\n| Aspect | pgvector in Postgres | Dedicated vector DB |\n|---|---|---|\n| Architecture | Single store for relational + vectors; no sync pipeline. | Separate service; usually requires CDC/ETL from primary DB. |\n| Performance | Good for small–mid datasets; ANN indexes available but not always best at extreme scale. | Optimized ANN engine and clustering for very large, high‑QPS workloads. | [...] \n| Cost | Reuses existing Postgres infra; no extra license; may need larger instances. | Additional managed service cost but better hardware efficiency for pure vector load. |\n| Operations | One stack to run, backup, secure, and monitor. | Extra system with its own HA, backups, upgrades, and ACLs. | [...] \n| Feature set | Strong SQL, ACID, joins; evolving vector features. | Rich vector‑centric features, hybrid search, clustering options. |\n| Team skills | Leverages existing Postgres expertise. | Requires learning a new API, query language, and operational model. |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "pgvector performs well for small‑mid datasets but its ANN indexes can strain memory and latency beyond about 50 million vectors.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Scale breakpoints where pgvector starts to strain | 50M+ vectors | HNSW strains RAM | Hours+ | p99 degrades under load without vertical scaling",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Using pgvector avoids extra service costs and leverages existing Postgres infrastructure, while dedicated vector DBs add managed service expenses.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "5a6ae1b1-ca65-4d7c-b713-094009d7cca4",
+     "url": "https://postgresqlhtx.com/what-is-pgvector-and-when-you-should-use-it-instead-of-a-dedicated-vector-db",
+     "title": "pgvector vs Vector Database: When to Use Each",
+     "quote": "Cost | Reuses existing Postgres infra; no extra license; may need larger instances. | Additional managed service cost but better hardware efficiency for pure vector load.",
+     "context": "# What Is pgvector and When You Should Use It Instead of a Dedicated Vector DB\nHigh‑level trade‑offs\n| Aspect | pgvector in Postgres | Dedicated vector DB |\n|---|---|---|\n| Architecture | Single store for relational + vectors; no sync pipeline. | Separate service; usually requires CDC/ETL from primary DB. |\n| Performance | Good for small–mid datasets; ANN indexes available but not always best at extreme scale. | Optimized ANN engine and clustering for very large, high‑QPS workloads. | [...] \n| Cost | Reuses existing Postgres infra; no extra license; may need larger instances. | Additional managed service cost but better hardware efficiency for pure vector load. |\n| Operations | One stack to run, backup, secure, and monitor. | Extra system with its own HA, backups, upgrades, and ACLs. | [...] \n| Feature set | Strong SQL, ACID, joins; evolving vector features. | Rich vector‑centric features, hybrid search, clustering options. |\n| Team skills | Leverages existing Postgres expertise. | Requires learning a new API, query language, and operational model. |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "pgvector provides strong SQL, ACID transactions, and native joins, which dedicated vector stores typically lack.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "0e5a58b3-a474-4237-a769-02a04d1a2e78",
+     "url": "https://postgresqlhtx.com/what-is-pgvector-and-when-you-should-use-it-instead-of-a-dedicated-vector-db",
+     "title": "pgvector vs Vector Database: When to Use Each",
+     "quote": "Feature set | Strong SQL, ACID, joins; evolving vector features. | Rich vector‑centric features, hybrid search, clustering options.",
+     "context": "# What Is pgvector and When You Should Use It Instead of a Dedicated Vector DB\nHigh‑level trade‑offs\n| Aspect | pgvector in Postgres | Dedicated vector DB |\n|---|---|---|\n| Architecture | Single store for relational + vectors; no sync pipeline. | Separate service; usually requires CDC/ETL from primary DB. |\n| Performance | Good for small–mid datasets; ANN indexes available but not always best at extreme scale. | Optimized ANN engine and clustering for very large, high‑QPS workloads. | [...] \n| Cost | Reuses existing Postgres infra; no extra license; may need larger instances. | Additional managed service cost but better hardware efficiency for pure vector load. |\n| Operations | One stack to run, backup, secure, and monitor. | Extra system with its own HA, backups, upgrades, and ACLs. | [...] \n| Feature set | Strong SQL, ACID, joins; evolving vector features. | Rich vector‑centric features, hybrid search, clustering options. |\n| Team skills | Leverages existing Postgres expertise. | Requires learning a new API, query language, and operational model. |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "When you need extreme scale (billions of vectors) or very high concurrency, dedicated vector databases are architected for distributed indexing and sharding, which pgvector does not provide.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Extreme Scale | Billions of vectors. Dedicated databases are architected for massive scale. Distributed indexing, sharding, and query routing are first‑class concerns.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Building large HNSW indexes in pgvector is slower (2‑5×) than in specialized vector stores and consumes PostgreSQL shared memory.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "b317c4df-9c0e-4200-8be4-dd58a6644d09",
+     "url": "https://yobitel.com/knowledge-base/pgvector",
+     "title": "pgvector — Knowledge Base",
+     "quote": "Trade-off versus dedicated vector databases — slower to build large indices (parallel build helps since 0.6 but still trails Qdrant or Milvus by 2-5x), less specialised filter optimisation at extreme scale (above ~500M vectors per node), no built-in vector-aware sharding.",
+     "context": "TL;DR\n- Trade-off versus dedicated vector databases — slower to build large indices (parallel build helps since 0.6 but still trails Qdrant or Milvus by 2-5x), less specialised filter optimisation at extreme scale (above ~500M vectors per node), no built-in vector-aware sharding. Most teams under hundreds of millions of vectors never hit those limits.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.2,
+ "tokens": 1875,
+ "cost_usd": 0.00081901
+}

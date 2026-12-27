@@ -1,0 +1,66 @@
+{
+ "question_id": "conflict-5",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "In real-world environments with complex codebases, experienced developers often take longer when using AI coding assistants.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "924807e4-1909-4a4f-8160-23b283a1366d",
+     "url": "https://twnside.org/measuring-developer-productivity-with-ai-coding-assistants-throughput-and-quality",
+     "title": "Measuring Developer Productivity with AI Coding Assistants: Throughput and Quality",
+     "quote": "But in real-world environments with complex codebases, experienced developers often take 19% longer when using AI, because they spend more time reviewing, debugging, and rewriting AI-generated code.",
+     "context": "# Final Thought: AI Doesn’t Replace Judgment-It Demands More of It\n## Do AI coding assistants really make developers faster?\nSometimes-but not always. In controlled tests on simple tasks, AI can cut time by 30-55%. But in real-world environments with complex codebases, experienced developers often take 19% longer when using AI, because they spend more time reviewing, debugging, and rewriting AI-generated code. Speed gains are real for boilerplate tasks, but they vanish when code quality, architecture, and maintainability matter.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "A randomized trial with experienced open‑source developers found that AI assistance made tasks 19% slower.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "62967ce4-666d-49f2-a1bb-ea426c70db1b",
+     "url": "https://adilsoukaini.hashnode.dev/ai-coding-assistants-and-productivity-what-the-research-actually-says",
+     "title": "AI Coding Assistants and Productivity: What the Research Actually Says",
+     "quote": "The best‑known randomised trial on experienced developers working in their own large codebases found they were 19% slower with AI.",
+     "context": "# AI Coding Assistants and Productivity: What the Research Actually Says\nThe research on AI coding assistants does not give one number. Controlled experiments on well-defined tasks show large speedups (55% faster in GitHub's 2022 study), field experiments in companies show a smaller but real gain (about 26% more completed tasks), and the best-known randomised trial on experienced developers working in their own large codebases found they were 19% slower with AI. At team level, Google's DORA research finds more throughput but less stability. [...] \n## The main studies, side by side\n### GitHub's controlled experiment (2022)\nGitHub asked 95 professional developers to write an HTTP server in JavaScript. Those using Copilot finished in 1 hour 11 minutes on average, against 2 hours 41 minutes without it: 55% faster. 78% of the Copilot group completed the task, against 70% without. This is the source of the often-quoted \"55%\" figure. It measured one greenfield, clearly specified task, which is close to the best case for an assistant. [...] \n### METR's randomised trial with experienced open-source developers (2025)\nMETR recruited 16 experienced developers from large open-source repositories they already maintained. Each of 246 real issues (about two hours each) was randomly assigned to \"AI allowed\" or \"AI not allowed\". The main tool was Cursor Pro with Claude 3.5/3.7 Sonnet. With AI, tasks took 19% longer. Before starting, the developers expected a 24% speedup; after finishing, they ",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The METR trial, the most rigorous independent study, reported experienced developers were 19% slower on real‑world tasks despite expecting a speedup.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "0c8f1ed9-ae57-4adf-83c3-07ccc2476a08",
+     "url": "https://www.bestprompt.art/ai-coding-assistants-vs-human-programmers",
+     "title": "AI Coding Assistants vs Human Programmers",
+     "quote": "The METR trial (July 2025) found experienced developers on complex, real‑world codebases were actually 19% slower — while believing themselves to be faster.",
+     "context": "# AI Coding Assistants vs Human Programmers —Who Actually Wins?\n- The productivity gains are real — but heavily context-dependent. GitHub’s controlled study found developers completed simple, well-defined tasks 55% faster with Copilot. The METR trial (July 2025) found experienced developers on complex, real-world codebases were actually 19% slower — while believing themselves to be faster. [...] \nThe marketing says AI coding assistants make developers 55% faster, 78% more likely to finish tasks, and capable of handling 90% of code generation by 2026. The most rigorous independent trial published in 2025 found experienced developers were 19% slower with these tools on real-world tasks. Both of these things are simultaneously true. Understanding why requires looking at what each study actually measured — and what it didn’t. [...] METR Study (July 2025):16 experienced open-source developers, 246 real tasks on complex codebases (avg. 1M+ lines of code). AI-assisted developers were 19% slower on average. Developers predicted 24% speedup; reported 20% speedup; actual result: −19%. This is a randomized controlled trial. Source: METR.org — “Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity,” July 10, 2025",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.2,
+ "tokens": 1641,
+ "cost_usd": 0.00065819
+}

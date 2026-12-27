@@ -29,6 +29,9 @@ Rules:
 - Do not repeat a claim in other words.
 - A claim says no more than its evidence. Keep the limits of the evidence: if a quote is about one
   dataset, study or product, the claim says so.
+- Do not make a claim stronger than the quote. Add no words such as "significantly", "often",
+  "typically" or "best" unless the quote says so. Keep "can", "may" and every condition.
+- State only the finding. Do not add what it shows, means or leads to, unless the quote says it.
 - Add nothing from your own knowledge.
 - Start with 1 to 3 claims with sub_question 0 that answer the main question directly.
 - Then write 2 to 4 claims for each sub-question that has evidence.

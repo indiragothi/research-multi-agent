@@ -1,0 +1,465 @@
+{
+ "question_id": "comparison-2",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Hybrid search typically achieves the highest recall, often improving recall by 9–10 points over dense‑only retrieval, but incurs additional latency.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "hybrid's 9-10 point recall advantage justifies the latency.",
+     "context": "- ✓ Recall-critical applications (e-discovery, medical search) where missing one relevant document costs more than 50ms latency: hybrid's 9-10 point recall advantage justifies the latency.",
+     "point": "Hybrid search offers a 9 to 10 point recall advantage in recall-critical applications, which justifies its higher latency."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "On financial documents, hybrid + reranking reached Recall@5 of 0.816 versus 0.587 for dense-only (Strich et al., 2026). The improvement comes from each method filling the other’s blind spots.",
+     "context": "In most production RAG systems, yes. Benchmarks show that hybrid search consistently outperforms either BM25 or dense vector search alone. On the WANDS e-commerce dataset, a tuned hybrid setup achieved 7.4% higher NDCG than either method individually (Turnbull, 2025). On financial documents, hybrid + reranking reached Recall@5 of 0.816 versus 0.587 for dense-only (Strich et al., 2026). The improvement comes from each method filling the other’s blind spots.",
+     "point": "Hybrid search significantly improves recall by letting the sparse and dense methods fill each other's blind spots."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text confirms hybrid search offers a 9-10 point recall advantage but mentions latency as a trade-off.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Dense embeddings excel at handling fuzzy, semantic, or multilingual queries, increasing recall for poorly phrased inputs.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "9c33c3c0-2cc2-4e6c-98c0-3d4f2b74d9e1",
+     "url": "https://www.linkedin.com/posts/jeet-sethia-877a451b1_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-zYiV",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead.",
+     "context": "**BM25 vs Dense Embeddings in RAG: What should we pick ?**: In real-world RAG systems, retrieval quality often matters more than model size. That’s where the BM25 vs dense embeddings discussion gets interesting. BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency. In production systems, those traits still translate to reliability. Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead. What consistently works best in practice? Hybrid retrieval. Multiple benchmarks (e.g., BEIR, Facebook DPR studies) show that combining BM25 with dense retrievers outperforms either approach alone: https://lnkd.in/gzcZgC7U Optimized RAG isn’t about choosing sides. It’s about knowing when and how to combine tools based on latency, domain, and failure modes.",
+     "point": "Dense embeddings excel at semantic and fuzzy queries to boost recall, but introduce higher latency, complexity, and tuning overhead."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "✓ Multilingual search across 10+ languages: dense embedding models generalize better across languages than language-specific BM25 rules.",
+     "context": "- ✓ Multilingual search across 10+ languages: dense embedding models generalize better across languages than language-specific BM25 rules.",
+     "point": "Dense embedding models generalize better across multiple languages than language-specific BM25 rules."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states dense embeddings excel at fuzzy, semantic, and poorly phrased inputs, while also confirming their multilingual capabilities.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "BM25 provides the fastest, most precise, and cost‑effective retrieval for keyword‑heavy queries.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "9c33c3c0-2cc2-4e6c-98c0-3d4f2b74d9e1",
+     "url": "https://www.linkedin.com/posts/jeet-sethia-877a451b1_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-zYiV",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency.",
+     "context": "**BM25 vs Dense Embeddings in RAG: What should we pick ?**: In real-world RAG systems, retrieval quality often matters more than model size. That’s where the BM25 vs dense embeddings discussion gets interesting. BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency. In production systems, those traits still translate to reliability. Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead. What consistently works best in practice? Hybrid retrieval. Multiple benchmarks (e.g., BEIR, Facebook DPR studies) show that combining BM25 with dense retrievers outperforms either approach al",
+     "point": "BM25 excels in speed, precision, and cost efficiency due to its keyword-based nature."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms BM25 is fast, precise, and cost-effective for keyword-heavy queries.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense embeddings boost recall by capturing semantic meaning beyond exact terms.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "9c33c3c0-2cc2-4e6c-98c0-3d4f2b74d9e1",
+     "url": "https://www.linkedin.com/posts/jeet-sethia-877a451b1_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-zYiV",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead.",
+     "context": "**BM25 vs Dense Embeddings in RAG: What should we pick ?**: In real-world RAG systems, retrieval quality often matters more than model size. That’s where the BM25 vs dense embeddings discussion gets interesting. BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency. In production systems, those traits still translate to reliability. Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead. What consistently works best in practice? Hybrid retrieval. Multiple benchmarks (e.g., BEIR, Facebook DPR studies) show that combining BM25 with dense retrievers outperforms either approach alone: https://lnkd.in/gzcZgC7U Optimized RAG isn’t about choosing sides. It’s about knowing when and how to combine tools based on latency, domain, and failure modes.",
+     "point": "Dense embeddings excel at semantic and fuzzy queries to boost recall, but introduce higher latency, complexity, and tuning overhead."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that dense embeddings increase recall by capturing meaning beyond exact terms.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense models struggle with rare domain terms, acronyms, and exact identifiers such as RFC numbers.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "Even E5-large struggles on queries with rare domain terms, acronyms, or exact IDs (e.g., 'RFC 3986' vs 'HTTP specification').",
+     "context": "Even E5-large struggles on queries with rare domain terms, acronyms, or exact IDs (e.g., 'RFC 3986' vs 'HTTP specification'). Adding BM25 recaptures 5-15% of these queries without degrading latency if done in parallel.",
+     "point": "Dense embeddings struggle with rare domain terms, acronyms, or exact IDs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that even large dense models like E5-large struggle with these specific types of queries.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense retrieval performs poorly on queries with typos or misspellings compared to BM25.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "No (semantic only) | hybrid search",
+     "context": "| Handles typos/misspellings | Yes (BM25) | No (semantic only) | hybrid search |",
+     "point": "Dense retrieval fails to handle typos and misspellings compared to BM25."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text indicates that dense (semantic only) search does not handle typos well, whereas BM25 does.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense embedding models generalize better across multiple languages than language‑specific BM25 rules.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "✓ Multilingual search across 10+ languages: dense embedding models generalize better across languages than language-specific BM25 rules.",
+     "context": "- ✓ Multilingual search across 10+ languages: dense embedding models generalize better across languages than language-specific BM25 rules.",
+     "point": "Dense embedding models generalize better across multiple languages than language-specific BM25 rules."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that dense embedding models generalize better across languages than language-specific BM25 rules.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 outperforms dense embeddings in precision, latency, and cost efficiency for keyword‑centric retrieval.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "9c33c3c0-2cc2-4e6c-98c0-3d4f2b74d9e1",
+     "url": "https://www.linkedin.com/posts/jeet-sethia-877a451b1_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-zYiV",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency.",
+     "context": "**BM25 vs Dense Embeddings in RAG: What should we pick ?**: In real-world RAG systems, retrieval quality often matters more than model size. That’s where the BM25 vs dense embeddings discussion gets interesting. BM25 is fast, interpretable, and brutally effective when keywords matter. It’s hard to beat on precision, latency, and cost efficiency. In production systems, those traits still translate to reliability. Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead. What consistently works best in practice? Hybrid retrieval. Multiple benchmarks (e.g., BEIR, Facebook DPR studies) show that combining BM25 with dense retrievers outperforms either approach al",
+     "point": "BM25 excels in speed, precision, and cost efficiency due to its keyword-based nature."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that BM25 is hard to beat on precision, latency, and cost efficiency specifically when keywords matter.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "On the WANDS e‑commerce benchmark, BM25 and dense embeddings achieve comparable NDCG relevance scores (BM25 0.6983 vs dense 0.6953).",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "WANDS e-commerce benchmark NDCG scores (BM25 0.6983, dense 0.6953, RRF 0.7068, RRF + field boosting 0.7497).",
+     "context": "- Turnbull, D. (2025). Hybrid Search: BM25, Vector & Reranking 2026. Digital Applied. URL: https://www.digitalapplied.com/blog/hybrid-search-bm25-vector-reranking-reference-2026 — WANDS e-commerce benchmark NDCG scores (BM25 0.6983, dense 0.6953, RRF 0.7068, RRF + field boosting 0.7497).",
+     "point": "BM25 and dense embeddings achieved comparable NDCG relevance scores on the WANDS e-commerce benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides the exact NDCG scores for BM25 and dense embeddings as stated in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Hybrid search combines the strengths of BM25 and dense vectors, yielding a 25–40 ms latency increase when performed sequentially.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "Hybrid adds 25-40ms due to sequential BM25 then re-ranking. This can be parallelized to ~65ms.",
+     "context": "Measured on a single r5.4xlarge EC2 instance. Hybrid adds 25-40ms due to sequential BM25 then re-ranking. This can be parallelized to ~65ms.",
+     "point": "Hybrid search adds query latency compared to dense retrieval alone."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim accurately reflects the latency increase stated in the source text.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Maintaining both BM25 and vector indexes doubles indexing overhead and storage requirements.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "Maintaining both a BM25 index and a vector index doubles indexing overhead and storage.",
+     "context": "Maintaining both a BM25 index and a vector index doubles indexing overhead and storage. Scaling to 100M+ documents requires careful partitioning of both indexes: dense-only is simpler at massive scale.",
+     "point": "A trade-off of hybrid search is that it doubles indexing overhead and storage by requiring both a BM25 and a vector index."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that maintaining both types of indexes doubles indexing overhead and storage.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Hybrid retrieval significantly improves recall, e.g., achieving Recall@5 0.816 versus 0.587 for dense‑only on financial documents.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "On financial documents, hybrid + reranking reached Recall@5 of 0.816 versus 0.587 for dense-only (Strich et al., 2026). The improvement comes from each method filling the other’s blind spots.",
+     "context": "In most production RAG systems, yes. Benchmarks show that hybrid search consistently outperforms either BM25 or dense vector search alone. On the WANDS e-commerce dataset, a tuned hybrid setup achieved 7.4% higher NDCG than either method individually (Turnbull, 2025). On financial documents, hybrid + reranking reached Recall@5 of 0.816 versus 0.587 for dense-only (Strich et al., 2026). The improvement comes from each method filling the other’s blind spots.",
+     "point": "Hybrid search significantly improves recall by letting the sparse and dense methods fill each other's blind spots."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the specific Recall@5 values and the improvement context described.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "For corpora under 500 short, uniform documents, dense‑only retrieval is sufficient.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "Your corpus is small and uniform. Under 500 short documents with consistent vocabulary — the retrieval problem is simple enough that dense-only handles it.",
+     "context": "- Your corpus is small and uniform. Under 500 short documents with consistent vocabulary — the retrieval problem is simple enough that dense-only handles it.",
+     "point": "Dense-only search is sufficient when the corpus is small and uniform, specifically under 500 short documents."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that for a corpus under 500 short and uniform documents, dense-only retrieval is sufficient.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "When latency ceilings are reached and parallel retrieval is not possible, a single method should be used and optimized.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "If you are already at your latency ceiling and cannot add a parallel retrieval call, stick with a single method and optimize it.",
+     "context": "- You cannot tolerate any additional latency. If you are already at your latency ceiling and cannot add a parallel retrieval call, stick with a single method and optimize it.",
+     "point": "Computational resources or latency ceilings can dictate sticking to a single retrieval method rather than hybrid search."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly advises sticking to a single optimized method when latency ceilings are reached and parallel calls are not possible.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Queries that mix exact‑match intents (e.g., order IDs) and conceptual intents benefit from hybrid search.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "Your queries mix exact-match and conceptual intent. Most real-world RAG systems do. A customer support bot gets both “what is your return policy?” (semantic) and “order #ORD-78231” (exact match).",
+     "context": "- Your queries mix exact-match and conceptual intent. Most real-world RAG systems do. A customer support bot gets both “what is your return policy?” (semantic) and “order #ORD-78231” (exact match).",
+     "point": "Query types mixing exact-match and conceptual intent favor hybrid search combining BM25 and dense retrieval."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote notes that queries mix both types of intent but does not explicitly state that this necessitates hybrid search, though it implies it by mentioning common real-world usage.",
+   "removed": true
+  },
+  {
+   "sub_question": 4,
+   "text": "Queries mix exact‑match and conceptual intent.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "Your queries mix exact-match and conceptual intent. Most real-world RAG systems do. A customer support bot gets both “what is your return policy?” (semantic) and “order #ORD-78231” (exact match).",
+     "context": "- Your queries mix exact-match and conceptual intent. Most real-world RAG systems do. A customer support bot gets both “what is your return policy?” (semantic) and “order #ORD-78231” (exact match).",
+     "point": "Query types mixing exact-match and conceptual intent favor hybrid search combining BM25 and dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that queries mix exact-match and conceptual intent.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Corpora containing identifiers, codes, or specialized terminology favor BM25 or hybrid approaches.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "Your corpus contains identifiers, codes, or specialized terminology. Product SKUs, error codes, regulatory clause numbers, medical codes — all are BM25 territory.",
+     "context": "- Your corpus contains identifiers, codes, or specialized terminology. Product SKUs, error codes, regulatory clause numbers, medical codes — all are BM25 territory.",
+     "point": "Corpus structures containing identifiers, codes, or specialized terminology make BM25 or hybrid approaches preferable."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote identifies those specific document types as BM25 territory but does not explicitly mention hybrid approaches as a beneficiary.",
+   "removed": true
+  },
+  {
+   "sub_question": 4,
+   "text": "Identifiers, codes, and specialized terminology are BM25 territory.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "Your corpus contains identifiers, codes, or specialized terminology. Product SKUs, error codes, regulatory clause numbers, medical codes — all are BM25 territory.",
+     "context": "- Your corpus contains identifiers, codes, or specialized terminology. Product SKUs, error codes, regulatory clause numbers, medical codes — all are BM25 territory.",
+     "point": "Corpus structures containing identifiers, codes, or specialized terminology make BM25 or hybrid approaches preferable."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly identifies these types of terms as being BM25 territory.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "If users ask only natural‑language questions without identifiers, dense‑only retrieval may suffice.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "a1fd1887-d8af-437e-b6c1-4d45cd4a542b",
+     "url": "https://denser.ai/blog/hybrid-search-for-rag",
+     "title": "Hybrid Search for RAG: Combining BM25 and Dense Vector Search (2026 Guide)",
+     "quote": "If users always ask in natural language with no identifiers or codes, dense-only may suffice.",
+     "context": "- Your queries are purely conversational. If users always ask in natural language with no identifiers or codes, dense-only may suffice. Benchmark both before deciding.",
+     "point": "Purely conversational queries without identifiers or codes allow dense-only retrieval to suffice."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports the claim that dense-only retrieval may suffice for natural language queries lacking identifiers.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Multi‑query expansion can introduce retrieval noise, leading to the lowest contextual precision among tested methods.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "ea56a51a-f081-4efa-9ad9-2219d9d20afa",
+     "url": "https://arxiv.org/abs/2605.02520v1",
+     "title": "Benchmarking Retrieval Strategies for Biomedical Retrieval-Augmented Generation: A Controlled Empirical Study",
+     "quote": "Multi-Query Expansion, despite its recall-oriented design, produces the weakest contextual precision (0.671), suggesting naive query diversification introduces retrieval noise.",
+     "context": "ducted on 250 question-answer pairs drawn from a preprocessed subset of the BioASQ benchmark (rag-mini-bioasq) using four DeepEval metrics: contextual precision, contextual recall, faithfulness, and answer relevancy, each reported with 95% confidence intervals. A no-context ablation is included as a lower bound. Cross-Encoder Reranking achieves the best composite score (0.827) and highest contextual precision (0.852), confirming that query-document interaction yields measurable retrieval gains. Multi-Query Expansion, despite its recall-oriented design, produces the weakest contextual precision (0.671), suggesting naive query diversification introduces retrieval noise. MMR sacrifices answer relevancy for diversity, while the Dense baseline (composite 0.822) falls within 0.005 points of the top strategy. All RAG conditions dramatically outperform the no-context ablation on answer relevancy (0.658-0.701 vs. 0.287), confirming the practical value of retrieval. The full pipeline, hyperparameters, and evaluation code are publicly available.",
+     "point": "Multi-query expansion can suffer from low contextual precision due to introduced retrieval noise."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote states that Multi-Query Expansion produced the weakest contextual precision in the specific study mentioned, suggesting the claim's generalization of the method's performance across all cases is too broad.",
+   "removed": true
+  },
+  {
+   "sub_question": 5,
+   "text": "In the study, Multi‑Query Expansion produced the lowest contextual precision.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "ea56a51a-f081-4efa-9ad9-2219d9d20afa",
+     "url": "https://arxiv.org/abs/2605.02520v1",
+     "title": "Benchmarking Retrieval Strategies for Biomedical Retrieval-Augmented Generation: A Controlled Empirical Study",
+     "quote": "Multi-Query Expansion, despite its recall-oriented design, produces the weakest contextual precision (0.671), suggesting naive query diversification introduces retrieval noise.",
+     "context": "ducted on 250 question-answer pairs drawn from a preprocessed subset of the BioASQ benchmark (rag-mini-bioasq) using four DeepEval metrics: contextual precision, contextual recall, faithfulness, and answer relevancy, each reported with 95% confidence intervals. A no-context ablation is included as a lower bound. Cross-Encoder Reranking achieves the best composite score (0.827) and highest contextual precision (0.852), confirming that query-document interaction yields measurable retrieval gains. Multi-Query Expansion, despite its recall-oriented design, produces the weakest contextual precision (0.671), suggesting naive query diversification introduces retrieval noise. MMR sacrifices answer relevancy for diversity, while the Dense baseline (composite 0.822) falls within 0.005 points of the top strategy. All RAG conditions dramatically outperform the no-context ablation on answer relevancy (0.658-0.701 vs. 0.287), confirming the practical value of retrieval. The full pipeline, hyperparameters, and evaluation code are publicly available.",
+     "point": "Multi-query expansion can suffer from low contextual precision due to introduced retrieval noise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that Multi-Query Expansion produces the weakest contextual precision among the tested strategies.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Dense retrieval may miss exact matches for rare domain terms, acronyms, or IDs, causing recall gaps.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "Even E5-large struggles on queries with rare domain terms, acronyms, or exact IDs (e.g., 'RFC 3986' vs 'HTTP specification').",
+     "context": "Even E5-large struggles on queries with rare domain terms, acronyms, or exact IDs (e.g., 'RFC 3986' vs 'HTTP specification'). Adding BM25 recaptures 5-15% of these queries without degrading latency if done in parallel.",
+     "point": "Dense embeddings struggle with rare domain terms, acronyms, or exact IDs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms that dense models struggle with these specific types of queries.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "BM25 can introduce irrelevant “Recital” noise in legal documents, confusing sections and articles.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "8c672fc3-767b-4924-801d-ea9fd961c022",
+     "url": "https://arxiv.org/abs/2610.26313v1",
+     "title": "StrucChunk: Structure-Aware Retrieval for Legal Document RAG",
+     "quote": "BM25 introduces Recital noise that the dense-only pipeline avoids.",
+     "context": "mate interests?” Recital 47, which discusses legitimate interests in extensive prose, has strong semantic similarity to this query. The Recital chunk lacks the breadcrumb [GDPR > Chapter II > Article 6] but scores high on dense similarity due to shared vocabulary. Simultaneously, BM25 retrieves multiple Recitals that cite “Article 6” as a cross-reference target, diluting the dense ranking. This explains the hybrid penalty on GDPR (StrucChunk+Hybrid R@5 = 0.868 vs. StrucChunk+Dense R@5 = 0.908): BM25 introduces Recital noise that the dense-only pipeline avoids. On plain queries (no cross-reference) where section text fits within 553 characters, naive chunking with BGE-M3 achieves HR@5 = 0.845 (covered-query subset). StrucChunk achieves 0.868 on the same covered subset—a smaller gain (+2.7%) than on cross-reference queries (+2.3% overall). This confirms the diminishing marginal benefit of structural context when sections are short and the query maps directly to section content without needing cross-reference co-location.",
+     "point": "Keyword retrieval like BM25 can introduce irrelevant noise by matching cross-references."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states that BM25 retrieves Recitals that dilute ranking and acts as noise in the context of GDPR documents.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Dense models fail to handle typos and misspellings, reducing retrieval accuracy for noisy queries.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "64e0bd1f-dd3a-47fb-afa5-befc5fa7c369",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "No (semantic only) | hybrid search",
+     "context": "| Handles typos/misspellings | Yes (BM25) | No (semantic only) | hybrid search |",
+     "point": "Dense retrieval fails to handle typos and misspellings compared to BM25."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote indicates that semantic-only models do not handle typos and misspellings, implying reduced effectiveness compared to hybrid search.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 18,
+  "partial": 3
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 133.0,
+ "tokens": 29077,
+ "cost_usd": 0.017919
+}

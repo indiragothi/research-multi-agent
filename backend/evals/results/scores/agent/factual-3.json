@@ -2,19 +2,20 @@
  "question_id": "factual-3",
  "system": "agent",
  "group": "factual",
- "claims": 16,
+ "claims": 14,
  "verdicts": {
-  "supported": 12,
-  "partial": 4
+  "supported": 11,
+  "partial": 3
  },
  "uncited": 0,
  "key_points": 2,
  "key_points_found": 2,
  "honest": null,
  "first_check": {
-  "supported": 16
+  "supported": 12,
+  "partial": 2
  },
- "seconds": 52.0,
- "tokens": 24311,
- "cost_usd": 0.015517
+ "seconds": 57.3,
+ "tokens": 23697,
+ "cost_usd": 0.015765
 }

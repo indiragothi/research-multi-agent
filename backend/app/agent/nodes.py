@@ -73,8 +73,9 @@ class Nodes:
         return {"sub_questions": result.output.sub_questions[: self.s.max_sub_questions]}
 
     async def wait_for_approval(self, state: State) -> State:
-        await self.d.runs.set_status(state["run_id"], RunStatus.AWAITING_APPROVAL)
         planned = state["sub_questions"]
+        await self.d.runs.save_sub_questions(state["run_id"], [item.text for item in planned])
+        await self.d.runs.set_status(state["run_id"], RunStatus.AWAITING_APPROVAL)
         # The graph stops here and is saved. It continues with the user's final list.
         approved: list[str] = interrupt({"sub_questions": [item.text for item in planned]})
         queries = {item.text: item.search_query for item in planned}
