@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
 
-from app.agent.prompts import DATA_RULE
+from app.agent.prompts import DATA_RULE, as_data
 from app.agent.schemas import Claim
 from app.config import Settings
 from app.database.models import ClaimStatus
@@ -116,9 +116,8 @@ class Verifier:
         if await self._calls_left(run_id) < 1 + batches_needed(len(failed)):
             return {}
         listed = "\n\n".join(
-            f"Claim {number}: {claim.text}\nProblem: {claim.reason}\n<data>\n"
-            + "\n".join(f'"{item.quote}"' for item in claim.evidence)
-            + "\n</data>"
+            f"Claim {number}: {claim.text}\nProblem: {claim.reason}\n"
+            + as_data("\n".join(f'"{item.quote}"' for item in claim.evidence))
             for number, claim in enumerate(failed, start=1)
         )
         try:

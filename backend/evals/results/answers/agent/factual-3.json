@@ -1,0 +1,320 @@
+{
+ "question_id": "factual-3",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The lost‑in‑the‑middle problem is a failure mode of transformer‑based language models where information at the beginning and end of a long context is used far better than information buried in the middle.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "3258ec4b-ce1b-49dc-be6a-5629e9476eb7",
+     "url": "https://www.youtube.com/watch?v=qDfTO9i4iSg",
+     "title": "What is Lost in the Middle?",
+     "quote": "Lost in the middle is the finding that language models use information at the start and end of a long context far better than information buried in the middle",
+     "context": "Lost in the middle is the finding that language models use information at the start and end of a long context far better than information buried in the middle — accuracy versus the position of the key fact traces a U-shape that persists even in long-context models, so a large window isn't the same as one the model reliably uses throughout; the practical fix is to place the most important information at the start or end. [...]",
+     "point": "Defines lost-in-the-middle as better utilization of information at the start and end of a long context compared to the middle."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "1eced440-f7e1-4f64-8b9d-a32680a4af38",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "The 'Lost in the Middle' phenomenon is a documented failure mode of transformer-based language models where recall performance degrades significantly for information positioned in the center of a long context window, relative to content at the very beginning or very end.",
+     "context": "The 'Lost in the Middle' phenomenon is a documented failure mode of transformer-based language models where recall performance degrades significantly for information positioned in the center of a long context window, relative to content at the very beginning or very end. This occurs because the self-attention mechanism, particularly in decoder-only architectures, exhibits a U-shaped attention curve: tokens at the start benefit from the initial positional bias, and tokens at the end benefit from recency bias during autoregressive generation. Empirical studies by Liu et al. (2023) demonstrated that when models like GPT-3.5-Turbo and Claude are asked to retrieve a specific fact from a long document, accuracy can drop from near-perfect at the extremes to below 50%",
+     "point": "Describes it as a failure mode where recall performance drops for information in the center of a long context window."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim accurately reflects the definition of the lost-in-the-middle problem provided in the quotes.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "It manifests as a U‑shaped attention bias that causes models to allocate higher attention to tokens at the edges of the input regardless of their relevance.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance.",
+     "context": "Large language models (LLMs), even when specifically trained to process long input contexts, struggle to capture relevant information located in the middle of their input. This phenomenon has been known as the lost-in-the-middle problem. In this work, we make three contributions. First, we set out to understand the factors that cause this phenomenon. In doing so, we establish a connection between lost-in-the-middle to LLMs’ intrinsic attention bias: LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance. Second, we mitigate this positional bias through a calibration mechanism, found-in-the-middle, that allows the model to attend to contexts faithfully according to their relevance, even though when they are in the middle. Third, we show found-in-the-middle not only achieves better performance in locating relevant information within a long context, but also eventually leads to improved retrieval-augmented generation (RAG) performance across various tasks, outperforming existing methods by up to 1",
+     "point": "The problem stems from an intrinsic U-shaped attention bias that favors tokens at the input edges regardless of relevance."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "879da47e-778e-44c1-b1b0-6b64ec8398b1",
+     "url": "https://memx.app/blog/lost-in-the-middle-long-context-fails",
+     "title": "Lost in the Middle: Long Context Fails | MemX",
+     "quote": "LLMs assign higher attention to tokens at the beginning and the end of their input regardless of whether those tokens are relevant. Position, not relevance, steers a meaningful share of where the model looks.",
+     "context": "The U-shaped curve is not a bug in one model. It is an attention bias built into how transformers weight their inputs. The follow-up paper Found in the Middle traced the cause directly: LLMs assign higher attention to tokens at the beginning and the end of their input regardless of whether those tokens are relevant. Position, not relevance, steers a meaningful share of where the model looks. Attention starves the middle even when it holds the only sentence that matters. [...] The shape mirrors a well-documented feature of human memory. People recall the first and last items in a list more reliably than the middle ones, a pattern psychologists call the primacy and recency effect. The cause inside a transformer is mechanical rather than biological, but the curve looks the same. Both human and model memory are strongest at the edges of a sequence and weakest in the center. [...]",
+     "point": "Position dictates attention weighting over relevance, starving the middle part of the sequence."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm that LLMs exhibit a U-shaped attention bias that assigns higher attention to the edges regardless of relevance.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Lost‑in‑the‑middle is defined as better utilization of start‑and‑end information compared to middle information in long contexts.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "3258ec4b-ce1b-49dc-be6a-5629e9476eb7",
+     "url": "https://www.youtube.com/watch?v=qDfTO9i4iSg",
+     "title": "What is Lost in the Middle?",
+     "quote": "Lost in the middle is the finding that language models use information at the start and end of a long context far better than information buried in the middle",
+     "context": "Lost in the middle is the finding that language models use information at the start and end of a long context far better than information buried in the middle — accuracy versus the position of the key fact traces a U-shape that persists even in long-context models, so a large window isn't the same as one the model reliably uses throughout; the practical fix is to place the most important information at the start or end. [...]",
+     "point": "Defines lost-in-the-middle as better utilization of information at the start and end of a long context compared to the middle."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides this exact definition for the phenomenon.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "It is described as a recall performance degradation for content positioned in the center of a long context window relative to content at the extremes.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1eced440-f7e1-4f64-8b9d-a32680a4af38",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "The 'Lost in the Middle' phenomenon is a documented failure mode of transformer-based language models where recall performance degrades significantly for information positioned in the center of a long context window, relative to content at the very beginning or very end.",
+     "context": "The 'Lost in the Middle' phenomenon is a documented failure mode of transformer-based language models where recall performance degrades significantly for information positioned in the center of a long context window, relative to content at the very beginning or very end. This occurs because the self-attention mechanism, particularly in decoder-only architectures, exhibits a U-shaped attention curve: tokens at the start benefit from the initial positional bias, and tokens at the end benefit from recency bias during autoregressive generation. Empirical studies by Liu et al. (2023) demonstrated that when models like GPT-3.5-Turbo and Claude are asked to retrieve a specific fact from a long document, accuracy can drop from near-perfect at the extremes to below 50%",
+     "point": "Describes it as a failure mode where recall performance drops for information in the center of a long context window."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote describes the phenomenon as a degradation in recall performance for center-positioned information compared to the extremes.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Mid‑context information is effectively ignored due to a positional bias in transformer‑based models.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1eced440-f7e1-4f64-8b9d-a32680a4af38",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "Lost-in-the-Middle Mitigation is the systematic engineering response to a positional bias in transformer-based language models where mid-context information is effectively ignored.",
+     "context": "Lost-in-the-Middle Mitigation is the systematic engineering response to a positional bias in transformer-based language models where mid-context information is effectively ignored. This phenomenon occurs because the self-attention mechanism, particularly in long sequences, disproportionately weights tokens at the start (primacy bias) and end (recency bias) of the input. Mitigation strategies involve restructuring the context to ensure critical data is not buried, thereby improving the model's ability to attend to all provided information equally.",
+     "point": "Explains that mid-context information is effectively ignored due to positional bias."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that mid-context information is effectively ignored due to a positional bias.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "The problem arises because transformers exhibit an intrinsic U‑shaped positional attention bias that favors tokens at the beginning and end of the sequence.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance.",
+     "context": "Large language models (LLMs), even when specifically trained to process long input contexts, struggle to capture relevant information located in the middle of their input. This phenomenon has been known as the lost-in-the-middle problem. In this work, we make three contributions. First, we set out to understand the factors that cause this phenomenon. In doing so, we establish a connection between lost-in-the-middle to LLMs’ intrinsic attention bias: LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance. Second, we mitigate this positional bias through a calibration mechanism, found-in-the-middle, that allows the model to attend to contexts faithfully according to their relevance, even though when they are in the middle. Third, we show found-in-the-middle not only achieves better performance in locating relevant information within a long context, but also eventually leads to improved retrieval-augmented generation (RAG) performance across various tasks, outperforming existing methods by up to 1",
+     "point": "The problem stems from an intrinsic U-shaped attention bias that favors tokens at the input edges regardless of relevance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes establish that the problem is connected to the models' intrinsic U-shaped attention bias that favors the beginning and end of the sequence.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Position, rather than relevance, steers a large share of the model’s attention, starving middle tokens.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "879da47e-778e-44c1-b1b0-6b64ec8398b1",
+     "url": "https://memx.app/blog/lost-in-the-middle-long-context-fails",
+     "title": "Lost in the Middle: Long Context Fails | MemX",
+     "quote": "LLMs assign higher attention to tokens at the beginning and the end of their input regardless of whether those tokens are relevant. Position, not relevance, steers a meaningful share of where the model looks.",
+     "context": "The U-shaped curve is not a bug in one model. It is an attention bias built into how transformers weight their inputs. The follow-up paper Found in the Middle traced the cause directly: LLMs assign higher attention to tokens at the beginning and the end of their input regardless of whether those tokens are relevant. Position, not relevance, steers a meaningful share of where the model looks. Attention starves the middle even when it holds the only sentence that matters. [...] The shape mirrors a well-documented feature of human memory. People recall the first and last items in a list more reliably than the middle ones, a pattern psychologists call the primacy and recency effect. The cause inside a transformer is mechanical rather than biological, but the curve looks the same. Both human and model memory are strongest at the edges of a sequence and weakest in the center. [...]",
+     "point": "Position dictates attention weighting over relevance, starving the middle part of the sequence."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports that position steers a meaningful share of attention and that the middle is starved.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Model performance follows a U‑shaped curve, dropping significantly when relevant information is placed in the middle of the context.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "af2c878e-0356-4748-b315-ebb7033bef7c",
+     "url": "https://nadeemcite.github.io/llm-research-papers/078_lost-in-the-middle-long-contexts",
+     "title": "078 Lost in the Middle | 100 LLM Era Papers",
+     "quote": "They find a striking U-shaped performance curve: models perform best when the relevant information is at the very beginning (primacy bias) or very end (recency bias) of the context, and worst when it is in the middle.",
+     "context": "They find a striking U-shaped performance curve: models perform best when the relevant information is at the very beginning (primacy bias) or very end (recency bias) of the context, and worst when it is in the middle. For example, GPT-3.5-Turbo’s multi-document QA performance drops by more than 20% when the answer is in the middle, sometimes falling below its closed-book accuracy (56.1%) — meaning the model would have been better off with no documents at all. The effect persists across open models (MPT-30B-Instruct, LongChat-13B) and closed models (GPT-3.5-Turbo, Claude-1.3), and even in explicitly extended-context variants.",
+     "point": "Model performance follows a U-shaped curve, dropping significantly when relevant information is placed in the middle of the context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms the performance drops in the middle based on studies of models, supporting the claim as stated.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "GPT‑3.5‑Turbo’s multi‑document QA accuracy can fall by more than 20% when the answer lies in the middle, sometimes below its closed‑book baseline.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "af2c878e-0356-4748-b315-ebb7033bef7c",
+     "url": "https://nadeemcite.github.io/llm-research-papers/078_lost-in-the-middle-long-contexts",
+     "title": "078 Lost in the Middle | 100 LLM Era Papers",
+     "quote": "For example, GPT-3.5-Turbo’s multi-document QA performance drops by more than 20% when the answer is in the middle, sometimes falling below its closed-book accuracy (56.1%) — meaning the model would have been better off with no documents at all.",
+     "context": "They find a striking U-shaped performance curve: models perform best when the relevant information is at the very beginning (primacy bias) or very end (recency bias) of the context, and worst when it is in the middle. For example, GPT-3.5-Turbo’s multi-document QA performance drops by more than 20% when the answer is in the middle, sometimes falling below its closed-book accuracy (56.1%) — meaning the model would have been better off with no documents at all. The effect persists across open models (MPT-30B-Instruct, LongChat-13B) and closed models (GPT-3.5-Turbo, Claude-1.3), and even in explicitly extended-context variants.",
+     "point": "Performance can drop so drastically that the model performs worse than if it had no context documents at all."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly details the drop in GPT-3.5-Turbo performance and mentions the closed-book baseline accuracy.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Even long‑context‑trained LLMs struggle to capture relevant middle information.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "Large language models (LLMs), even when specifically trained to process long input contexts, struggle to capture relevant information located in the middle of their input.",
+     "context": "Large language models (LLMs), even when specifically trained to process long input contexts, struggle to capture relevant information located in the middle of their input. This phenomenon has been known as the lost-in-the-middle problem. In this work, we make three contributions. First, we set out to understand the factors that cause this phenomenon. In doing so, we establish a connection between lost-in-the-middle to LLMs’ intrinsic attention bias: LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance. Second, we mitigate this positional bias through a calibra",
+     "point": "Even models trained for long contexts fail to capture information located in the middle."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that even long-context-trained models struggle to capture relevant information in the middle.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Consequences include weaker deep‑reasoning performance, pattern bias, reduced creativity, and higher risk of hallucination.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "3d82b536-2a27-4027-a412-255da2a4753b",
+     "url": "https://p4sc4l.substack.com/p/the-so-called-lostinthemiddle-phenomenonwhere",
+     "title": "The so-called “Lost‑in‑the‑Middle” phenomenon—where information in the middle of long inputs is less reliably used—remains a persistent limitation.",
+     "quote": "Consequences include weaker performance on deep reasoning tasks, bias in learned patterns, reduced creativity, and an increased risk of hallucination or misinterpretation when deployed.",
+     "context": "Consequences include weaker performance on deep reasoning tasks, bias in learned patterns, reduced creativity, and an increased risk of hallucination or misinterpretation when deployed.",
+     "point": "The consequences of such context issues include weaker deep reasoning, bias, reduced creativity, and increased hallucinations."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote lists these specific consequences, matching the claim exactly.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Mitigation techniques include context reordering, placing salient documents at the prompt extremes.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "1eced440-f7e1-4f64-8b9d-a32680a4af38",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "Key techniques include context reordering, where the most salient documents are strategically placed at the extremes of the prompt window, and hierarchical indexing, which pre-summarizes mid-context chunks.",
+     "context": "Key techniques include context reordering, where the most salient documents are strategically placed at the extremes of the prompt window, and hierarchical indexing, which pre-summarizes mid-context chunks. More advanced methods involve fine-tuning models on data with uniformly distributed relevant information or applying explicit attention calibration during inference. This directly addresses a core failure point in retrieval-augmented generation (RAG) and long-document summarization, ensuring that evidence retrieved from a vector database is actually utilized by the generator, regardless of its position in the prompt.",
+     "point": "Context reordering and hierarchical indexing are key mitigation techniques used to avoid burying critical data."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that context reordering by placing salient documents at the extremes is a key mitigation technique.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Hierarchical indexing, which pre‑summarizes mid‑context chunks, is another proposed solution.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "1eced440-f7e1-4f64-8b9d-a32680a4af38",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "Key techniques include context reordering, where the most salient documents are strategically placed at the extremes of the prompt window, and hierarchical indexing, which pre-summarizes mid-context chunks.",
+     "context": "Key techniques include context reordering, where the most salient documents are strategically placed at the extremes of the prompt window, and hierarchical indexing, which pre-summarizes mid-context chunks. More advanced methods involve fine-tuning models on data with uniformly distributed relevant information or applying explicit attention calibration during inference. This directly addresses a core failure point in retrieval-augmented generation (RAG) and long-document summarization, ensuring that evidence retrieved from a vector database is actually utilized by the generator, regardless of its position in the prompt.",
+     "point": "Context reordering and hierarchical indexing are key mitigation techniques used to avoid burying critical data."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that hierarchical indexing pre-summarizes mid-context chunks.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "A calibration mechanism can adjust positional bias, allowing the model to attend to middle contexts based on relevance.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "Second, we mitigate this positional bias through a calibration mechanism, found-in-the-middle, that allows the model to attend to contexts faithfully according to their relevance, even though when they are in the middle.",
+     "context": "relevant information located in the middle of their input. This phenomenon has been known as the lost-in-the-middle problem. In this work, we make three contributions. First, we set out to understand the factors that cause this phenomenon. In doing so, we establish a connection between lost-in-the-middle to LLMs’ intrinsic attention bias: LLMs exhibit an U-shaped attention bias where the tokens at the beginning and at the end of its input receive higher attention, regardless of their relevance. Second, we mitigate this positional bias through a calibration mechanism, found-in-the-middle, that allows the model to attend to contexts faithfully according to their relevance, even though when they are in the middle. Third, we show found-in-the-middle not only achieves better performance in locating relevant information within a long context, but also eventually leads to improved retrieval-augmented generation (RAG) performance across various tasks, outperforming existing methods by up to 15 percentage points. These findings open up future directions in understanding LLM attention bias and its potential consequences.",
+     "point": "A calibration mechanism helps models attend to context based on relevance even when located in the middle."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms that the calibration mechanism allows the model to attend to middle contexts based on relevance to mitigate positional bias.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Current input‑manipulation solutions do not fundamentally improve the underlying long‑context utilization capability of LLMs.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "While these existing solutions lead to improved model performances by manipulating the input contexts, they do not fundamentally improve LLMs’ underlying long-context utilization capability.",
+     "context": "While these existing solutions lead to improved model performances by manipulating the input contexts, they do not fundamentally improve LLMs’ underlying long-context utilization capability. In contrast, we set out to directly improve LLMs’ long-context utilization capability to mitigate lost-in-the-middle problem.",
+     "point": "Existing solutions manipulate input contexts rather than improving the underlying long-context capability of LLMs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that input-manipulation solutions do not fundamentally improve underlying long-context utilization capabilities.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Methods that require extensive data collection and LLM tuning represent significant investment and are considered a limitation.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "b1cb91d5-5b41-4c5e-899f-856386feeb03",
+     "url": "https://arxiv.org/abs/2406.16008v2",
+     "title": "Found in the Middle: Calibrating Positional Attention Bias Improves Long Context Utilization",
+     "quote": "Unlike the method, which necessitate significant investment in data collection and LLM tuning, our method offers an efficient solution by mitigating lost-in-the-middle problem with off-the-shelf LLMs.",
+     "context": "However, the relationship between the lost-in-the-middle problem and LLM’s self-attention has been under-explored. As an initial trial, “attention sorting” (Peysakhovich and Lerer, 2023) sorts documents multiple times by the attention they receive to counter lost-in-the-middle. Recently, He et al. (2023) construct a dataset for training LLMs to focus on the most relevant documents among long contexts. Unlike the method, which necessitate significant investment in data collection and LLM tuning, our method offers an efficient solution by mitigating lost-in-the-middle problem with off-the-shelf LLMs.",
+     "point": "Alternative tuning-based methods require significant investment in data collection and LLM training."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text describes such methods as necessitating significant investment in data collection and LLM tuning, implying this is a limitation compared to more efficient methods.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 16
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 52.0,
+ "tokens": 24311,
+ "cost_usd": 0.015517
+}

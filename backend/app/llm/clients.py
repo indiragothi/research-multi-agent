@@ -25,7 +25,7 @@ def structured_model(model: str, schema: type[BaseModel], settings: Settings) ->
             api_key=settings.google_api_key,
             max_output_tokens=settings.max_output_tokens,
             max_retries=1,
-            timeout=60,
+            timeout=30,
         )
     else:
         if settings.groq_api_key is None:
@@ -35,7 +35,7 @@ def structured_model(model: str, schema: type[BaseModel], settings: Settings) ->
             api_key=settings.groq_api_key,
             max_tokens=settings.max_output_tokens,
             max_retries=0,
-            timeout=60,
+            timeout=30,
             # Thinking tokens count against the small Groq limit.
             reasoning_effort="low" if "gpt-oss" in model else None,
         )

@@ -1,0 +1,110 @@
+{
+ "question_id": "comparison-2",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Hybrid search is better for queries that need exact keyword matching, such as rare terminology, IDs, or error codes.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Complex domain queries with rare terminology (legal, scientific) where keyword exactness matters: hybrid's BM5O component catches terms your embedding model may not have seen.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Dense‑only retrieval works well for small corpora and multilingual search, offering lower latency and simpler scaling.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "89f73cc6-523d-4f8f-beb3-bfe67573b1c1",
+     "url": "https://theneuralbase.com/compare/hybrid-search-vs-dense-retrieval",
+     "title": "Hybrid Search vs Dense Retrieval — RAG Accuracy Trade-offs",
+     "quote": "Small corpus (<50K documents): dense retrieval's simplicity and lower index size win; hybrid's BM25 overhead isn't justified.",
+     "context": "# Hybrid Search vs Dense Retrieval: which gives better RAG results?\n## When to use each\n- ✓ Complex domain queries with rare terminology (legal, scientific) where keyword exactness matters: hybrid's BM25 component catches terms your embedding model may not have seen.\n- ✓ Mixed query types: some structured (dates, IDs) and some semantic: hybrid handles both; dense-only struggles with exact-match requirements.\n- ✓ User spelling/typo tolerance needed: BM25 fuzzy matching in hybrid recovers results when dense embeddings fail on misspelled inputs. [...] \n<!--THE END-->\n- ✓ Small corpus (<50K documents): dense retrieval's simplicity and lower index size win; hybrid's BM25 overhead isn't justified.\n- ✓ Multilingual search across 10+ languages: dense embedding models generalize better across languages than language-specific BM25 rules.\n- ✓ Real-time indexing speed matters: dense-only avoids the overhead of maintaining an inverted index; vector appends are faster. [...] \n## Common misconceptions\nMaintaining both a BM25 index and a vector index doubles indexing overhead and storage. Scaling to 100M+ documents requires careful partitioning of both indexes: dense-only is simpler at massive scale.\n\nHybrid search always beats dense retrieval\n\nOn well-structured corpora with high-quality embeddings (e.g., scientific papers, product catalogs), dense retrieval alone often matches or exceeds hybrid recall with lower latency. Test on your data: don't assume hybrid wins.\n\ndense retrieval",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Hybrid retrieval (BM25 + vectors) consistently yields higher recall and precision than either method alone.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "38891476-06d8-42ca-b237-c18b7ded0999",
+     "url": "https://www.linkedin.com/posts/jeet-sethia-877a451b1_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-zYiV",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "Real results (MRR@10): • BM25 only: 67% • Dense only: 71% • Hybrid: 82% ⚡ 📌 Takeaway BM25 catches what embeddings miss. Embeddings catch what BM25 misses. Production RAG needs both.",
+     "context": "# BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach\n## More Relevant Posts\nWhat worked instead: Hybrid Retrieval • BM25 → catches exact keywords (IDs, SKUs, error codes) • Dense embeddings → capture semantic meaning • Fuse both results → better recall and precision Simple fusion formula: 𝙨𝙘𝙤𝙧𝙚(𝙙) = α · 𝙣𝙤𝙧𝙢(𝘽𝙈25) + (1 − α) · 𝙣𝙤𝙧𝙢(𝙫𝙚𝙘𝙩𝙤𝙧) α ≈ 0.3–0.5 (𝙩𝙪𝙣𝙚 𝙞𝙩) Real results (MRR@10): • BM25 only: 67% • Dense only: 71% • Hybrid: 82% ⚡ 📌 𝗧𝗮𝗸𝗲𝗮𝘄𝗮𝘆 BM25 catches what embeddings miss. Embeddings catch what BM25 misses. Production RAG needs both.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Hybrid stacks improve recall for exact‑match needs without dramatically increasing latency or cost.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d76428d2-c3a7-4e58-805e-12794f25b4ee",
+     "url": "https://optyxstack.com/rag-reliability/hybrid-search-reranking-playbook",
+     "title": "Hybrid Search + Reranking Playbook: When Vectors Fail and BM25 Saves Recall (Production-Grade RAG Retrieval) | OptyxStack",
+     "quote": "For enterprise RAG systems where retrieval misses drive wrong answers and user distrust, a hybrid stack (BM25 + vectors) with fusion and reranking is the most reliable path to measurable recall gains—without blowing up latency or cost.",
+     "context": "Dense embeddings excel at semantic similarity but underperform on exact-match recall: rare tokens, error codes, IDs, version strings, legal clauses, negation, and anything where literal precision matters. For enterprise RAG systems where retrieval misses drive wrong answers and user distrust, a hybrid stack (BM25 + vectors) with fusion and reranking is the most reliable path to measurable recall gains—without blowing up latency or cost.\n\nContext",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Dense embeddings excel at fuzzy, semantic, or poorly phrased queries, but hybrid retrieval still outperforms pure dense in most practical benchmarks.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "8fa48474-f087-403e-9bb5-fa7e38b02fbc",
+     "url": "https://www.linkedin.com/posts/jeetsethia_bm25-vs-dense-embeddings-in-rag-what-activity-7425191638131474432-Z7kg",
+     "title": "BM25 vs Dense Embeddings: Choosing the Right Retrieval Approach | Jeet Sethia posted on the topic | LinkedIn",
+     "quote": "Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. ... What consistently works best in practice? Hybrid retrieval. Multiple benchmarks ... show that combining BM25 with dense retrievers outperforms either approach alone.",
+     "context": "Dense embeddings, on the other hand, shine when queries are fuzzy, semantic, or poorly phrased. They boost recall by capturing meaning beyond exact terms, but this comes with higher latency, infrastructure complexity, and tuning overhead. What consistently works best in practice? Hybrid retrieval. Multiple benchmarks (e.g., BEIR, Facebook DPR studies) show that combining BM25 with dense retrievers outperforms either approach alone:  Optimized RAG isn’t about choosing sides.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Hybrid search outperforms pure dense retrieval for short queries and multi‑domain corpora.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "b02085b2-056a-4c30-9471-ac8a492b480a",
+     "url": "https://clixo.sh/blog/hybrid-search-bm25-dense-vector-rag",
+     "title": "Hybrid Search in RAG: How BM25 and Dense Vector Retrieval Work Together",
+     "quote": "Short queries: A two-word query gives dense models little semantic signal. BM25 performs proportionally better on short inputs. Multi-domain corpora: When your index covers both technical documentation and conversational support content, BM25 anchors retrieval to the specific domain a user is querying.",
+     "context": "# Hybrid Search in RAG: How BM25 and Dense Vector Retrieval Work Together\n## When Hybrid Search Outperforms Pure Vector Search\nHybrid search consistently outperforms pure dense retrieval in these scenarios:\n- Exact identifiers: Error codes, SKUs, version numbers, API endpoints, ticker symbols. BM25 finds these reliably; vector search often fails to distinguish `v2.3.1` from `v2.3.2`.\n- Rare technical terms: Terms that appear infrequently in embedding model training data may not have well-calibrated vector representations. [...] \n- Short queries: A two-word query gives dense models little semantic signal. BM25 performs proportionally better on short inputs.\n- Multi-domain corpora: When your index covers both technical documentation and conversational support content, BM25 anchors retrieval to the specific domain a user is querying.\nConversely, pure dense retrieval outperforms BM25 when: [...] \n## Sparse Embeddings vs. BM25\nSPLADE tends to outperform raw BM25, especially on technical domains. The trade-off is inference cost at index time — you need to run a transformer model over every document to produce the sparse representation. For most teams, standard BM25 hybrid search is the right starting point. Move to learned sparse embeddings when you have measured a specific BM25 weakness and have the inference budget.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.2,
+ "tokens": 1975,
+ "cost_usd": 0.0008660699999999999
+}

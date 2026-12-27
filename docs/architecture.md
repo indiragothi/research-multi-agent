@@ -142,7 +142,7 @@ backend/app/
 └── database/        # SQLAlchemy models, sessions, cache and call log
 backend/alembic/     # migrations
 backend/scripts/     # run the agent in the terminal
-backend/evals/       # test set, baseline, metrics
+backend/evals/       # test set, baseline, runs, scoring, attacks, labelling
 backend/tests/
 frontend/src/        # React app
 docs/                # spec, architecture, plan

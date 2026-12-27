@@ -142,7 +142,7 @@ class Nodes:
             step="extract",
             models=[self.s.extractor_model, self.s.fallback_model],
             system=prompts.EXTRACT.format(most=self.s.max_quotes_per_search),
-            user=f"Sub-question: {task['sub_question']}\n\n<data>\n{listed}\n</data>",
+            user=f"Sub-question: {task['sub_question']}\n\n{prompts.as_data(listed)}",
             schema=Extraction,
             run_id=task["run_id"],
         )
@@ -183,7 +183,7 @@ class Nodes:
             models=[self.s.writer_model, self.s.fallback_model],
             system=prompts.WRITE,
             user=f"Main question: {state['question']}\n\nSub-questions:\n{questions}\n\n"
-            f"<data>\n{list_evidence(evidence)}\n</data>",
+            f"{prompts.as_data(list_evidence(evidence))}",
             schema=Draft,
             run_id=state["run_id"],
         )
@@ -217,7 +217,7 @@ class Nodes:
                 step="conflicts",
                 models=[self.s.extractor_model, self.s.fallback_model],
                 system=prompts.CONFLICTS,
-                user=f"<data>\n{list_evidence(evidence)}\n</data>",
+                user=prompts.as_data(list_evidence(evidence)),
                 schema=Disagreements,
                 run_id=state["run_id"],
             )

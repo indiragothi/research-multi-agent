@@ -1,0 +1,429 @@
+{
+ "question_id": "conflict-3",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Powerful LLM judges such as GPT‑4 achieve about 80% agreement with human evaluations on the MT‑Bench benchmark, matching human‑to‑human agreement levels.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves.",
+     "context": "The study's main conclusion: powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves. In other words, in cases where two human experts agreed with each other, the GPT-4 judge model made the same decision in 80% of cases. This result effectively brought LLM evaluation to a \"human-level\" standard of consistency and demonstrated its practical viability for large-scale assessments[2].",
+     "point": "Powerful LLMs achieve about 80% agreement with human evaluations on the MT-Bench benchmark, matching human-to-human agreement levels."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms that powerful LLMs achieve 80% agreement with humans on the MT-Bench, comparable to human inter-rater agreement.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "When used as judges on the Tool‑Use Correctness benchmark, GPT‑4o reaches a 93% correlation with human annotators on objective criteria like API parameter matching.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching",
+     "context": "LLM-as-Judge excels at scalable, high-velocity evaluation because it can process thousands of agent trajectories in minutes at a marginal cost of fractions of a cent per judgment. For example, using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching, while reducing evaluation time from weeks to hours. This makes it indispensable for CI/CD pipelines where every code change requires immediate regression testing.",
+     "point": "GPT-4o achieves a 93% correlation with human annotators on objective criteria like API parameter matching on the Tool-Use Correctness benchmark."
+    }
+   ],
+   "status": "partial",
+   "reason": "The text states that using GPT-4o on this benchmark can achieve this correlation, implying it is a capability rather than a guaranteed result for every instance.",
+   "removed": true
+  },
+  {
+   "sub_question": 0,
+   "text": "When used as a judge on the Tool‑Use Correctness benchmark, GPT‑4o can achieve a 93% correlation with human annotators on objective criteria like API parameter matching.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching",
+     "context": "LLM-as-Judge excels at scalable, high-velocity evaluation because it can process thousands of agent trajectories in minutes at a marginal cost of fractions of a cent per judgment. For example, using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching, while reducing evaluation time from weeks to hours. This makes it indispensable for CI/CD pipelines where every code change requires immediate regression testing.",
+     "point": "GPT-4o achieves a 93% correlation with human annotators on objective criteria like API parameter matching on the Tool-Use Correctness benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the correlation percentage and the conditions stated in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "On subjective tasks such as tone, creativity, or ethical judgment, LLM judges show only 0.6–0.7 correlation with human judgments, indicating lower reliability in these areas.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment.",
+     "context": "Specific trade-off: LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment. They miss cultural context and fail on adversarial examples designed to exploit their training biases. This matters for safety-critical or brand-sensitive outputs, where a false positive could cause reputational damage that automated scoring cannot detect.",
+     "point": "LLM judges demonstrate lower correlation (0.6-0.7) with humans when evaluated on subjective tasks such as tone or creativity."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly states this correlation for these specific subjective tasks.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "LLM judges demonstrate roughly 80% agreement with humans on standard benchmark datasets, comparable to human inter‑rater agreement.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves.",
+     "context": "The study's main conclusion: powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves. In other words, in cases where two human experts agreed with each other, the GPT-4 judge model made the same decision in 80% of cases. This result effectively brought LLM evaluation to a \"human-level\" standard of consistency and demonstrated its practical viability for large-scale assessments[2].",
+     "point": "Powerful LLMs achieve about 80% agreement with human evaluations on the MT-Bench benchmark, matching human-to-human agreement levels."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote generalizes the finding to standard benchmark datasets, which is broader than the specific mention of MT-Bench in the text.",
+   "removed": true
+  },
+  {
+   "sub_question": 1,
+   "text": "LLM judges show about 80% agreement with humans, comparable to human inter‑rater agreement.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves.",
+     "context": "The study's main conclusion: powerful LLMs (like GPT-4) acting as judges showed ~80% agreement with human evaluations, which is comparable to the level of agreement among humans themselves. In other words, in cases where two human experts agreed with each other, the GPT-4 judge model made the same decision in 80% of cases. This result effectively brought LLM evaluation to a \"human-level\" standard of consistency and demonstrated its practical viability for large-scale assessments[2].",
+     "point": "Powerful LLMs achieve about 80% agreement with human evaluations on the MT-Bench benchmark, matching human-to-human agreement levels."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that powerful LLMs show ~80% agreement with humans, which is comparable to human inter-rater agreement.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "On objective evaluation criteria like API parameter matching, GPT‑4o attains a 93% correlation with human annotators.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching",
+     "context": "LLM-as-Judge excels at scalable, high-velocity evaluation because it can process thousands of agent trajectories in minutes at a marginal cost of fractions of a cent per judgment. For example, using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching, while reducing evaluation time from weeks to hours. This makes it indispensable for CI/CD pipelines where every code change requires immediate regression testing.",
+     "point": "GPT-4o achieves a 93% correlation with human annotators on objective criteria like API parameter matching on the Tool-Use Correctness benchmark."
+    }
+   ],
+   "status": "partial",
+   "reason": "The text presents this 93% correlation as a capability achieved on the Tool-Use Correctness benchmark, rather than a universal performance rate.",
+   "removed": true
+  },
+  {
+   "sub_question": 1,
+   "text": "On the Tool‑Use Correctness benchmark, GPT‑4o can achieve a 93% correlation with human annotators on objective criteria like API parameter matching.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching",
+     "context": "LLM-as-Judge excels at scalable, high-velocity evaluation because it can process thousands of agent trajectories in minutes at a marginal cost of fractions of a cent per judgment. For example, using GPT-4o as a judge on the Tool-Use Correctness benchmark can achieve a 93% correlation with human annotators on objective criteria like API parameter matching, while reducing evaluation time from weeks to hours. This makes it indispensable for CI/CD pipelines where every code change requires immediate regression testing.",
+     "point": "GPT-4o achieves a 93% correlation with human annotators on objective criteria like API parameter matching on the Tool-Use Correctness benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the correlation percentage and the conditions stated in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "For subjective assessments of tone, creativity, or ethics, LLM judges correlate with humans at only 0.6–0.7.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment.",
+     "context": "Specific trade-off: LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment. They miss cultural context and fail on adversarial examples designed to exploit their training biases. This matters for safety-critical or brand-sensitive outputs, where a false positive could cause reputational damage that automated scoring cannot detect.",
+     "point": "LLM judges demonstrate lower correlation (0.6-0.7) with humans when evaluated on subjective tasks such as tone or creativity."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly states this correlation for these specific subjective assessments.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges exhibit positional bias, favoring answers placed in certain positions regardless of content.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e7f39829-bf05-45df-8372-8bd960761903",
+     "url": "https://cloudsecurityalliance.org/articles/using-an-llm-as-a-judge",
+     "title": "LLM as a Judge: AI Evaluation | CSA",
+     "quote": "An example of this is positional bias - the tendency to favor whichever answer is placed in a certain position, regardless of the content.",
+     "context": "LLM judges can exhibit certain biases in their evaluations, potentially mirroring human biases or caused by the model’s architecture or training. An example of this is positional bias - the tendency to favor whichever answer is placed in a certain position, regardless of the content.",
+     "point": "LLM judges exhibit positional bias by favoring answers in specific positions."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly defines positional bias as the tendency to favor answers in certain positions regardless of content.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "A verbosity bias causes LLM judges to rate longer, more detailed responses higher even when they merely repeat information.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "Verbosity bias: The model tends to rate longer, more detailed responses as better, even if they simply repeat information.",
+     "context": "- Verbosity bias: The model tends to rate longer, more detailed responses as better, even if they simply repeat information.",
+     "point": "LLM judges suffer from verbosity bias by favoring longer responses."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the model tends to rate longer, repetitive responses as better due to verbosity bias.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Self‑enhancement bias leads a judge model to give higher scores to outputs generated by itself or by models from the same family.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "Self-enhancement bias: A judge model may give higher scores to responses generated by itself or by a model from the same family (e.g., GPT-4 may rate GPT-3.5's responses more favorably)",
+     "context": "- Self-enhancement bias: A judge model may give higher scores to responses generated by itself or by a model from the same family (e.g., GPT-4 may rate GPT-3.5's responses more favorably)[2].",
+     "point": "LLM judges show self-enhancement bias toward their own model family."
+    }
+   ],
+   "status": "partial",
+   "reason": "The claim uses 'leads' while the text uses 'may', indicating that this bias is a possibility rather than a guaranteed outcome.",
+   "removed": true
+  },
+  {
+   "sub_question": 2,
+   "text": "Self‑enhancement bias may cause a judge model to give higher scores to responses generated by itself or by a model from the same family.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "Self-enhancement bias: A judge model may give higher scores to responses generated by itself or by a model from the same family (e.g., GPT-4 may rate GPT-3.5's responses more favorably)",
+     "context": "- Self-enhancement bias: A judge model may give higher scores to responses generated by itself or by a model from the same family (e.g., GPT-4 may rate GPT-3.5's responses more favorably)[2].",
+     "point": "LLM judges show self-enhancement bias toward their own model family."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly defines self-enhancement bias as the tendency of a judge model to give higher scores to responses from itself or its model family.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges can hallucinate reasoning, producing explanations that sound logical but are factually incorrect or ungrounded.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e7f39829-bf05-45df-8372-8bd960761903",
+     "url": "https://cloudsecurityalliance.org/articles/using-an-llm-as-a-judge",
+     "title": "LLM as a Judge: AI Evaluation | CSA",
+     "quote": "Since the judge model is itself a generative AI model, it may sometimes hallucinate reasoning. For example, it might provide an explanation that sounds logical but is incorrect or not truly grounded in the content.",
+     "context": "Since the judge model is itself a generative AI model, it may sometimes hallucinate reasoning. For example, it might provide an explanation that sounds logical but is incorrect or not truly grounded in the content. There is also the risk that the LLM judge might unintentionally invent criteria on the fly, due to its training to produce an answer. LLM judges can sometimes mis-evaluate outputs or give unreliable justifications.",
+     "point": "LLM judges can hallucinate explanations that sound logical but are incorrect."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms judge models can hallucinate reasoning, resulting in explanations that are logical-sounding but ungrounded.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "They often miss cultural context and fail on adversarial examples designed to exploit training biases.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "c3dc137b-c3c6-4bc4-945c-79a402bd43af",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment. They miss cultural context and fail on adversarial examples designed to exploit their training biases.",
+     "context": "Specific trade-off: LLM judges show only 0.6-0.7 correlation with humans on subjective tasks like tone, creativity, or ethical judgment. They miss cultural context and fail on adversarial examples designed to exploit their training biases. This matters for safety-critical or brand-sensitive outputs, where a false positive could cause reputational damage that automated scoring cannot detect.",
+     "point": "LLM judges struggle with subjective nuance, missing cultural context and failing on adversarial examples."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text directly states that LLM judges miss cultural context and fail on adversarial examples designed to exploit training biases.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "LLM judges excel as first‑pass quality filters for large volumes of outputs, handling thousands to millions of items efficiently.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "234d5875-8f6b-4376-b0a9-c5c42a09849c",
+     "url": "https://datavlab.ai/post/llm-as-a-judge-when-it-works-and-when-it-fails",
+     "title": "LLM-as-a-Judge: When It Works (and When It Doesn't)",
+     "quote": "For tasks where you have thousands or millions of outputs and need a first-pass quality filter, LLM judges excel.",
+     "context": "For tasks where you have thousands or millions of outputs and need a first-pass quality filter, LLM judges excel. The 80-85% agreement with human evaluators on general tasks is more than sufficient when you are flagging the bottom 5-10% for human review and accepting the rest. The economics work because human review at $20-100/hour cannot process the volume, and the cost of occasional false positives in the top 90% is low.",
+     "point": "LLM judges successfully handle routine quality screening at scale as a first-pass filter."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that LLM judges excel as first-pass quality filters when dealing with large volumes of outputs.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "For Retrieval‑Augmented Generation (RAG) systems, LLM judges achieve a Pearson correlation of 0.85 with human evaluators on faithfulness metrics.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "234d5875-8f6b-4376-b0a9-c5c42a09849c",
+     "url": "https://datavlab.ai/post/llm-as-a-judge-when-it-works-and-when-it-fails",
+     "title": "LLM-as-a-Judge: When It Works (and When It Doesn't)",
+     "quote": "For RAG systems, LLM judges evaluating faithfulness against retrieved documents reach Pearson correlation coefficients of 0.85 with human evaluators.",
+     "context": "For RAG systems, LLM judges evaluating faithfulness against retrieved documents reach Pearson correlation coefficients of 0.85 with human evaluators. This substantially outperforms exact-match (0.17) and F1 (0.36) metrics on the same task. Reference-based evaluation in RAG is one of the few areas where LLM-as-a-Judge has effectively replaced human evaluation as the standard.",
+     "point": "Extractive question answering against retrieval context is a domain where LLM judges perform very well."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the Pearson correlation coefficient of 0.85 for faithfulness in RAG systems.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Agreement rates drop to 60–68% in specialized domains such as dietetics, mental health, legal interpretation, and clinical decision support.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "234d5875-8f6b-4376-b0a9-c5c42a09849c",
+     "url": "https://datavlab.ai/post/llm-as-a-judge-when-it-works-and-when-it-fails",
+     "title": "LLM-as-a-Judge: When It Works (and When It Doesn't)",
+     "quote": "Agreement rates between LLM judges and human subject matter experts in specialized domains drop to 60-68% for fields like dietetics, mental health, legal interpretation, and clinical decision support.",
+     "context": "- Agreement rates between LLM judges and human subject matter experts in specialized domains drop to 60-68% for fields like dietetics, mental health, legal interpretation, and clinical decision support.",
+     "point": "LLM judges underperform in specialized fields like dietetics, mental health, legal interpretation, and clinical decision support."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the stated agreement rates and specific specialized domains exactly.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "LLM judges underperform on highly subjective creative tasks like humor, poetry, and brand‑voice copy, often anchoring on generic polish instead of nuanced quality.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "234d5875-8f6b-4376-b0a9-c5c42a09849c",
+     "url": "https://datavlab.ai/post/llm-as-a-judge-when-it-works-and-when-it-fails",
+     "title": "LLM-as-a-Judge: When It Works (and When It Doesn't)",
+     "quote": "For humor, poetry, voice-critical brand copy, narrative quality, and similar creative judgments, LLM judges anchor on generic polish and miss the specific qualities that make creative outputs succeed.",
+     "context": "For humor, poetry, voice-critical brand copy, narrative quality, and similar creative judgments, LLM judges anchor on generic polish and miss the specific qualities that make creative outputs succeed. The judge prefers a plausible, boring version over a risky, good one. Practitioner guides note that for these tasks, a human panel is the only reliable approach.",
+     "point": "LLM judges underperform on highly subjective creative work."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that LLM judges underperform on these specific creative tasks and anchor on generic polish.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Developers mitigate LLM judge biases by randomizing response order, calibrating on human‑annotated datasets, and employing hybrid strategies that combine LLM judges with other methods.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "427ad303-f6bc-4df0-8a0c-dd2358c45970",
+     "url": "https://systems-analysis.ru/eng/LLM-as-a-Judge",
+     "title": "LLM-as-a-Judge - Using a Large Language Model as an Evaluator",
+     "quote": "To mitigate these problems, developers employ various techniques: randomizing the order of responses, calibrating on human-annotated datasets, and using hybrid strategies where an LLM judge is combined with other methods.",
+     "context": "To mitigate these problems, developers employ various techniques: randomizing the order of responses, calibrating on human-annotated datasets, and using hybrid strategies where an LLM judge is combined with other methods.",
+     "point": "Developers mitigate LLM judge biases through response order randomization, human dataset calibration, and hybrid strategies."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists these three techniques as methods employed by developers to mitigate bias.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Careful prompt engineering with strict rubrics and verification of sample outputs helps reduce limitations of LLM judges.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "e7f39829-bf05-45df-8372-8bd960761903",
+     "url": "https://cloudsecurityalliance.org/articles/using-an-llm-as-a-judge",
+     "title": "LLM as a Judge: AI Evaluation | CSA",
+     "quote": "Ensuring that you are applying the judge LLM correctly can mitigate some of these limitations. These include:\n- Careful prompt engineering, including providing strict rubrics for response\n- Verifying sample outputs.",
+     "context": "Ensuring that you are applying the judge LLM correctly can mitigate some of these limitations. These include:\n- Careful prompt engineering, including providing strict rubrics for response\n- Verifying sample outputs.",
+     "point": "Careful prompt engineering with strict rubrics and sample output verification helps mitigate limitations of LLM judges."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote identifies prompt engineering with rubrics and verifying sample outputs as ways to mitigate limitations.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Combining multiple judges from different model families into a panel offsets individual model biases.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "00e683a3-a507-4810-a1d7-32510ea4934a",
+     "url": "https://en.wikipedia.org/?curid=79975879",
+     "title": "LLM-as-a-Judge",
+     "quote": "Multiple judges drawn from different model families can be combined into a panel or jury so that their votes offset individual biases, as in the panel of LLM evaluators, which is also discussed as a means of mitigating bias.",
+     "context": "Judging need not rely on a single text-only model. Multiple judges drawn from different model families can be combined into a panel or jury so that their votes offset individual biases, as in the panel of LLM evaluators, which is also discussed as a means of mitigating bias.[11] The approach has also been extended to multimodal judges that assess text together with images or video, including the MLLM-as-a-Judge benchmark and the open Prometheus-Vision.[12][13]",
+     "point": "Combining multiple judges from different model families into a jury offsets individual biases."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that using a panel of judges from different families can offset individual biases.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Robust evaluation systems use a hybrid human‑in‑the‑loop workflow where LLM judges process the majority of volume and low‑confidence or edge cases are escalated to human reviewers.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "234d5875-8f6b-4376-b0a9-c5c42a09849c",
+     "url": "https://datavlab.ai/post/llm-as-a-judge-when-it-works-and-when-it-fails",
+     "title": "LLM-as-a-Judge: When It Works (and When It Doesn't)",
+     "quote": "The most robust evaluation systems use LLM judges and humans in complementary roles, not as alternatives. LLM judges handle 90% of volume at machine speed and minimal cost. The remaining 10% (low-confidence judgments, edge cases, novel patterns, adversarial inputs) escalates to humans.",
+     "context": "The most robust evaluation systems use LLM judges and humans in complementary roles, not as alternatives. LLM judges handle 90% of volume at machine speed and minimal cost. The remaining 10% (low-confidence judgments, edge cases, novel patterns, adversarial inputs) escalates to humans. Human review of a strategic 5-10% sample also serves as ongoing calibration, catching judge drift before it propagates.",
+     "point": "A hybrid human-in-the-loop workflow uses LLM judges for the majority of volume while escalating edge cases and low-confidence judgments to humans."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that robust systems utilize LLM judges for the majority of the volume and escalate edge cases and low-confidence judgments to humans.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 15,
+  "partial": 4
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 218.8,
+ "tokens": 24751,
+ "cost_usd": 0.015514
+}

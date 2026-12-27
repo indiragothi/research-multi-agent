@@ -7,7 +7,9 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.agent.schemas import Claim as ReportClaim
+from app.config import get_settings
 from app.database.models import (
+    Chunk,
     Citation,
     Claim,
     LlmCall,
@@ -16,6 +18,7 @@ from app.database.models import (
     Source,
     SubQuestion,
 )
+from app.llm.prices import cost_usd, total_cost
 
 
 class RunRepository:
@@ -86,16 +89,32 @@ class RunRepository:
                 for row, claim in zip(saved, claims, strict=True)
                 for item in claim.evidence
             )
-            tokens = select(
-                func.coalesce(func.sum(LlmCall.tokens_in + LlmCall.tokens_out), 0)
-            ).where(LlmCall.run_id == run_id)
+            tokens, cost = await usage(session, run_id)
             await session.execute(
                 update(ResearchRun)
                 .where(ResearchRun.id == run_id)
                 .values(
                     status=RunStatus.DONE,
-                    tokens=tokens.scalar_subquery(),
+                    tokens=tokens,
+                    estimated_cost_usd=cost,
                     finished_at=func.now(),
                     **values,
                 )
             )
+
+
+async def usage(session: AsyncSession, run_id: uuid.UUID) -> tuple[int, float | None]:
+    """LLM tokens, and the price of the LLM calls and embeddings at paid rates."""
+    calls = await session.execute(
+        select(LlmCall.model, func.sum(LlmCall.tokens_in), func.sum(LlmCall.tokens_out))
+        .where(LlmCall.run_id == run_id)
+        .group_by(LlmCall.model)
+    )
+    models = calls.all()
+    chars = await session.scalar(
+        select(func.coalesce(func.sum(func.length(Chunk.text)), 0)).where(Chunk.run_id == run_id)
+    )
+    # The embedding API reports no token count. English text has about 4 characters per token.
+    costs = [cost_usd(get_settings().embedding_model, chars / 4)]
+    costs += [cost_usd(*row) for row in models]
+    return sum(row[1] + row[2] for row in models), total_cost(costs)

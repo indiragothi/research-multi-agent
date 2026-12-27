@@ -88,3 +88,19 @@ async def test_busy_wikipedia_is_asked_again(store) -> None:
     settings = Settings(_env_file=None, wikipedia_contact="contact")
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         assert len(await Search(settings, store, client, sleep).wikipedia("RAG")) == 1
+
+
+async def test_arxiv_gets_a_break_after_too_many_requests(store) -> None:
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(429)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        search = Search(Settings(_env_file=None), store, client)
+        with pytest.raises(httpx.HTTPStatusError):
+            await search.arxiv("RAG")
+        with pytest.raises(RuntimeError):
+            await search.arxiv("RAG again")
+    assert len(requests) == 1

@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+import httpx2
 import pytest
 from langchain_core.exceptions import ModelAuthenticationError, ModelRateLimitError
 from langchain_core.runnables import RunnableLambda
@@ -101,6 +102,12 @@ async def test_too_long_prompt_is_never_sent_to_groq(store) -> None:
     result = await harness.ask("x" * 40_000, ("main", "gemini-x"))
     assert result.model == "gemini-x"
     assert harness.used == ["gemini-x"]
+
+
+async def test_network_timeout_is_retried(store) -> None:
+    harness = Harness(store, {"main": [httpx2.ReadTimeout("slow"), good("a")]})
+    assert (await harness.ask()).model == "main"
+    assert harness.waits == [2]
 
 
 def test_retry_seconds() -> None:

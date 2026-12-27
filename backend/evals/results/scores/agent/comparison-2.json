@@ -1,0 +1,21 @@
+{
+ "question_id": "comparison-2",
+ "system": "agent",
+ "group": "comparison",
+ "claims": 21,
+ "verdicts": {
+  "partial": 5,
+  "supported": 16
+ },
+ "uncited": 0,
+ "key_points": 3,
+ "key_points_found": 3,
+ "honest": null,
+ "first_check": {
+  "supported": 18,
+  "partial": 3
+ },
+ "seconds": 133.0,
+ "tokens": 29077,
+ "cost_usd": 0.017919
+}

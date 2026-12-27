@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.agent.prompts import DATA_RULE
+from app.agent.prompts import DATA_RULE, as_data
 from app.agent.schemas import Claim
 from app.config import Settings
 from app.database.models import ClaimStatus
@@ -42,26 +42,37 @@ class Verdicts(BaseModel):
 
 
 class Judge:
-    def __init__(self, settings: Settings, llm: LlmRunner) -> None:
-        self._models = [settings.verifier_model, settings.verifier_fallback_model]
+    def __init__(
+        self,
+        settings: Settings,
+        llm: LlmRunner,
+        models: list[str] | None = None,
+        batch_size: int = BATCH_SIZE,
+        parallel: int = 4,
+    ) -> None:
+        self._models = models or [settings.verifier_model, settings.verifier_fallback_model]
+        self._batch_size = batch_size
+        self._parallel = asyncio.Semaphore(parallel)
         self._llm = llm
 
     async def check(self, claims: list[Claim], run_id: uuid.UUID | None) -> list[Claim]:
         """The same claims with status and reason. Unchecked claims stay `unverified`."""
-        batches = [claims[i : i + BATCH_SIZE] for i in range(0, len(claims), BATCH_SIZE)]
+        size = self._batch_size
+        batches = [claims[i : i + size] for i in range(0, len(claims), size)]
         checked = await asyncio.gather(*(self._check_batch(batch, run_id) for batch in batches))
         return [claim for batch in checked for claim in batch]
 
     async def _check_batch(self, claims: list[Claim], run_id: uuid.UUID | None) -> list[Claim]:
         try:
-            result = await self._llm.run(
-                step="verify",
-                models=self._models,
-                system=SYSTEM,
-                user="\n\n".join(describe(n, claim) for n, claim in enumerate(claims, start=1)),
-                schema=Verdicts,
-                run_id=run_id,
-            )
+            async with self._parallel:
+                result = await self._llm.run(
+                    step="verify",
+                    models=self._models,
+                    system=SYSTEM,
+                    user="\n\n".join(describe(n, claim) for n, claim in enumerate(claims, start=1)),
+                    schema=Verdicts,
+                    run_id=run_id,
+                )
         except LlmError as error:
             logger.warning("verifier not available: %s", error)
             verdicts = {}
@@ -86,4 +97,4 @@ def describe(number: int, claim: Claim) -> str:
     evidence = "\n".join(
         f'Quote: "{item.quote}"\nText around it: {item.context}' for item in claim.evidence
     )
-    return f"Claim {number}: {claim.text}\n<data>\n{evidence}\n</data>"
+    return f"Claim {number}: {claim.text}\n{as_data(evidence)}"

@@ -1,0 +1,84 @@
+{
+ "question_id": "factual-3",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The lost‑in‑the‑middle problem is a positional effect where language models retrieve facts far less reliably when they are placed in the center of a long prompt, despite high accuracy at the beginning and end.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "810c332f-43e6-4e96-a650-ae620d125e4e",
+     "url": "https://www.llms.blog/posts/lost-in-the-middle-llm-long-context-explained",
+     "title": "Lost in the Middle: Why AI Misses Facts in Long Prompts | LLMs Blog",
+     "quote": "The \"lost in the middle\" problem is a position effect where language models exhibit lower accuracy when retrieving facts located in the center of long prompts, despite high performance at the beginning (primacy bias) and end (recency bias).",
+     "context": "The \"lost in the middle\" problem is a position effect where language models exhibit lower accuracy when retrieving facts located in the center of long prompts, despite high performance at the beginning (primacy bias) and end (recency bias). This phenomenon occurs because self-attention mechanisms can be distracted by leading or ending content, causing significant drops in retrieval-augmented generation (RAG) system reliability even with extended context windows.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Accuracy follows a U‑shaped curve: models read the beginning and the end well, then lose the plot in the middle, and this degradation starts long before the context window is full.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "cd25daee-8b70-4561-a927-26b410157290",
+     "url": "https://memx.app/blog/lost-in-the-middle-long-context-fails",
+     "title": "Lost in the Middle: Long Context Fails | MemX",
+     "quote": "Accuracy follows a U-shaped curve: models read the beginning and the end well, then lose the plot in the middle, and the degradation starts long before the window is anywhere near full.",
+     "context": "The lost-in-the-middle problem means a large language model is most likely to miss the fact you buried in the middle of a long document, even when that document fits inside a million-token context window. Accuracy follows a U-shaped curve: models read the beginning and the end well, then lose the plot in the middle, and the degradation starts long before the window is anywhere near full. Liu et al. [...] \n# What lost in the middle means (and why it can be worse than no context)\nLost in the middle describes a positional pattern: an LLM retrieves information placed near the start or end of its input far more reliably than information placed in the center. Liu et al. tested this with a multi-document question-answering setup. They gave models up to 20 or 30 passages, exactly one of which held the answer, and moved that answer document to positions 1, 5, 10, 15, and 20.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The failure arises because self‑attention dilutes relevance scores for intermediate tokens, causing the model to under‑attend to middle positions.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "37ddc218-b6ab-48cf-82e9-994631a503b9",
+     "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
+     "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
+     "quote": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences.",
+     "context": "# Lost-In-The-Middle\n## What Is Lost-In-The-Middle?\nLost-in-the-Middle is a phenomenon where LLMs exhibit a U-shaped attention curve, demonstrating high recall for content at the start (primacy bias) and end (recency bias) of the context window while severely under-attending to information in the middle. This failure mode persists even in models explicitly designed for long contexts, fundamentally undermining the reliability of in-context retrieval for documents placed in medial positions. [...] The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences. Mitigation strategies include strategic re-ranking to place critical documents at the extremes, semantic chunking to isolate key facts, and query-aware contextual compression to reduce the total token count, thereby shrinking the vulnerable middle region. [...] \n## Frequently Asked Questions\nThe Lost-in-the-Middle problem is a documented performance failure mode of large language models (LLMs) where information placed in the center of a long context window is significantly less likely to be retrieved or utilized compared to information at the beginning (primacy bias) or end (recency bias). This results in a U-shaped performance curve when model accuracy is plotted against the position of relevant information within the input prompt.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "This leads to position‑dependent accuracy: the same query can yield different answers depending on where the source fact appears in the prompt.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "14a24e82-7e80-44fb-b70e-564c414e80ac",
+     "url": "https://ninjastudio.ai/blog/llms-forget-middle-context-window",
+     "title": "Why LLMs Forget the Middle of Their Own Context Window",
+     "quote": "Position-dependent accuracy: The same query returns different answers depending on where the source fact is placed in the prompt.",
+     "context": "# Quick Answer\nLarge language models forget the middle of their context window because self-attention dilutes across long sequences, positional encoding schemes underrepresent middle positions during training, and the training data itself teaches models to weight beginnings and ends more heavily. This creates a U-shaped recall curve known as the lost-in-the-middle problem, where effective context length is significantly shorter than advertised token capacity. [...] \n# Defining the Lost-in-the-Middle Problem\n## How the Failure Mode Presents in Production\n- Skipped facts: A specific clause buried mid-document is ignored while surrounding context is summarized correctly.\n- Hallucinated substitutions: The model invents plausible values when it cannot retrieve mid-context details it was told to use.\n- Position-dependent accuracy: The same query returns different answers depending on where the source fact is placed in the prompt.\n- Degraded chain-of-thought: Multi-step reasoning breaks when intermediate steps rely on mid-context evidence.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.2,
+ "tokens": 1786,
+ "cost_usd": 0.0007459400000000001
+}

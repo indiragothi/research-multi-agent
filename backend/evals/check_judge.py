@@ -16,7 +16,7 @@ from app.llm.runner import LlmRunner
 from app.runtime import run
 from app.verification.judge import Judge
 
-CASES = Path(__file__).with_name("judge_cases.jsonl")
+CASES = Path(__file__).with_name("data") / "judge_cases.jsonl"
 
 
 def to_claim(case: dict[str, str]) -> Claim:

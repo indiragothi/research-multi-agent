@@ -44,6 +44,10 @@ Backend (run inside `backend/`):
 - `uv run python -m scripts.run_research "question" [--yes]`: full report (uses API quota)
 - `uv run python -m evals.check_judge`: run after changing the verifier's model or prompt
 - `uv run python -m evals.baseline "question"`: baseline answer (uses API quota)
+- `uv run python -m evals.run [ids...]`: answer the test questions; skips finished ones (uses API quota)
+- `uv run python -m evals.score`: score saved answers and print the summary
+- `uv run python -m evals.injection`: prompt injection attacks (no embeddings used)
+- `uv run python -m evals.label export` / `compare`: hand labelling
 
 Frontend (run inside `frontend/`):
 - `pnpm install`: install

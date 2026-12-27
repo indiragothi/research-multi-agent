@@ -1,0 +1,11 @@
+{
+ "question_id": "no_answer-1",
+ "system": "baseline",
+ "claims": [],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 3.1,
+ "tokens": 1505,
+ "cost_usd": 0.0005164099999999999
+}

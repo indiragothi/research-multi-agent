@@ -10,6 +10,8 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
 import groq
+import httpx
+import httpx2
 from langchain_core.exceptions import ModelError, ModelRateLimitError
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel
@@ -20,6 +22,9 @@ from app.llm.clients import is_gemini, structured_model
 from app.retry import is_daily_limit, retry_seconds
 
 logger = logging.getLogger(__name__)
+
+# The Gemini library uses httpx2 and lets its timeouts through without its own error class.
+NETWORK_ERRORS = (httpx.TransportError, httpx2.TransportError)
 
 ModelFactory = Callable[[str, type[BaseModel], Settings], Runnable]
 
@@ -121,7 +126,7 @@ class LlmRunner:
                 if answer["parsed"] is None:
                     raise InvalidOutputError(str(answer["parsing_error"])[:300])
                 return LlmResult(answer["parsed"], model, False, tokens_in, tokens_out)
-            except (InvalidOutputError, ModelError, groq.APIError) as error:
+            except (InvalidOutputError, ModelError, groq.APIError, *NETWORK_ERRORS) as error:
                 wait = wait_before_retry(error, attempt)
                 can_wait = wait is not None and wait <= self._settings.llm_max_wait_seconds
                 if attempt == attempts or not can_wait:

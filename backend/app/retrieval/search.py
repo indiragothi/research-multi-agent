@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 HEADERS = {"User-Agent": "research-agent/0.1"}
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV_PAUSE_SECONDS = 3  # arXiv asks for at most one request every three seconds
+ARXIV_BREAK_SECONDS = 60  # after "too many requests"; the other providers go on meanwhile
 
 
 def wikipedia_headers(settings: Settings) -> dict[str, str]:
@@ -109,7 +110,12 @@ class Search:
         )
         response.raise_for_status()
         return [
-            SearchResult(title=item["title"], url=item["url"], snippet=item["content"], type="web")
+            SearchResult(
+                title=item["title"],
+                url=item["url"],
+                snippet=html.unescape(item["content"]),
+                type="web",
+            )
             for item in response.json()["results"]
         ]
 
@@ -122,7 +128,10 @@ class Search:
 
     async def _arxiv_query(self, search_query: str, limit: int) -> list[SearchResult]:
         async with self._arxiv_lock:
-            await self._sleep(max(0, self._arxiv_ready_at - time.monotonic()))
+            wait = self._arxiv_ready_at - time.monotonic()
+            if wait > ARXIV_PAUSE_SECONDS:
+                raise RuntimeError("arXiv asked for a break")
+            await self._sleep(max(0, wait))
             response = await self._client.get(
                 "https://export.arxiv.org/api/query",
                 headers=HEADERS,
@@ -132,7 +141,9 @@ class Search:
                     "sortBy": "relevance",
                 },
             )
-            self._arxiv_ready_at = time.monotonic() + ARXIV_PAUSE_SECONDS
+            busy = response.status_code == 429
+            pause = ARXIV_BREAK_SECONDS if busy else ARXIV_PAUSE_SECONDS
+            self._arxiv_ready_at = time.monotonic() + pause
         response.raise_for_status()
         results = []
         for entry in ElementTree.fromstring(response.content).iter(f"{ATOM}entry"):

@@ -1,0 +1,82 @@
+{
+ "question_id": "conflict-3",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "LLM judges are not reliable enough to replace human evaluators and should remain a supplement for high‑risk or ambiguous cases.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "996daae0-7f40-4deb-a1cd-838fceff9539",
+     "url": "https://lifewood.com/blogs/llm-as-a-judge-reliability",
+     "title": "How Reliable Is an LLM as a Judge for Automated AI Evaluation?",
+     "quote": "For most enterprise settings, no. LLM judges should change what humans spend time on rather than remove people from the process: automation scores or triages the bulk of low‑risk outputs while people focus on ambiguous, high‑impact and culturally sensitive cases.",
+     "context": "> Short answer. LLM-as-a-judge is useful for scoring large volumes of open-ended AI outputs quickly against an explicit rubric, and strong judges can align well with human preferences in tested settings. But agreement is not objectivity: judges carry position, verbosity, self-preference and language biases, so the judge itself needs validation before it becomes a production gate — and human review should stay in the loop for high-risk or ambiguous cases. [...] \n\n# Key takeaways\n- LLM-as-a-judge means using one language model to score, rank or label another model's output against a rubric, instead of a human reviewer doing it one by one.\n- The 2023 MT-Bench and Chatbot Arena research found strong LLM judges could reach more than 80% agreement with human preferences in the settings tested.\n- Documented failure modes include position bias, verbosity bias, self-preference, knowledge limits, reasoning errors and reduced reliability across languages. [...] \n# Should LLM judges replace human evaluators?\nFor most enterprise settings, no. LLM judges should change what humans spend time on rather than remove people from the process: automation scores or triages the bulk of low-risk outputs while people focus on ambiguous, high-impact and culturally sensitive cases.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Agreement between LLM judges and humans varies widely across tasks and can fall below human‑to‑human agreement on expert‑knowledge tasks.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "fc2e106f-eb80-47b6-9477-365239da9cc3",
+     "url": "https://www.bestaiweb.ai/position-bias-self-preference-and-the-technical-limits-of-llm-as-a-judge",
+     "title": "Why LLM Judges Are Biased: Position & Self-Preference",
+     "quote": "On expert‑knowledge tasks, LLM–human agreement fell to roughly 64–68%, beneath the 72–75% baseline at which the human experts agreed with each other (Reliability‑Aware Eval).",
+     "context": "# Position Bias, Self-Preference, and the Technical Limits of LLM-as-a-Judge\n## How Far the Score Can Actually Carry\n### How reliable is LLM-as-a-judge compared to human evaluation?\nOne reliability study reported judge–human agreement reaching a Cohen’s kappa near 0.93 on a TriviaQA-style task, close to ceiling, the kind of number that makes automated grading look like a solved problem (Reliability-Aware Eval). [...] But kappa figures like this are domain-specific snapshots, not a fixed property of the judge; the same framework found that on expert-knowledge tasks, LLM–human agreement fell to roughly 64–68%, beneath the 72–75% baseline at which the human experts agreed with each other (Reliability-Aware Eval). On the questions where expertise matters most, the judge slips below the people it was built to stand in for.\n\nThis is why careful teams hedge. [...] Human Inter Annotator Agreement remains the reference standard, collected with labeling platforms such as Label Studio, and the strongest evaluation setups treat the LLM as one rater to be audited rather than the source of truth. It is also why objective benchmarks keep their value: SWE Bench Verified scores models on a human-validated set of 500 real GitHub issues by whether the proposed patch actually resolves the issue (SWE-bench).",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Exact‑match agreement overstates chance‑corrected reliability, indicating that raw agreement numbers are misleading for assessing replacement viability.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "b447c294-9385-497f-9705-02bea6178753",
+     "url": "https://ericmjl.github.io/autolearn-knowledge-graph/Raw-Sources/llm-as-judge-vs-human-evaluation-0-6-before-ci-gen-i",
+     "title": "LLM as Judge vs Human Evaluation: κ 0.6 Before CI — Genαi",
+     "quote": "Exact‑match agreement overstates chance‑corrected reliability by 33–41 percentage points on MT‑Bench (cohort mean about 38.6 pp); CI readiness should lead with Cohen’s κ, not raw percent agreement (Norman et al.).",
+     "context": "# Archived text\n- LLM as a judge vs human evaluation is a calibration problem, not a replacement problem: judges cost roughly $0.003 per case versus $25–$150 for humans, but naive pass rates are biased by imperfect sensitivity and specificity (Lee et al., ICML 2026).\n- Exact-match agreement overstates chance-corrected reliability by 33–41 percentage points on MT-Bench (cohort mean about 38.6 pp); CI readiness should lead with Cohen’s κ, not raw percent agreement (Norman et al.). [...] \nIndustry synthesis in April 2026, citing RAND’s Judge Reliability Harness and JudgeBiasBench, reports that no judge is uniformly reliable across benchmarks and that frontier models exceeded 50% error rates on advanced bias tests (Adaline). Practical mitigations emphasize domain calibration (recalibrate when divergence exceeds about 20–25%), reference-guided grading, meta-judges over multi-agent debate ensembles, and separating judge versus generator model families.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LLM judges exhibit domain‑specific reliability spikes but are not a fixed property, showing high kappa in some domains but much lower in others.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: One reliability study reported judge–human agreement reaching a Cohen’s kappa near 0.93 on a TriviaQA‑style task, close to ceiling, ... but on expert‑knowledge tasks, LLM–human agreement fell to roughly 64–68%.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Correlation with human judgment is inconsistent across datasets and criteria, making systematic replacement unsafe.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Eugene Yan's review of two dozen papers found LLM‑evaluator correlation with human judgment varying wildly across datasets and criteria — specific criteria aligned far better with human annotators than general ones — and some evaluators were not reliable enough to systematically replace human judgment on every dataset.",
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 3.5,
+ "tokens": 2151,
+ "cost_usd": 0.00091009
+}

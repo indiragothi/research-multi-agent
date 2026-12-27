@@ -18,7 +18,7 @@ from app.config import Settings, configure_tracing
 from app.database.models import RunStatus
 from app.database.runs import RunRepository
 from app.database.session import get_session_factory
-from app.database.store import DatabaseStore
+from app.database.store import DatabaseStore, Store
 from app.llm.runner import LlmRunner
 from app.retrieval.embed import Embedder
 from app.retrieval.fetch import page_client
@@ -70,11 +70,13 @@ def config(run_id: uuid.UUID) -> dict[str, Any]:
 
 
 @asynccontextmanager
-async def research_service(settings: Settings) -> AsyncIterator[ResearchService]:
+async def research_service(
+    settings: Settings, store: Store | None = None
+) -> AsyncIterator[ResearchService]:
     """The service with its real database, search and models."""
     configure_tracing(settings)
     sessions = get_session_factory()
-    store = DatabaseStore(sessions)
+    store = store or DatabaseStore(sessions)
     async with (
         httpx.AsyncClient(timeout=60) as api,
         page_client() as pages,

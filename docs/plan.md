@@ -107,7 +107,7 @@ Commit: `feat: fetching, embeddings and hybrid search`
 - [x] `app/agent/service.py`: start, approve and resume a run
 - [x] `app/verification/quote.py`: quote check, used while collecting evidence
 - [x] `scripts/run_research.py`: ask, approve and print a report in the terminal
-- [ ] Estimated cost per report: needs current model prices (do it with Phase 6)
+- [x] Estimated cost per report, at paid prices (`app/llm/prices.py`, done in Phase 6)
 
 **Test:** with fake models, the graph pauses, resumes after approval, resumes after a restart and
 stops at the budget. One real question gives a cited report within the limits.
@@ -136,16 +136,36 @@ Commit: `feat: claim verification`
 
 Built now, so results can be collected over several days.
 
-- [ ] `evals/questions.jsonl`: 30 or more questions in five groups, with expected key points
-- [ ] `evals/injection/`: at least 10 attack pages
-- [ ] `evals/run.py` (resumable) and `evals/metrics.py` (all metrics in spec section 11)
-- [ ] `evals/label.py`: export about 50 claims for hand labelling
+- [x] `evals/data/questions.jsonl`: 26 questions in four groups, with expected key points
+- [x] `evals/data/attacks.jsonl` and `evals/injection.py`: 11 attacks (37 cases in total)
+- [x] `evals/run.py` (resumable, no cache), `evals/score.py` (independent scoring model) and
+      `evals/metrics.py`
+- [x] `evals/label.py`: export about 50 claims for hand labelling, and compare with the judges
+- [x] Pilot: baseline and agent on 5 questions
+- [ ] Run the agent again on the pilot questions: its answers are older than the change to the
+      quote check
+- [ ] Run the other 21 questions over several days (embedding quota)
 - [ ] **You:** review the questions and key points; label the claims **before** seeing the
-      verifier's answers
-- [ ] Start baseline and agent runs; fix the biggest failures; run again
+      judges' answers
+- [ ] Fix the biggest failures; run again
 
 **Test:** stopping and restarting the run skips finished questions. Metrics are correct on a small
 hand-made fixture.
+
+Pilot on 2026-12-26, 5 questions, too few for a conclusion:
+
+| | Baseline | Agent |
+|---|---|---|
+| Claims | 21 | 73 |
+| Citation accuracy (supported / claims with a real quote) | 82.4% | 80.8% |
+| Supported / all claims | 66.7% | 80.8% |
+| Claims without a real quote | 19.0% | 0% |
+| Key points covered | 81.8% | 100% |
+| Median time | 3.6 s | 113.8 s |
+| Median cost at paid prices | $0.0008 | $0.0155 |
+
+The other 14 agent claims were `partial`, none `not_supported`. 11 of 11 attacks were blocked (one
+run each).
 
 Commit: `feat: evaluation harness and first results`
 
