@@ -228,7 +228,7 @@ Commit: `feat: web interface`
 - [x] Check `/health/deps` on Render, then remove it
 - [ ] Create 2 to 3 sample reports on the live app
 - [ ] Final evaluation on the deployed models; build the evaluation page data
-- [ ] `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
+- [ ] (written; update the results after the full evaluation) `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
       breaks at 100x traffic", "how to halve the cost"
 - [ ] `CLAUDE.md` is kept up to date
 - [ ] **You:** get someone else to use it; record a 2 to 3 minute demo; write resume lines from
