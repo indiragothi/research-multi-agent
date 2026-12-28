@@ -218,9 +218,11 @@ Commit: `feat: web interface`
 
 ## Phase 9: Hardening, release and resume
 
-- [ ] Run all injection attacks; record proof
-- [ ] Search the repo and history for secrets
-- [ ] **You:** Render web service from `backend/` with Docker; add the environment variables
+- [x] Run all injection attacks; record proof (`evals/results/injection.json`)
+- [x] Search the repo and history for secrets: none found
+- [x] Docker image tested with 512 MB and half a CPU: starts in 20 s, two reports at once finish
+- [x] `render.yaml` describes the Render service; the connection pool leaves room for deployments
+- [ ] **You:** Render: New > Blueprint, choose the repo, fill in the environment variables
 - [ ] **You:** Vercel project from `frontend/`; add the `VITE_*` variables
 - [ ] Set `FRONTEND_ORIGIN` on Render to the Vercel address
 - [ ] Check `/health/deps` on Render, then remove it

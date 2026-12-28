@@ -17,8 +17,9 @@ def database_url(settings: Settings) -> URL:
 
 @lru_cache
 def get_session_factory() -> async_sessionmaker[AsyncSession]:
-    # The Supabase session pooler allows few connections, so the pool stays small.
+    # The Supabase session pooler allows 15 connections. With 3 for the checkpoints this makes 7,
+    # so an old and a new server can run together during a deployment.
     engine = create_async_engine(
-        database_url(get_settings()), pool_size=5, max_overflow=0, pool_pre_ping=True
+        database_url(get_settings()), pool_size=4, max_overflow=0, pool_pre_ping=True
     )
     return async_sessionmaker(engine, expire_on_commit=False)
