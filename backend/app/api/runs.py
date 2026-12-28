@@ -1,8 +1,10 @@
 """Start, approve, watch, read and delete reports."""
 
 import json
+import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping
+from typing import Any
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
@@ -58,9 +60,11 @@ async def events(run_id: uuid.UUID, user: UserDep, services: ServicesDep) -> Str
         raise NOT_FOUND
 
     async def stream() -> AsyncIterator[str]:
+        # Lets the browser show correct times even if its own clock is wrong.
+        yield event("clock", {"now": time.time()})
         async for message in services.manager.watch(run_id):
             # A line with only a comment keeps the connection open.
-            yield ": waiting\n\n" if message is None else event("progress", {"message": message})
+            yield ": waiting\n\n" if message is None else event("progress", message)
         status = await services.history.status(run_id, user.id)
         yield event("end", {"status": status or "deleted"})
 
@@ -76,5 +80,5 @@ async def delete(run_id: uuid.UUID, user: UserDep, services: ServicesDep) -> Non
     await services.history.delete(run_id, user.id)
 
 
-def event(name: str, data: dict[str, str]) -> str:
+def event(name: str, data: Mapping[str, Any]) -> str:
     return f"event: {name}\ndata: {json.dumps(data)}\n\n"

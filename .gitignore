@@ -19,6 +19,7 @@ dist/
 .cache/
 data/
 !backend/evals/data/
+!frontend/src/data/
 *.log
 
 # editors and OS

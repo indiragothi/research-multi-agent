@@ -48,6 +48,8 @@ Backend (run inside `backend/`):
 - `uv run python -m evals.run [ids...]`: answer the test questions; skips finished ones (uses API quota)
 - `uv run python -m evals.score`: score saved answers and print the summary
 - `uv run python -m evals.injection`: prompt injection attacks (no embeddings used)
+- `uv run python -m scripts.export_frontend_data <run id>`: update the sample report and test results
+  shown on the website
 - `uv run python -m evals.label export` / `compare`: hand labelling
 
 Frontend (run inside `frontend/`):
@@ -55,3 +57,4 @@ Frontend (run inside `frontend/`):
 - `pnpm dev`: app on http://localhost:5173
 - `pnpm build`: type check and build
 - `pnpm lint`: lint
+- `pnpm test`: tests for the helpers in `src/lib`

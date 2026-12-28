@@ -7,10 +7,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import chain, zip_longest
 
-from langgraph.config import get_stream_writer
 from langgraph.types import Command, Send, interrupt
 
 from app.agent import prompts
+from app.agent.progress import Stage, count, tell
 from app.agent.schemas import (
     Claim,
     Disagreements,
@@ -59,7 +59,7 @@ class Nodes:
         self.verifier = Verifier(deps.settings, deps.llm, deps.runs)
 
     async def plan(self, state: State) -> State:
-        tell("Planning sub-questions")
+        tell("plan", "Splitting your question into smaller ones")
         result = await self.d.llm.run(
             step="plan",
             models=[self.s.planner_model, self.s.fallback_model],
@@ -107,34 +107,48 @@ class Nodes:
 
     async def research(self, task: ResearchTask) -> State:
         number = task["number"]
-        tell(f"Researching sub-question {number}, round {task['round']}")
         # Leave time for writing and checking the report.
         seconds = self._seconds_left(task["started_at"]) - self.s.seconds_reserved_for_writing
         try:
             async with asyncio.timeout(max(seconds, 1)):
                 evidence, gap = await self._research(task)
         except TimeoutError:
+            tell("research", "Stopped, the time is over", question=number, done=True)
             return {"gaps": {number: Gap(enough=False)}, "limits_hit": [TIME_LIMIT]}
         except (LlmError, EmbeddingError) as error:
             # One failed researcher must not lose the work of the others.
             logger.warning("researcher %s failed: %s", number, error)
+            tell("research", "This part did not work", question=number, done=True)
             return {
                 "gaps": {number: Gap(enough=False)},
                 "limits_hit": [f"research failed for sub-question {number}"],
             }
-        tell(f"Found {len(evidence)} quotes for sub-question {number}")
+        found = count(len(evidence), "quote")
+        message = f"Found {found}" if task["round"] == 1 else f"Found {found} in a second search"
+        tell("research", message, question=number, done=True, quotes=len(evidence))
         return {"evidence": evidence, "gaps": {number: gap}}
 
     async def _research(self, task: ResearchTask) -> tuple[list[Evidence], Gap]:
+        def say(stage: Stage, message: str) -> None:
+            tell("research", message, question=task["number"], stage=stage)
+
         limit = self.s.max_sources_per_sub_question
+        say("search", "Searching the web, arXiv and Wikipedia")
         # In the second round the first results are already known, so look further down.
         found = await self.d.search.all(task["query"], limit if task["round"] > 1 else 2)
         await self.d.retriever.collect(
-            task["run_id"], task["sub_question"], mix_providers(found), task["max_chunks"], limit
+            task["run_id"],
+            task["sub_question"],
+            mix_providers(found),
+            task["max_chunks"],
+            limit,
+            say,
         )
+        say("quote", "Finding the passages that answer the question")
         passages = await self.d.retriever.search(task["run_id"], task["sub_question"])
         if not passages:
             return [], Gap(enough=False)
+        say("quote", f"Copying exact quotes from {count(len(passages), 'passage')}")
         listed = "\n\n".join(
             f"[{number}] {passage.title}\n{passage.text}"
             for number, passage in enumerate(passages, start=1)
@@ -174,8 +188,9 @@ class Nodes:
         await self.d.runs.set_status(state["run_id"], RunStatus.WRITING)
         evidence = select_evidence(state.get("evidence", []))
         if not evidence:
+            tell("write", "No source answered the question, so there is nothing to claim")
             return {"title": state["question"], "claims": []}
-        tell("Writing the report")
+        tell("write", f"Writing claims from {count(len(evidence), 'quote')}")
         questions = "\n".join(
             f"{number}. {item.text}" for number, item in enumerate(state["sub_questions"], start=1)
         )
@@ -194,12 +209,15 @@ class Nodes:
         await self.d.runs.set_status(state["run_id"], RunStatus.VERIFYING)
         if not state["claims"]:
             return {"first_check": {}}
-        tell(f"Checking {len(state['claims'])} claims against their sources")
+        tell("check", f"Comparing {count(len(state['claims']), 'claim')} with their sources")
         result = await self.verifier.verify(
-            state["run_id"], state["claims"], self._seconds_left(state["started_at"])
+            state["run_id"],
+            state["claims"],
+            self._seconds_left(state["started_at"]),
+            lambda message: tell("check", message),
         )
-        removed = sum(claim.removed for claim in result.claims)
-        tell(f"{len(result.claims) - removed} claims stay in the report")
+        kept = sum(not claim.removed for claim in result.claims)
+        tell("check", f"{count(kept, 'claim')} can stay in the report")
         return {
             "claims": result.claims,
             "first_check": result.first_check,
@@ -212,7 +230,7 @@ class Nodes:
             return {"disagreements": []}
         if await self.d.runs.llm_calls_used(state["run_id"]) >= self.s.max_llm_calls:
             return {"disagreements": [], "limits_hit": [CALL_LIMIT]}
-        tell("Looking for disagreements between sources")
+        tell("check", "Looking for places where sources disagree")
         try:
             result = await self.d.llm.run(
                 step="conflicts",
@@ -240,7 +258,7 @@ class Nodes:
             limits_hit={"items": limits},
             duration_seconds=round(self.d.clock() - state["started_at"], 1),
         )
-        tell("Report ready")
+        tell("report", "Your report is ready")
         return {"thin_evidence": thin}
 
     def _weak(self, state: State) -> list[int]:
@@ -263,11 +281,6 @@ class Nodes:
 
     def _seconds_left(self, started_at: float) -> float:
         return self.s.max_run_seconds - (self.d.clock() - started_at)
-
-
-def tell(message: str) -> None:
-    """Send a progress message to whoever is watching the run."""
-    get_stream_writer()({"message": message})
 
 
 def mix_providers(results: list[SearchResult]) -> list[SearchResult]:

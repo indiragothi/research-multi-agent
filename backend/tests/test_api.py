@@ -95,7 +95,7 @@ class Backend:
     async def forget(self, run_id): ...
 
     async def watch(self, run_id):
-        yield "Planning\nnow"
+        yield {"step": "plan", "message": "Planning\nnow"}
         yield None
 
 
@@ -153,8 +153,10 @@ def test_a_report_can_be_approved_once(backend) -> None:
 
 def test_progress_stream(backend) -> None:
     text = client.get(f"/runs/{start()}/events", headers=AS_ALICE).text
-    assert text == (
-        'event: progress\ndata: {"message": "Planning\\nnow"}\n\n'
+    clock, _, rest = text.partition("\n\n")
+    assert clock.startswith('event: clock\ndata: {"now": ')
+    assert rest == (
+        'event: progress\ndata: {"step": "plan", "message": "Planning\\nnow"}\n\n'
         ": waiting\n\n"
         'event: end\ndata: {"status": "awaiting_approval"}\n\n'
     )

@@ -2,11 +2,13 @@
 
 import asyncio
 import logging
+import time
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
+from app.agent.progress import Progress
 from app.agent.service import ResearchService
 from app.database.maintenance import MaintenanceRepository
 from app.database.models import RunStatus
@@ -23,13 +25,13 @@ class LiveRun:
     """The progress messages of one running report."""
 
     def __init__(self) -> None:
-        self.messages: list[str] = []
+        self.messages: list[Progress] = []
         self.done = False
         self.changed = asyncio.Event()
         self.task: asyncio.Task[None] | None = None
 
-    def tell(self, message: str) -> None:
-        self.messages.append(message)
+    def tell(self, message: Progress) -> None:
+        self.messages.append({**message, "at": round(time.time(), 1)})
         self.wake()
 
     def finish(self) -> None:
@@ -83,7 +85,7 @@ class RunManager:
                 # Stopped before the first step was saved.
                 self.plan(run.id, run.question)
 
-    async def watch(self, run_id: uuid.UUID) -> AsyncIterator[str | None]:
+    async def watch(self, run_id: uuid.UUID) -> AsyncIterator[Progress | None]:
         """All messages from the start, then new ones. None means that nothing happened."""
         live = self._live.get(run_id)
         if live is None:
@@ -117,16 +119,18 @@ class RunManager:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
 
-    def _start(self, run_id: uuid.UUID, steps: AsyncIterator[str], limited: bool = False) -> None:
+    def _start(
+        self, run_id: uuid.UUID, steps: AsyncIterator[Progress], limited: bool = False
+    ) -> None:
         live = self._live[run_id] = LiveRun()
         live.task = asyncio.create_task(self._work(run_id, live, steps, limited))
 
     async def _work(
-        self, run_id: uuid.UUID, live: LiveRun, steps: AsyncIterator[str], limited: bool
+        self, run_id: uuid.UUID, live: LiveRun, steps: AsyncIterator[Progress], limited: bool
     ) -> None:
         try:
             if limited and self._places.locked():
-                live.tell("Waiting for another report to finish")
+                live.tell({"step": "research", "message": "Waiting for another report to finish"})
             async with self._places if limited else nullcontext():
                 async for message in steps:
                     live.tell(message)

@@ -1,0 +1,306 @@
+{
+ "id": "b960856f-fbb4-46c0-add3-e3cf16146058",
+ "question": "Do AI coding assistants make experienced developers faster?",
+ "status": "done",
+ "created_at": "2026-12-27T11:23:21.607388Z",
+ "finished_at": "2026-12-27T11:24:13.578366Z",
+ "title": "AI Coding Assistants and Experienced Developer Speed",
+ "sub_questions": [
+  "What empirical evidence exists that AI coding assistants improve the speed of experienced developers on typical coding tasks?",
+  "How do AI coding assistants affect the quality of code produced by experienced developers compared to manual coding?",
+  "What limitations or challenges do experienced developers face when using AI coding assistants that might negate speed gains?",
+  "Are there opposing viewpoints or studies suggesting AI coding assistants do not significantly increase productivity for seasoned developers?"
+ ],
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Some large‑scale studies report that experienced developers completed more tasks or spent less time on tasks when using AI coding assistants.",
+   "status": "supported",
+   "reason": "The cited studies support the findings that experienced developers completed more tasks or spent less time on tasks.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%)",
+     "context": "| Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%) |"
+    },
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Paradis et al. | 96 Google engineers, one enterprise-grade task | Google, on its own tools | About 21% less time on task",
+     "context": "| Paradis et al. | 96 Google engineers, one enterprise-grade task | Google, on its own tools | About 21% less time on task |"
+    }
+   ]
+  },
+  {
+   "sub_question": 0,
+   "text": "Other empirical trials report that experienced developers took longer to complete coding tasks when using AI assistants.",
+   "status": "supported",
+   "reason": "Empirical trials are explicitly cited stating that experienced developers took longer to complete tasks when using AI.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "de7ff129-a46e-480f-9278-76c3d34bf281",
+     "quote": "On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster.",
+     "context": "Research suggests AI coding assistance can speed developers up sharply on some tasks and slow them down on others. On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot. On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster. The split appears to track developer context: new or low-context code and less experienced developers tend to gain, while experts on code they already know deeply may not. A recurring theme is that perceived speedup and measured speedup can diverge, which complicates the survey evidence the industry often cites."
+    },
+    {
+     "source_id": "5259e9d2-81f8-4bf4-a2ee-1a3eeb4e370a",
+     "quote": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster.",
+     "context": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster. This gap highlights a widespread “perception vs. reality” paradox: while 88% of GitHub Copilot users say they feel more productive, objective measurements can tell a different story."
+    }
+   ]
+  },
+  {
+   "sub_question": 0,
+   "text": "Controlled experiments show speedups on well‑specified greenfield tasks but neutral or negative effects on familiar, high‑context code for experts.",
+   "status": "supported",
+   "reason": "The provided text directly confirms that controlled studies show these specific effects on different task types for experts.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "de7ff129-a46e-480f-9278-76c3d34bf281",
+     "quote": "On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot.",
+     "context": "Research suggests AI coding assistance can speed developers up sharply on some tasks and slow them down on others. On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot. On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster. The split appears to track developer context: new or low-context code and less experienced developers tend to gain, while experts on code they already know deeply may not. A recurring theme is that perceived speedup and measured speedup can diverge, which complicates the survey evidence the industry often cites."
+    },
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Controlled studies show real speed-ups on well-specified tasks and for less experienced developers, and small or negative effects for experts working in large codebases they know well.",
+     "context": "- Controlled studies show real speed-ups on well-specified tasks and for less experienced developers, and small or negative effects for experts working in large codebases they know well."
+    }
+   ]
+  },
+  {
+   "sub_question": 1,
+   "text": "On greenfield, self‑contained tasks developers finished about 56% faster with GitHub Copilot.",
+   "status": "supported",
+   "reason": "The quote exactly matches the claim regarding the percentage and the specific tool used.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "de7ff129-a46e-480f-9278-76c3d34bf281",
+     "quote": "On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot.",
+     "context": "Research suggests AI coding assistance can speed developers up sharply on some tasks and slow them down on others. On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot. On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster. The split appears to track developer context: new or low-context code and less experienced developers tend to gain, while experts on code they already know deeply may not. A recurring theme is that perceived speedup and measured speedup can diverge, which complicates the survey evidence the industry often cites."
+    }
+   ]
+  },
+  {
+   "sub_question": 1,
+   "text": "On familiar, high‑context code a 2025 randomized trial found experienced developers took about 19% longer with AI, while believing they were faster.",
+   "status": "supported",
+   "reason": "The quote exactly matches the claim regarding the trial year, the task type, the experience level, and the measured vs perceived speed.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "de7ff129-a46e-480f-9278-76c3d34bf281",
+     "quote": "On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster.",
+     "context": "Research suggests AI coding assistance can speed developers up sharply on some tasks and slow them down on others. On greenfield, self-contained tasks, one controlled experiment found developers finished about 56% faster with GitHub Copilot. On familiar, high-context code, a 2025 randomized trial of experienced open-source developers found they took about 19% longer with AI, while believing they were faster. The split appears to track developer context: new or low-context code and less experienced developers tend to gain, while experts on code they already know deeply may not. A recurring theme is that perceived speedup and measured speedup can diverge, which complicates the survey evidence the industry often cites."
+    }
+   ]
+  },
+  {
+   "sub_question": 1,
+   "text": "A study of 4,867 developers across three companies reported 26.08% more completed tasks per week when using AI tools.",
+   "status": "partial",
+   "reason": "The quote reports 26.08% more completed tasks for the 4,867 developers, but it does not specify that this rate was measured 'per week'.",
+   "removed": true,
+   "citations": [
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%)",
+     "context": "| Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%) |"
+    }
+   ]
+  },
+  {
+   "sub_question": 1,
+   "text": "A study of 4,867 developers across three companies reported 26.08% more completed tasks.",
+   "status": "supported",
+   "reason": "The quote directly confirms the study size, the number of companies, and the reported percentage increase in completed tasks.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%)",
+     "context": "| Cui et al. | 4,867 developers at three companies, weeks of normal work | Academic and vendor-affiliated researchers | 26.08% more completed tasks (SE 10.3%) |"
+    }
+   ]
+  },
+  {
+   "sub_question": 1,
+   "text": "Google engineers completed an enterprise‑grade task in about 21% less time using internal AI tools.",
+   "status": "supported",
+   "reason": "The quote directly confirms that 96 Google engineers completed one enterprise-grade task in about 21% less time using their tools.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Paradis et al. | 96 Google engineers, one enterprise-grade task | Google, on its own tools | About 21% less time on task",
+     "context": "| Paradis et al. | 96 Google engineers, one enterprise-grade task | Google, on its own tools | About 21% less time on task |"
+    }
+   ]
+  },
+  {
+   "sub_question": 2,
+   "text": "AI can generate code that works but may not adhere to best practices or be secure.",
+   "status": "supported",
+   "reason": "The quote explicitly matches the claim about AI-generated code potentially lacking best practices or security.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "a28dcffe-5b84-45d3-b4aa-f868c3fda930",
+     "quote": "AI can generate code that works but may not adhere to best practices or be secure.",
+     "context": "- Quality Control: As developers, we know that code quality matters. AI can generate code that works but may not adhere to best practices or be secure."
+    }
+   ]
+  },
+  {
+   "sub_question": 2,
+   "text": "AI often delivers syntactically excellent but contextually flawed code, leading to rework and defect introduction in codebases larger than 50,000 lines.",
+   "status": "supported",
+   "reason": "The quote verbatim supports the statement regarding code quality and the size of the codebase.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "5259e9d2-81f8-4bf4-a2ee-1a3eeb4e370a",
+     "quote": "AI often delivers code that’s syntactically excellent but contextually flawed, leading to rework and defect introduction—especially in codebases larger than 50,000 lines.",
+     "context": "AI often delivers code that’s syntactically excellent but contextually flawed, leading to rework and defect introduction—especially in codebases larger than 50,000 lines."
+    }
+   ]
+  },
+  {
+   "sub_question": 2,
+   "text": "Without careful oversight, AI assistants can generate incorrect solutions or major security vulnerabilities about 50% of the time.",
+   "status": "supported",
+   "reason": "The quote matches the claim regarding oversight, security vulnerabilities, incorrect solutions, and the 50% frequency.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "2432c5cb-804b-4199-ae1f-2a1a0dc4e7a8",
+     "quote": "the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time)",
+     "context": "According to a report from the German Federal Office for Information Security (September 2024), the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time), and any potential gain in productivity should be weighed against the cost of additional quality control and security measures.[12] The report also states that a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code[12]. The report further states that AI coding assistants create novel vectors for cyberattack as well as a potential for exfiltration of confidential data for model training by the providers of AI coding assistants[1"
+    }
+   ]
+  },
+  {
+   "sub_question": 3,
+   "text": "Developers may spend more time correcting AI‑generated code that does not fit their needs.",
+   "status": "supported",
+   "reason": "The quote directly supports the claim that developers may spend more time correcting code that does not fit their needs.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "6d6b9c5e-eadc-47bf-ae37-8609cdc64c15",
+     "quote": "Instead of speeding up coding, you may find yourself spending more time correcting AI-generated code that doesn’t quite fit your needs.",
+     "context": "- Time Drain: Instead of speeding up coding, you may find yourself spending more time correcting AI-generated code that doesn’t quite fit your needs."
+    }
+   ]
+  },
+  {
+   "sub_question": 3,
+   "text": "AI assistants may break experienced developers' flow state by requiring frequent prompts or validation of suggestions.",
+   "status": "supported",
+   "reason": "The quote matches the claim regarding the potential impact of AI assistants on the flow state of experienced developers.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "5259e9d2-81f8-4bf4-a2ee-1a3eeb4e370a",
+     "quote": "Experienced developers refine their workflows over years. AI assistants may break “flow state” by requiring frequent prompts or validation of suggestions.",
+     "context": "Experienced developers refine their workflows over years. AI assistants may break “flow state” by requiring frequent prompts or validation of suggestions."
+    }
+   ]
+  },
+  {
+   "sub_question": 3,
+   "text": "Any potential productivity gain should be weighed against the cost of additional quality‑control and security measures.",
+   "status": "supported",
+   "reason": "The quote directly aligns with the claim made in the text.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "2432c5cb-804b-4199-ae1f-2a1a0dc4e7a8",
+     "quote": "any potential gain in productivity should be weighed against the cost of additional quality control and security measures.",
+     "context": "According to a report from the German Federal Office for Information Security (September 2024), the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time), and any potential gain in productivity should be weighed against the cost of additional quality control and security measures.[12] The report also states that a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code[12]. The report further states that AI coding assistants create novel vectors for cyberattack as well as a potential for exfiltration of confidential data for model training by the providers of AI coding assistants[12]. According to Deloitte, outputs from AI-assisted software development must be validated through a combination of automated te"
+    }
+   ]
+  },
+  {
+   "sub_question": 4,
+   "text": "A randomized controlled trial found that the latest AI coding assistants slowed down experienced developers rather than accelerating their work.",
+   "status": "supported",
+   "reason": "The provided quote explicitly states the findings of the randomized controlled trial described.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "9fd4ec44-ebd4-4545-80d1-2dec8e955152",
+     "quote": "Researchers Joel Becker, Nate Rush, Elizabeth Barnes, and David Rein conducted a meticulously designed randomized controlled trial (RCT) that reveals a startling trend: the latest AI coding assistants are slowing down experienced developers rather than accelerating their work.",
+     "context": "A new study published on arXiv shatters widespread assumptions about AI's impact on software development. Researchers Joel Becker, Nate Rush, Elizabeth Barnes, and David Rein conducted a meticulously designed randomized controlled trial (RCT) that reveals a startling trend: the latest AI coding assistants are slowing down experienced developers rather than accelerating their work. This counterintuitive finding challenges the industry's bullish narrative on AI-driven productivity gains."
+    }
+   ]
+  },
+  {
+   "sub_question": 4,
+   "text": "Controlled studies report small or negative productivity effects for experts working in large, well‑known codebases.",
+   "status": "supported",
+   "reason": "The quote explicitly supports the findings mentioned in the claim regarding productivity effects on experts in large codebases.",
+   "removed": false,
+   "citations": [
+    {
+     "source_id": "a90f9181-559c-4087-ab68-761fb7139ead",
+     "quote": "Controlled studies show real speed-ups on well-specified tasks and for less experienced developers, and small or negative effects for experts working in large codebases they know well.",
+     "context": "- Controlled studies show real speed-ups on well-specified tasks and for less experienced developers, and small or negative effects for experts working in large codebases they know well."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "6d6b9c5e-eadc-47bf-ae37-8609cdc64c15",
+   "url": "https://learn.builtthisweek.com/ai-coding-tools/why-ai-coding-assistants-are-overrated-for-experienced-developers",
+   "title": "Why AI Coding Assistants Are Overrated for Experienced Developers | Built This Week Learn | Built This Week Learn",
+   "type": "web"
+  },
+  {
+   "id": "de7ff129-a46e-480f-9278-76c3d34bf281",
+   "url": "https://cloudbuddyapps.com/research/ai-coding-assistance-speed",
+   "title": "Does AI Coding Assistance Actually Speed Developers Up?",
+   "type": "web"
+  },
+  {
+   "id": "a90f9181-559c-4087-ab68-761fb7139ead",
+   "url": "https://authect.com/insights/blog/ai-coding-assistants-what-the-evidence-says",
+   "title": "Do AI coding assistants make developers faster? | Authect",
+   "type": "web"
+  },
+  {
+   "id": "9fd4ec44-ebd4-4545-80d1-2dec8e955152",
+   "url": "https://news.lavx.hu/article/ai-coding-assistants-slow-down-experienced-developers-new-study-challenges-productivity-assumptions",
+   "title": "AI Coding Assistants Slow Down Experienced Developers: New Study Challenges Productivity Assumptions | LavX News",
+   "type": "web"
+  },
+  {
+   "id": "5259e9d2-81f8-4bf4-a2ee-1a3eeb4e370a",
+   "url": "https://anarsolutions.com/why-ai-coding-tools-may-hurt-your-productivity-and-what-you-can-do",
+   "title": "Why AI Coding Tools May Hurt Your Productivity and What you can do?",
+   "type": "web"
+  },
+  {
+   "id": "2432c5cb-804b-4199-ae1f-2a1a0dc4e7a8",
+   "url": "https://en.wikipedia.org/?curid=80362850",
+   "title": "AI-assisted software development",
+   "type": "wikipedia"
+  },
+  {
+   "id": "a28dcffe-5b84-45d3-b4aa-f868c3fda930",
+   "url": "https://learn.builtthisweek.com/ai-coding-tools/why-ai-coding-assistants-are-overrated-for-experienced-developers",
+   "title": "Why AI Coding Assistants Are Overrated for Experienced Developers | Built This Week Learn | Built This Week Learn",
+   "type": "web"
+  }
+ ],
+ "disagreements": [],
+ "thin_evidence": [],
+ "limits_hit": [],
+ "duration_seconds": 47.2,
+ "tokens": 20163,
+ "estimated_cost_usd": 0.014175,
+ "error": null
+}

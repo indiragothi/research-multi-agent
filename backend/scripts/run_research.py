@@ -9,6 +9,7 @@ import logging
 import sys
 import time
 
+from app.agent.progress import Progress
 from app.agent.schemas import State
 from app.agent.service import research_service
 from app.config import get_settings
@@ -58,8 +59,9 @@ def show(state: State) -> None:
 async def main(question: str, accept: bool) -> None:
     started = time.monotonic()
 
-    def tell(message: str) -> None:
-        print(f"[{time.monotonic() - started:5.0f}s] {message}", flush=True)
+    def tell(news: Progress) -> None:
+        place = f"question {news['question']}: " if "question" in news else ""
+        print(f"[{time.monotonic() - started:5.0f}s] {place}{news['message']}", flush=True)
 
     async with research_service(get_settings()) as service:
         run_id = await service.create(question)

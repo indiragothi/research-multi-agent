@@ -4,7 +4,9 @@ import asyncio
 import logging
 import uuid
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 import httpx
 from sqlalchemy import func, select
@@ -20,6 +22,8 @@ from app.retrieval.words import keywords
 
 logger = logging.getLogger(__name__)
 
+# Receives the name of a stage and a message for the person who watches.
+Say = Callable[[str, str], None]
 CANDIDATES = 20
 RRF_K = 60
 
@@ -53,15 +57,22 @@ class Retriever:
         results: list[SearchResult],
         max_chunks: int,
         max_sources: int,
+        say: Say = lambda stage, message: None,
     ) -> int:
         """Fetch, split, choose, embed and store. Returns the number of stored chunks."""
         async with self._sessions() as session:
             known = set(await session.scalars(select(Source.url).where(Source.run_id == run_id)))
         results = [result for result in results if result.url not in known][:max_sources]
+        if not results:
+            return 0
+        say("read", f"Reading {', '.join(dict.fromkeys(site(result.url) for result in results))}")
         texts = await asyncio.gather(*(self._read(result) for result in results))
-        chunks = pick_best(split_sources(texts), question, max_chunks)
+        parts = split_sources(texts)
+        chunks = pick_best(parts, question, max_chunks)
         if not chunks:
             return 0
+        say("chunk", f"Split the pages into {len(parts)} chunks and kept the best {len(chunks)}")
+        say("embed", f"Turning {len(chunks)} of {len(parts)} chunks into embeddings")
         vectors = await self._embedder.documents(
             [(results[chunk.source].title, chunk.text) for chunk in chunks]
         )
@@ -134,6 +145,10 @@ class Retriever:
         # Two researchers can store the same page, so skip repeated text.
         unique = {passages[chunk_id].text: passages[chunk_id] for chunk_id in reversed(best)}
         return list(reversed(unique.values()))[:limit]
+
+
+def site(url: str) -> str:
+    return (urlsplit(url).hostname or url).removeprefix("www.")
 
 
 def fuse[T](rankings: list[list[T]]) -> list[T]:

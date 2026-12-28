@@ -75,8 +75,9 @@ class World:
         self.queries.append(query)
         return []
 
-    async def collect(self, run_id, question, results, max_chunks, max_sources):
+    async def collect(self, run_id, question, results, max_chunks, max_sources, say):
         self.places += max_chunks
+        say("embed", "Embedding")
 
     async def search(self, run_id, question):
         # One source for each question, all with the same fact in them.
@@ -114,7 +115,7 @@ def saver() -> InMemorySaver:
     return InMemorySaver(serde=serializer())
 
 
-async def drain(stream) -> list[str]:
+async def drain(stream) -> list[dict]:
     return [message async for message in stream]
 
 
@@ -222,3 +223,24 @@ def test_providers_take_turns() -> None:
 
     results = [result("w1", "web"), result("w2", "web"), result("a1", "arxiv")]
     assert [item.title for item in mix_providers(results)] == ["w1", "a1", "w2"]
+
+
+async def test_progress_names_every_step_and_question(saver) -> None:
+    world = World()
+    world.verdicts = ["partial", "supported"]
+    service = world.service(saver)
+    run_id = await service.create("Main?")
+    news = await drain(service.plan(run_id, "Main?"))
+    news += await drain(service.approve(run_id, ALL))
+    assert list(dict.fromkeys(item["step"] for item in news)) == [
+        "plan",
+        "research",
+        "write",
+        "check",
+        "report",
+    ]
+    second = [item for item in news if item.get("question") == 2]
+    stages = dict.fromkeys(item["stage"] for item in second if "stage" in item)
+    assert list(stages) == ["search", "embed", "quote"]
+    assert (second[-1]["done"], second[-1]["quotes"]) == (True, 1)
+    assert any("rewriting it" in item["message"] for item in news)

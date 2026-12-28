@@ -1,45 +1,59 @@
-import { useCallback, useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { createBrowserRouter, Link, Navigate, Outlet, RouterProvider, useLocation } from 'react-router'
+import { Layout } from '@/components/Layout'
+import { SessionProvider, useSession } from '@/lib/session'
+import { Account } from '@/pages/Account'
+import { NewTopic } from '@/pages/NewTopic'
+import { Results } from '@/pages/Results'
+import { RunPage } from '@/pages/RunPage'
+import { Sample } from '@/pages/Sample'
+import { Topics } from '@/pages/Topics'
 
-const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/$/, '')
-
-type Status = 'checking' | 'ok' | 'error'
-
-const MESSAGES: Record<Status, string> = {
-  checking: 'Checking backend… a sleeping server can take about a minute.',
-  ok: 'Backend OK',
-  error: 'Backend not reachable',
-}
-
-async function fetchStatus(): Promise<Status> {
-  try {
-    const response = await fetch(`${API_URL}/health`)
-    return response.ok ? 'ok' : 'error'
-  } catch {
-    return 'error'
-  }
-}
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Topics /> },
+      { path: '/new', element: <NewTopic /> },
+      { path: '/reports', element: <Navigate to="/" replace /> },
+      { path: '/sample', element: <Sample /> },
+      { path: '/results', element: <Results /> },
+      { path: '/login', element: <Account key="login" mode="login" /> },
+      { path: '/signup', element: <Account key="signup" mode="signup" /> },
+      {
+        element: <LoggedIn />,
+        children: [
+          { path: '/reports/:id', element: <RunPage /> },
+        ],
+      },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
 
 export default function App() {
-  const [status, setStatus] = useState<Status>('checking')
-
-  useEffect(() => {
-    void fetchStatus().then(setStatus)
-  }, [])
-
-  const retry = useCallback(() => {
-    setStatus('checking')
-    void fetchStatus().then(setStatus)
-  }, [])
-
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-4 p-6">
-      <h1 className="text-3xl font-semibold">Research Agent</h1>
-      <p className="text-muted-foreground">Research reports with verified citations.</p>
-      <p role="status">{MESSAGES[status]}</p>
-      <Button className="self-start" onClick={retry} disabled={status === 'checking'}>
-        Check again
-      </Button>
-    </main>
+    <SessionProvider>
+      <RouterProvider router={router} />
+    </SessionProvider>
+  )
+}
+
+/** Sends visitors to the login page and brings them back afterwards. */
+function LoggedIn() {
+  const { userId } = useSession()
+  const { pathname } = useLocation()
+  if (userId === undefined) return null
+  if (userId === null) return <Navigate to="/login" replace state={{ from: pathname }} />
+  return <Outlet />
+}
+
+function NotFound() {
+  return (
+    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+      <h1 className="mb-4 text-4xl">This page does not exist</h1>
+      <Link className="underline underline-offset-4" to="/">
+        Go to the start page
+      </Link>
+    </div>
   )
 }

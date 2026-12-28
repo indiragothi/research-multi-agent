@@ -10,6 +10,7 @@ import asyncio
 import logging
 import uuid
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
@@ -58,7 +59,13 @@ class Verifier:
         self._runs = runs
         self._judge = Judge(settings, llm)
 
-    async def verify(self, run_id: uuid.UUID, claims: list[Claim], seconds: float) -> Verification:
+    async def verify(
+        self,
+        run_id: uuid.UUID,
+        claims: list[Claim],
+        seconds: float,
+        say: Callable[[str], None] = lambda message: None,
+    ) -> Verification:
         claims = await self._check_quotes(claims)
         with_quotes = [claim for claim in claims if claim.evidence]
         without = [claim for claim in claims if not claim.evidence]
@@ -76,7 +83,7 @@ class Verifier:
         first_check = dict(Counter(claim.status.value for claim in [*checked, *without]))
 
         failed = [claim for claim in checked if claim.status in FAILED]
-        corrected = await self._correct(run_id, failed, seconds) if failed else {}
+        corrected = await self._correct(run_id, failed, seconds, say) if failed else {}
         result = []
         for claim in checked:
             if claim.status not in FAILED:
@@ -110,11 +117,17 @@ class Verifier:
         return checked
 
     async def _correct(
-        self, run_id: uuid.UUID, failed: list[Claim], seconds: float
+        self, run_id: uuid.UUID, failed: list[Claim], seconds: float, say: Callable[[str], None]
     ) -> dict[int, Claim]:
         """Corrected versions that passed the second check, by id() of the failed claim."""
         if await self._calls_left(run_id) < 1 + batches_needed(len(failed)):
             return {}
+        one = len(failed) == 1
+        say(
+            "1 claim says more than its source, rewriting it"
+            if one
+            else f"{len(failed)} claims say more than their sources, rewriting them"
+        )
         listed = "\n\n".join(
             f"Claim {number}: {claim.text}\nProblem: {claim.reason}\n"
             + as_data("\n".join(f'"{item.quote}"' for item in claim.evidence))
@@ -136,6 +149,7 @@ class Verifier:
                     for number, claim in enumerate(failed, start=1)
                     if texts.get(number)
                 ]
+                say("Checking the new version" if one else "Checking the new versions")
                 second = await self._judge.check([new for _, new in pairs], run_id)
         except (LlmError, TimeoutError) as error:
             logger.warning("claims were not corrected: %s", type(error).__name__)

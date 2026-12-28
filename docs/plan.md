@@ -191,14 +191,22 @@ Commit: `feat: auth, API and limits`
 
 ## Phase 8: Frontend
 
-- [ ] Pages: landing, sample report, signup/login, new research, progress, report, history,
-      evaluation
-- [ ] Sub-question editor, streamed `fetch` for progress, reconnect on drop
-- [ ] Claim panel: quote, context, source, status; note that sources are not proven true
-- [ ] Clear messages for limits, errors and a sleeping server
+- [x] Pages: start page (search in old reports, list of topics), new topic, plan, progress, report,
+      example report, signup/login, evaluation
+- [x] Report: key findings, claims in groups with a confidence rule, sources with a strength rule
+      (both in `src/lib/source.ts`, no model guesses them)
+- [x] Sub-question editor, streamed `fetch` for progress, reconnect on drop
+- [x] Live progress: every step with its time, and search, read, chunk, embed and quote for each
+      sub-question
+- [x] Claim panel: quote highlighted in its context, source, status; note that sources are not
+      proven true
+- [x] Clear messages for limits, errors and a sleeping server
+- [x] Sample report and test results are part of the website (`scripts/export_frontend_data.py`),
+      so they appear at once while the server sleeps
+- [ ] Conflict finder: it found no disagreement in the two "conflict" questions tested so far
 
 **Test:** the full flow works in the browser; a report is still there after logout and login; the
-layout works on a phone.
+layout works on a phone. Done on 2026-12-27 in Edge with a temporary account.
 
 Commit: `feat: web interface`
 

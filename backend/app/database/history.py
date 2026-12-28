@@ -23,10 +23,10 @@ class HistoryRepository:
         return await self._list(SAMPLE)
 
     async def run(self, run_id: uuid.UUID, user_id: uuid.UUID) -> RunDetail | None:
-        return await self._detail(run_id, ResearchRun.user_id == user_id)
+        return await self.detail(run_id, ResearchRun.user_id == user_id)
 
     async def sample(self, run_id: uuid.UUID) -> RunDetail | None:
-        return await self._detail(run_id, SAMPLE)
+        return await self.detail(run_id, SAMPLE)
 
     async def status(self, run_id: uuid.UUID, user_id: uuid.UUID) -> str | None:
         query = select(ResearchRun.status).where(*owned(run_id, user_id))
@@ -54,7 +54,7 @@ class HistoryRepository:
         async with self._sessions() as session:
             return [RunSummary.model_validate(run) for run in await session.scalars(query)]
 
-    async def _detail(self, run_id: uuid.UUID, visible: ColumnElement[bool]) -> RunDetail | None:
+    async def detail(self, run_id: uuid.UUID, visible: ColumnElement[bool]) -> RunDetail | None:
         async with self._sessions() as session:
             run = await session.scalar(select(ResearchRun).where(ResearchRun.id == run_id, visible))
             if run is None:

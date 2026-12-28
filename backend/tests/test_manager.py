@@ -22,21 +22,21 @@ class Fakes:
 
     async def plan(self, run_id, question):
         self.log.append("plan")
-        yield "planning"
+        yield {"message": "planning"}
 
     async def approve(self, run_id, sub_questions):
         self.running += 1
         self.most_running = max(self.most_running, self.running)
         try:
-            yield "researching"
+            yield {"message": "researching"}
             await self.gate.wait()
-            yield "ready"
+            yield {"message": "ready"}
         finally:
             self.running -= 1
 
     async def resume(self, run_id):
         self.log.append("resume")
-        yield "resumed"
+        yield {"message": "resumed"}
 
     async def state(self, run_id):
         return self.saved.get(run_id, {})
@@ -69,7 +69,7 @@ async def test_late_viewer_gets_all_messages_and_the_end() -> None:
     await settle()
 
     async def view() -> list[str | None]:
-        return [message async for message in manager.watch(run_id)]
+        return [item["message"] async for item in manager.watch(run_id)]
 
     viewers = [asyncio.create_task(view()) for _ in range(2)]
     await settle()
@@ -85,7 +85,7 @@ async def test_reports_wait_for_a_free_place() -> None:
     await settle()
     manager.research(second, ["b"])
     await settle()
-    assert (await anext(manager.watch(second))).startswith("Waiting")
+    assert (await anext(manager.watch(second)))["message"].startswith("Waiting")
     fakes.gate.set()
     await manager.settle(second)
     assert fakes.most_running == 1
