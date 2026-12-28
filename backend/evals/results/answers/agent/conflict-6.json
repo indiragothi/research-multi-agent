@@ -1,0 +1,203 @@
+{
+ "question_id": "conflict-6",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Observations of models such as GPT‑3, PaLM and LaMDA have been described as exhibiting emergent abilities.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "bad3e62a-cb25-487d-bc42-3910f557200e",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "Recently, the idea of emergence gained significant attention in machine learning due to observations that large language models (LLMs) such as GPT (3), PaLM (6) and LaMDA [30] exhibit so-called “emergent abilities”",
+     "context": "Emergent properties of complex systems have long been studied across disciplines, from physics to biology to mathematics. The idea of emergence was popularized by Nobel Prize-winning physicist P.W. Anderson’s “More Is Different” (1), which argues that as the complexity of a system increases, new properties may materialize that cannot be predicted even from a precise quantitative understanding of the system’s microscopic details. Recently, the idea of emergence gained significant attention in machine learning due to observations that large language models (LLMs) such as GPT (3), PaLM (6) and LaMDA [30] exhibit so-called “emergent abilities” (33, 8, 28, 3) (Fig. 1).",
+     "point": "LLMs like GPT, PaLM, and LaMDA are observed to exhibit emergent abilities."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that GPT-3, PaLM, and LaMDA have been observed to exhibit emergent abilities.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Some analyses suggest that apparent emergent abilities may arise from nonlinear or discontinuous evaluation metrics rather than fundamental changes in model behavior.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "bad3e62a-cb25-487d-bc42-3910f557200e",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous, predictable changes in model performance.",
+     "context": "hat makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales. Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due the researcher’s choice of metric rather than due to fundamental changes in model behavior with scale. Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous, predictable changes in model performance. We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities, (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show how to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision",
+     "point": "An alternative theoretical explanation argues that emergent abilities are an artifact of nonlinear or discontinuous evaluation metrics rather than a fundamental behavior change."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "1cc0a7de-94b6-4531-b9cc-db5126273e08",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due the researcher’s choice of metric rather than due to fundamental changes in model behavior with scale.",
+     "context": "Recent work claims that large language models display emergent abilities, abilities not present in smaller-scale models that are present in larger-scale models. What makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales. Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due the researcher’s choice of metric rather than due to fundamental changes in model behavior with scale. Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous, predictable changes in model performance. We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities, (2) make, test and confirm two predic",
+     "point": "Empirical evidence suggests that emergent abilities might be an artifact of metric choice rather than true fundamental behavioral changes."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that emergent abilities may be an artifact of the researcher's metric choice rather than changes in model behavior.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Emergent abilities are defined as capabilities present in large‑scale models but absent in smaller‑scale models, defying extrapolation from smaller models.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "69f4096e-12f5-4804-b6eb-c6460d1993de",
+     "url": "https://arxiv.org/abs/2206.07682",
+     "title": "Emergent Abilities of Large Language Models",
+     "quote": "Specifically, we define emergent abilities of large language models as abilities that are not present in smaller-scale models but are present in large-scale models; thus they cannot be predicted by simply extrapolating the performance improvements on smaller-scale models",
+     "context": "Here we will explore emergence with respect to model scale, as measured by training compute and number of model parameters. Specifically, we define emergent abilities of large language models as abilities that are not present in smaller-scale models but are present in large-scale models; thus they cannot be predicted by simply extrapolating the performance improvements on smaller-scale models (§ 2).11 1 This survey focuses on pre-trained Transformer language models. Emergent abilities in NLP more broadly, however, could go back to Miller et al. (2004), Liang (2005), or earlier. We survey emergent abilities as observed in a range of prior work, categorizing them in settings such as few-shot prompting (§ 3) and augmented prompting strategies (§ 4). Emergence motivates future research on why such abilities are acquired and whether more scaling will lead to further emergent abilities, w",
+     "point": "Emergent abilities are defined as capabilities present in large-scale models but absent in smaller-scale models, defying extrapolation."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote provides a clear definition matching the claim regarding presence in large models, absence in small models, and lack of predictability via extrapolation.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Increasing the number of parameters and the size of training datasets has been linked to previously unobserved capabilities such as advanced reasoning and coding.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "e998f1fd-a037-48a8-a848-d81011f3916b",
+     "url": "https://arxiv.org/abs/2503.05788",
+     "title": "Emergent Abilities in Large Language Models: A Survey",
+     "quote": "The scaling of these models, accomplished by increasing the number of parameters and the magnitude of the training datasets, has been linked to various so-called emergent abilities that were previously unobserved.",
+     "context": "Large Language Models (LLMs) are leading a new technological revolution as one of the most promising research streams toward artificial general intelligence. The scaling of these models, accomplished by increasing the number of parameters and the magnitude of the training datasets, has been linked to various so-called emergent abilities that were previously unobserved. These emergent abilities, ranging from advanced reasoning and in-context learning to coding and problem-solving, have sparked an intense scientific debate: Are they truly emergent, or do they simply depend on external factors, such as training dynamics, the type of problems, or the chosen metric? What underlying mechanism causes them? Despite their transformative potential, emergent abilities remain poorly understood, leading to misconceptions about their definition, nature, predictability, and",
+     "point": "Increasing parameters and dataset magnitude links to previously unobserved emergent abilities like advanced reasoning and coding."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly links the scaling of parameters and training data to emergent abilities such as reasoning and coding.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Nonlinear or discontinuous metrics can produce apparent emergent abilities, whereas linear or continuous metrics yield smooth, predictable performance changes.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "bad3e62a-cb25-487d-bc42-3910f557200e",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous, predictable changes in model performance.",
+     "context": "hat makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales. Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due the researcher’s choice of metric rather than due to fundamental changes in model behavior with scale. Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous, predictable changes in model performance. We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities, (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show how to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision",
+     "point": "An alternative theoretical explanation argues that emergent abilities are an artifact of nonlinear or discontinuous evaluation metrics rather than a fundamental behavior change."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote uses nearly identical language to describe how metric choice impacts the appearance of emergent abilities.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Proposed underlying mechanisms for emergent capabilities include sparse Bayesian inference and nonlinear dynamical systems.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "b79aca1a-6eb4-4bac-82f7-78ef21131d23",
+     "url": "https://www.emergentmind.com/topics/emergent-capabilities-in-language-models",
+     "title": "Emergent Capabilities in Language Models",
+     "quote": "Underlying mechanisms involve sparse Bayesian inference and nonlinear dynamical systems, bridging classical symbolic approaches with subsymbolic neural architectures.",
+     "context": "- Underlying mechanisms involve sparse Bayesian inference and nonlinear dynamical systems, bridging classical symbolic approaches with subsymbolic neural architectures.",
+     "point": "Sparse Bayesian inference and nonlinear dynamical systems are cited as underlying mechanisms for emergent capabilities."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists these two areas as underlying mechanisms.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "For a fixed task and model family, the choice of metric can create or eliminate an apparent emergent ability.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "bad3e62a-cb25-487d-bc42-3910f557200e",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "For a fixed task and a fixed model family, the researcher can choose a metric to create an emergent ability or choose a metric to ablate an emergent ability.",
+     "context": "Our paper presents an alternative explanation for claimed emergent abilities of large language models. For a fixed task and a fixed model family, the researcher can choose a metric to create an emergent ability or choose a metric to ablate an emergent ability. Ergo, emergent abilities may be creations of the researcher’s choices, not a fundamental property of the model family on the specific task. We emphasize that nothing in this paper should be interpreted as claiming that large language models cannot display emergent abilities; rather, our message is that previously claimed emergent abilities in [3, 8, 28, 33] might likely be a mirage induced by researcher analyses.",
+     "point": "Claimed emergent abilities can be created or removed entirely based on the researcher's choice of metric."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that a researcher can choose a metric to create or ablate an emergent ability for a fixed task and model family.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Claims of emergent abilities may be affected by failure to control for multiple comparisons across many tasks and metrics.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "bad3e62a-cb25-487d-bc42-3910f557200e",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "In this particular setting, emergent abilities claims are possibly infected by a failure to control for multiple comparisons.",
+     "context": "nd a metric are distinct and meaningful choices when constructing a benchmark. Secondly, when choosing metric(s), one should consider the metric’s effect on the per-token error rate and adapt their measuring process accordingly, e.g., if one chooses accuracy, one should make sure to have sufficient data to accurately measure accuracy to avoid the risk of drawing invalid scientific conclusions. Thirdly, when making claims about capabilities of large models, including proper controls is critical. In this particular setting, emergent abilities claims are possibly infected by a failure to control for multiple comparisons. In BIG-Bench alone, there are \\(\\geq\\) 220 tasks, \\(\\sim 40\\) metrics per task, \\(\\sim 10\\) model families, for a total of \\(\\sim 10^{6}\\) task-metric-model family triplets, meaning probability that no task-metric-model family triplet exhibits an emergent ability by random chance might be small. Fourthly, scientific progress can be hampered when models and their outputs are not made public for independent scientific investigation.",
+     "point": "Claims of emergence can result from failing to properly control for multiple comparisons across many tasks and metrics."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that emergent abilities claims are possibly infected by a failure to control for multiple comparisons.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "When evaluated with alternative metrics or improved statistical methods, alleged emergent abilities can disappear, indicating they may not be a fundamental property of scaling.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1cc0a7de-94b6-4531-b9cc-db5126273e08",
+     "url": "https://arxiv.org/abs/2304.15004",
+     "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+     "quote": "Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+     "context": "on in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities, (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show how to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks. Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.",
+     "point": "Alleged emergent abilities disappear when evaluated with alternative metrics or better statistical methods."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote confirms that alleged emergent abilities can evaporate with different metrics or better statistics.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Capabilities can appear suddenly once a model crosses a threshold in parameters, training data, or compute, despite being absent or near‑random in smaller versions of the same architecture.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "75c16e1b-4d0f-499b-98fd-710c1a8d5f25",
+     "url": "https://tech.examadda.org/genai/emergent-abilities-in-llms",
+     "title": "Emergent Abilities in LLMs | ExamAdda",
+     "quote": "Emergent abilities refer to capabilities that appear suddenly and unpredictably in large language models once they cross a certain scale threshold — in terms of parameters, training data, or compute — despite being absent or performing near-randomly in smaller versions of the same model architecture.",
+     "context": "Emergent abilities refer to capabilities that appear suddenly and unpredictably in large language models once they cross a certain scale threshold — in terms of parameters, training data, or compute — despite being absent or performing near-randomly in smaller versions of the same model architecture. Rather than improving gradually and predictably like many other metrics, these abilities can seem to \"switch on\" abruptly, catching even researchers by surprise.",
+     "point": "Capabilities appear suddenly once a scale threshold in parameters, training data, or compute is crossed."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly defines emergent abilities as capabilities that appear suddenly once a scale threshold is crossed, despite being absent or performing near-randomly in smaller models.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 10
+ },
+ "disagreements": 1,
+ "limits_hit": [],
+ "seconds": 78.6,
+ "tokens": 22002,
+ "cost_usd": 0.016176
+}

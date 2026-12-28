@@ -31,6 +31,21 @@ Give a verdict for every claim. Write the reason first, in one short sentence, t
 {DATA_RULE}"""
 
 
+COMPARE = f"""You check whether sources really disagree. For each numbered topic you get statements
+from different sources. Decide how they relate.
+
+- opposite: they answer the same question in opposite directions, such as faster and slower or
+  another winner, or they give clearly different values for the same measurement. Different people,
+  tasks or settings in the studies do not change this.
+- compatible: they reach the same conclusion, or a reader can believe all of them. For example
+  "reduces errors" and "does not prevent errors", a strength and a limit, or facts about
+  different things.
+
+Judge the statements, not the topic. Give an answer for every topic. Write the reason first, in one
+short sentence, then the relation.
+{DATA_RULE}"""
+
+
 class Verdict(BaseModel):
     claim: int = Field(description="Number of the claim")
     reason: str = Field(description="One short sentence")
@@ -39,6 +54,16 @@ class Verdict(BaseModel):
 
 class Verdicts(BaseModel):
     verdicts: list[Verdict]
+
+
+class Comparison(BaseModel):
+    topic: int = Field(description="Number of the topic")
+    reason: str = Field(description="One short sentence")
+    relation: Literal["opposite", "compatible"]
+
+
+class Comparisons(BaseModel):
+    comparisons: list[Comparison]
 
 
 class Judge:
@@ -61,6 +86,30 @@ class Judge:
         batches = [claims[i : i + size] for i in range(0, len(claims), size)]
         checked = await asyncio.gather(*(self._check_batch(batch, run_id) for batch in batches))
         return [claim for batch in checked for claim in batch]
+
+    async def disagree(
+        self, found: list[tuple[str, list[Claim]]], run_id: uuid.UUID | None
+    ) -> set[int] | None:
+        """Numbers of the topics whose views are opposite, or None if this was not checked."""
+        if not found:
+            return set()
+        topics = "\n\n".join(
+            "\n".join([f"Topic {number}: {topic}", *(f"- {view.text}" for view in views)])
+            for number, (topic, views) in enumerate(found, start=1)
+        )
+        try:
+            result = await self._llm.run(
+                step="compare",
+                models=self._models,
+                system=COMPARE,
+                user=as_data(topics),
+                schema=Comparisons,
+                run_id=run_id,
+            )
+        except LlmError as error:
+            logger.warning("disagreements could not be compared: %s", error)
+            return None
+        return {item.topic for item in result.output.comparisons if item.relation == "opposite"}
 
     async def _check_batch(self, claims: list[Claim], run_id: uuid.UUID | None) -> list[Claim]:
         try:

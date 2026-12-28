@@ -1,0 +1,90 @@
+{
+ "question_id": "conflict-1",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Long‑context windows do not eliminate the need for RAG because the cost and latency of processing a million‑token prompt are prohibitive for most production workloads.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "ba80c91d-5e79-4291-9667-a81416c9cb3e",
+     "url": "https://www.pithycyborg.com/rag-vs-long-context-windows-which-one-actually-wins",
+     "title": "RAG vs Long Context Windows: Which One Actually Wins?",
+     "quote": "The core problem is cost and latency. Stuffing a million tokens into a context window on every query means paying to process a million tokens on every query. At current API pricing, that is not economically viable for most production workloads. RAG retrieves 3 to 10 relevant chunks and processes hundreds of tokens instead. The cost difference is two to three orders of magnitude at scale.",
+     "context": "# RAG vs Long Context Windows: Which One Actually Wins?\n## Analysis Briefing\n### Why Million-Token Context Windows Did Not Kill RAG\nThe core problem is cost and latency. Stuffing a million tokens into a context window on every query means paying to process a million tokens on every query. At current API pricing, that is not economically viable for most production workloads. RAG retrieves 3 to 10 relevant chunks and processes hundreds of tokens instead. The cost difference is two to three orders of magnitude at scale. [...] Latency follows cost. A million-token context takes longer to process than a retrieval query plus a short context inference. For user-facing applications where response time matters, long context is a meaningful penalty that retrieval avoids entirely.\n\n### Where Long Context Windows Actually Beat RAG\n\nLong context is not just a more expensive version of RAG. It wins on specific tasks where retrieval architecture fails structurally. [...] The clearest win is reasoning across an entire document set simultaneously. RAG retrieves chunks and loses the relationships between them. A legal contract analysis that requires understanding how clause 4 interacts with clause 17 and the definitions in appendix B requires all three sections in context at once. Retrieval that returns only clause 4 produces an analysis missing the context that makes clause 4 meaningful. Long context windows solve this where RAG cannot.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "RAG remains essential for tasks that require selective access, attribution, or multitenancy, which long‑context prompting cannot provide.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: With retrieval, you filter by tenant or permission before anything reaches the model. With a long prompt, everything in it is visible to the model for that request, so you have to assemble a prompt per user. You need to show sources. Retrieved passages come with identifiers that you can cite and check.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Even when long‑context windows achieve higher raw accuracy, they do so at dramatically higher cost, making RAG the more economical choice for non‑trivial knowledge bases.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "bb7a229c-5c92-4988-b337-cfeadbcfb0e1",
+     "url": "https://baeseokjae.github.io/posts/bigger-context-windows-rag-smarter-2026",
+     "title": "Bigger Context Windows Didn't Make Our RAG Smarter: What Actually Works (2026) | RockB",
+     "quote": "The fundamental economics haven’t changed: retrieval is cheaper, faster, and more reliable than brute‑force context loading for any non‑trivial knowledge base. Bigger context windows didn’t kill RAG.",
+     "context": "# RAG vs. Long-Context: What the 2026 Data Actually Says\nThe headline finding: when you throw enough compute at the long-context approach, it outperforms RAG on average. But “enough compute” is doing a lot of work here. The cost ratio is stark — RAG + GPT-4 delivers comparable or superior performance at roughly 4% of the cost of the pure context-window approach, according to analysis from AI88. [...] \n- Under 10 documents, under 50K total tokens? Long-context works fine. Skip the vector DB.\n- Over 50 documents or over 200K tokens? RAG wins on cost, latency, and accuracy.\n- Hybrid knowledge base with structured and unstructured data? You need RAG. Long-context alone can’t handle the routing. [...] \n# The Future: Intelligent Routing Between Retrieval and Context\nThe models are getting better at handling long contexts. But the fundamental economics haven’t changed: retrieval is cheaper, faster, and more reliable than brute-force context loading for any non-trivial knowledge base. Bigger context windows didn’t kill RAG. They just raised the ceiling for what a well-designed hybrid system can achieve.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Long‑context windows excel only when the entire document set fits within the window and cross‑document reasoning is required, but this does not make RAG obsolete for larger corpora.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: The clearest win is reasoning across an entire document set simultaneously. A legal contract analysis that requires understanding how clause 4 interacts with clause 17 and the definitions in appendix B requires all three sections in context at once. Retrieval that returns only clause 4 produces an analysis missing the context that makes clause 4 meaningful. Long context windows solve this where RAG cannot.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Industry guidance notes that assuming a 1 M‑token window removes the need for RAG is a trap; RAG is often faster, cheaper, and more accurate than stuffing maximum windows.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "cab043fb-b81f-49d0-8113-166a324df068",
+     "url": "https://srmdn.github.io/tac/topics/context-windows.html",
+     "title": "Context Windows | Tac",
+     "quote": "The trap: assuming that a 1M token window means you don't need RAG. You might not — but stuff a million tokens into context, pay for a million tokens of prefill, wait several seconds for TTFT, and then discover the model ignores 90% of it. RAG on large corpora is often faster, cheaper, and more accurate than maximum‑window stuffing.",
+     "context": "# Context Windows ​\n## Long Context vs. RAG: When to Use Each ​\nA common question: \"Should I stuff everything into a large context window or use RAG?\"\n\nUse large context when:\n- You need the model to reason across the entire document (cross-reference, synthesize)\n- The documents are small enough to fit (a few books, a codebase)\n- Order and continuity matter (the model needs to track narrative or logical flow)\n- Latency and cost constraints allow it (long contexts increase TTFT and cost)\nUse RAG when: [...] The trap: assuming that a 1M token window means you don't need RAG. You might not — but stuff a million tokens into context, pay for a million tokens of prefill, wait several seconds for TTFT, and then discover the model ignores 90% of it. RAG on large corpora is often faster, cheaper, and more accurate than maximum-window stuffing.\n\n## Cost Implications ​\n\nContext window length directly drives cost and latency:",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Overall, long‑context windows raise the performance ceiling but do not render RAG unnecessary; a hybrid approach leverages the strengths of both.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: They didn't make RAG obsolete — they made RAG's use case clearer: when document volume, update frequency, or cost makes 'full context' impractical, RAG is irreplaceable.",
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 8.3,
+ "tokens": 2499,
+ "cost_usd": 0.00120657
+}

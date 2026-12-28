@@ -1,0 +1,320 @@
+{
+ "question_id": "conflict-1",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Long-context language models can include an entire external corpus in the prompt, which can eliminate the need for a retriever.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2b8d0b3b-2813-4b8c-b63f-77db0f17f33f",
+     "url": "https://arxiv.org/abs/2410.10450",
+     "title": "KBLaM: Knowledge Base augmented Language Model",
+     "quote": "Recently, with the emergence of long-context language models such as GPT4 (achiam2023gpt) and Gemini (team2023gemini), it has become possible to directly put the entire external corpus in the context, eliminating the need for the retriever for document selection, simplifying the pipeline.",
+     "context": "Recently, with the emergence of long-context language models such as GPT4 (achiam2023gpt) and Gemini (team2023gemini), it has become possible to directly put the entire external corpus in the context, eliminating the need for the retriever for document selection, simplifying the pipeline. We refer to this approach as in-context learning (Fig. 1 middle). Several recent works (lee2024can; li2024retrieval; yu2024defense) have explored whether long-context models can replace RAG in long-context reasoning tasks. In particular, lee2024can argues that in-context learning has potential advantages, such as better compatibility with chain-of-thought reasoning and few-shot demonstrations. However, the time and memory complexities of in-context learning are quadratic with the context length",
+     "point": "Emerging long-context language models make it possible to include the entire external corpus directly in the context, thus removing the need for a retriever."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that long-context models allow placing the entire corpus in the context, eliminating the need for a retriever.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Even with very large context windows, retrieval remains necessary because long-context approaches face hard boundaries, reduced use of middle‑context information, and higher cost and latency.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "3a6a6dc1-4520-4c36-a913-f5d2e7b08780",
+     "url": "https://intl.cloud.baidu.com/en/article/9755489",
+     "title": "Building RAG: Three Technical Limits of Long Context and When Retrieval-Augmented Generation Is Required",
+     "quote": "Long context windows are larger than ever, but they do not remove the need for retrieval. This article explains three technical limits that make long-context-only approaches difficult to scale: hard context-window boundaries, reduced use of middle-context information, and higher cost and latency.",
+     "context": "Long context windows are larger than ever, but they do not remove the need for retrieval. This article explains three technical limits that make long-context-only approaches difficult to scale: hard context-window boundaries, reduced use of middle-context information, and higher cost and latency. It then describes when self-built RAG is necessary, key engineering elements for retrieval quality, and a simple reference implementation. [...]",
+     "point": "Long context windows still face limits including hard boundaries, reduced use of middle-context data, and high cost and latency."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly lists those three technical limits as reasons why retrieval remains necessary.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "When resources and cost are not constraints, long‑context prompting can outperform RAG on average across benchmark tasks.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks.",
+     "context": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks. \"When resourced sufficiently\" is doing a lot of work in that sentence, though.",
+     "point": "Research shows that when resources are sufficient and cost is not a constraint, long-context prompting can consistently outperform RAG across benchmarks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that a study found long-context prompting outperformed RAG on benchmarks when resources were not a constraint.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "A larger context window enables a model to consider more retrieved information when generating responses.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "034a1e08-c0fd-4f9d-9efc-c526b5e21fdd",
+     "url": "https://unstructured.io/insights/llm-context-windows-explained-a-developer-s-guide?modal=get-started-for-free",
+     "title": "LLM Context Windows Explained: A Developer's Guide | Unstructured",
+     "quote": "A larger context window allows RAG systems to process more retrieved information, potentially improving output quality. It enables the model to consider more contextual information when generating responses.",
+     "context": "A larger context window allows RAG systems to process more retrieved information, potentially improving output quality. It enables the model to consider more contextual information when generating responses. However, increasing the context window size also introduces challenges in computational costs and information relevance management.",
+     "point": "A larger context window enables RAG systems to process more retrieved information and improve output quality."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that a larger context window allows RAG systems to process and consider more retrieved information.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Increasing the context window makes managing information relevance more challenging and can introduce irrelevant or conflicting data that degrades output quality.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "034a1e08-c0fd-4f9d-9efc-c526b5e21fdd",
+     "url": "https://unstructured.io/insights/llm-context-windows-explained-a-developer-s-guide?modal=get-started-for-free",
+     "title": "LLM Context Windows Explained: A Developer's Guide | Unstructured",
+     "quote": "As the context window grows, managing information relevance becomes more challenging. Including too much information may introduce irrelevant or conflicting data, potentially confusing the model and degrading output quality.",
+     "context": "- Information Relevance: As the context window grows, managing information relevance becomes more challenging. Including too much information may introduce irrelevant or conflicting data, potentially confusing the model and degrading output quality.",
+     "point": "A larger context window can introduce irrelevant or conflicting data that confuses the model and degrades quality."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly mentions that as the window grows, relevance management becomes harder and can introduce data that degrades quality.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Models may experience \"context decay,\" where they fail to use a long context effectively despite having the capacity.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "574ca18f-dbf8-4db9-857b-cd083d70b4f0",
+     "url": "https://en.wikipedia.org/?curid=12531634",
+     "title": "Context",
+     "quote": "A language model can have a long context length, but unable to use it effectively, a phenomenon sometimes called \"context decay\".",
+     "context": "A language model can have a long context length, but unable to use it effectively, a phenomenon sometimes called \"context decay\". Consequently, it is the effective context length that is of interest, i.e. the length of the context that a model can use effectively.[12]",
+     "point": "Models can suffer from context decay where they fail to use a long context length effectively."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote defines context decay as a model having a long context length but being unable to use it effectively.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "A longer context window allows a model to work with longer documents or retrieved passages without compressing or discarding as much information.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "574ca18f-dbf8-4db9-857b-cd083d70b4f0",
+     "url": "https://en.wikipedia.org/?curid=12531634",
+     "title": "Context",
+     "quote": "A longer context window can allow a model to work with longer prompts, conversations, documents, codebases, or retrieved passages without first compressing or discarding as much information.",
+     "context": "Information outside the context window is not directly available to the model, but retrieval-augmented generation can retrieve information from external sources to put into the context window.[13] A longer context window can allow a model to work with longer prompts, conversations, documents, codebases, or retrieved passages without first compressing or discarding as much information.[14] It has been compared to working memory[15] or attention span.[16]",
+     "point": "A longer context window lets a model work with retrieved passages without compressing or discarding information."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote directly confirms that a longer context window allows a model to work with longer documents and retrieved passages without compressing or discarding as much information.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Long‑context setups still face hard context‑window boundaries, reduced utilization of middle‑context information, and higher cost and latency.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "3a6a6dc1-4520-4c36-a913-f5d2e7b08780",
+     "url": "https://intl.cloud.baidu.com/en/article/9755489",
+     "title": "Building RAG: Three Technical Limits of Long Context and When Retrieval-Augmented Generation Is Required",
+     "quote": "Long context windows are larger than ever, but they do not remove the need for retrieval. This article explains three technical limits that make long-context-only approaches difficult to scale: hard context-window boundaries, reduced use of middle-context information, and higher cost and latency.",
+     "context": "Long context windows are larger than ever, but they do not remove the need for retrieval. This article explains three technical limits that make long-context-only approaches difficult to scale: hard context-window boundaries, reduced use of middle-context information, and higher cost and latency. It then describes when self-built RAG is necessary, key engineering elements for retrieval quality, and a simple reference implementation. [...]",
+     "point": "Long context windows still face limits including hard boundaries, reduced use of middle-context data, and high cost and latency."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists these three specific technical limits regarding long-context approaches.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Language models perform best when relevant information is at the start or end of a long input and perform noticeably worse when it is in the middle.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "\"Lost in the middle\" is a finding from Liu et al. (TACL 2024): language models answered best when the relevant information was at the start or end of a long input and noticeably worse when it was in the middle.",
+     "context": "\"Lost in the middle\" is a finding from Liu et al. (TACL 2024): language models answered best when the relevant information was at the start or end of a long input and noticeably worse when it was in the middle. It means a model accepting a long input doesn't guarantee it uses all of it equally well.",
+     "point": "Language models struggle to use information located in the middle of long contexts effectively."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote defines 'lost in the middle' as language models answering best with information at the start or end, and worse in the middle.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Frequent changes to cached documents require rebuilding the entire prefix in long‑context setups, incurring full input cost each time.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "A long-context setup that preloads a big cached document set has to rebuild that prefix whenever anything in it changes, which throws away the cache and costs the full input price again.",
+     "context": "Freshness. A RAG index updates when a document changes; the next query sees the new version. A long-context setup that preloads a big cached document set has to rebuild that prefix whenever anything in it changes, which throws away the cache and costs the full input price again. For a wiki edited all day, or meeting notes that arrive after every call, retrieval is the natural fit.",
+     "point": "Handling frequently changing content is difficult with long context setups because they require rebuilding the cache."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote supports that changing a document in a preloaded long-context setup requires rebuilding the prefix, losing the cache and incurring full input costs.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Token dependencies in long contexts create difficulties for interpreting attention matrices and dynamically updating the KV cache.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "2b8d0b3b-2813-4b8c-b63f-77db0f17f33f",
+     "url": "https://arxiv.org/abs/2410.10450",
+     "title": "KBLaM: Knowledge Base augmented Language Model",
+     "quote": "Additionally, the dependencies between tokens in the context introduce difficulties in interpreting the attention matrix and dynamically updating the KV cache.",
+     "context": "e refer to this approach as in-context learning (Fig. 1 middle). Several recent works (lee2024can; li2024retrieval; yu2024defense) have explored whether long-context models can replace RAG in long-context reasoning tasks. In particular, lee2024can argues that in-context learning has potential advantages, such as better compatibility with chain-of-thought reasoning and few-shot demonstrations. However, the time and memory complexities of in-context learning are quadratic with the context length. Additionally, the dependencies between tokens in the context introduce difficulties in interpreting the attention matrix and dynamically updating the KV cache.",
+     "point": "Token dependencies in long contexts create difficulties for managing the KV cache and interpreting attention."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly states that token dependencies in the context cause these difficulties.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "RAG outperforms long‑context models when the corpus exceeds any single window, the data changes often, per‑user permissions are required, or flat per‑query cost and latency are needed.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "RAG still wins when the corpus is larger than any window, changes often, needs per-user permissions, or must keep per-query cost and latency flat.",
+     "context": "No. Large context windows replace RAG for small, stable document sets that one group of users can see in full. RAG still wins when the corpus is larger than any window, changes often, needs per-user permissions, or must keep per-query cost and latency flat. In long context vs RAG decisions, most production systems combine the two rather than pick one.",
+     "point": "RAG provides benefits when handling large corpora, frequently changing data, user permissions, or maintaining stable latency and costs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote lists these specific scenarios as situations where RAG still outperforms long-context models.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "RAG can filter documents at retrieval time, ensuring users only receive chunks they are authorized to access.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "With RAG, you can filter at retrieval time so a user only ever gets chunks from documents they're allowed to open.",
+     "context": "Permissions. If you paste a whole folder into the prompt, the model can quote any of it to whoever is asking. With RAG, you can filter at retrieval time so a user only ever gets chunks from documents they're allowed to open. That filter is the control point. Long context has no equivalent unless you build a per-user document set for every request, which is a retrieval system by another name. Our guide to permission-aware RAG shows how to enforce this, and securing RAG covers what goes wrong when you don't.",
+     "point": "RAG enables strict access control by filtering documents at retrieval time."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that RAG allows filtering at retrieval time to ensure users only receive authorized chunks.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "RAG indexes update immediately when a document changes, allowing queries to see the new version without rebuilding a cache.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "A RAG index updates when a document changes; the next query sees the new version.",
+     "context": "Freshness. A RAG index updates when a document changes; the next query sees the new version. A long-context setup that preloads a big cached document set has to rebuild that prefix whenever anything in it changes, which throws away the cache and costs the full input price again. For a wiki edited all day, or meeting notes that arrive after every call, retrieval is the natural fit.",
+     "point": "RAG handles data freshness better because the index updates immediately when a document changes without needing cache rebuilds."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text states that a RAG index updates when a document changes and the next query sees the new version.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "A 2024 study found that, when resources are sufficient and cost is not a constraint, long‑context prompting consistently beats RAG across benchmarks.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+     "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+     "title": "Long Context vs RAG: When Retrieval Still Wins",
+     "quote": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks.",
+     "context": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks. \"When resourced sufficiently\" is doing a lot of work in that sentence, though.",
+     "point": "Research shows that when resources are sufficient and cost is not a constraint, long-context prompting can consistently outperform RAG across benchmarks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly cites the 2024 study by Li et al. which found that long-context prompting beats RAG when resources are sufficient.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Some recent works argue that in‑context learning with long‑context models offers advantages such as better compatibility with chain‑of‑thought reasoning and few‑shot demonstrations.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2b8d0b3b-2813-4b8c-b63f-77db0f17f33f",
+     "url": "https://arxiv.org/abs/2410.10450",
+     "title": "KBLaM: Knowledge Base augmented Language Model",
+     "quote": "Several recent works (lee2024can; li2024retrieval; yu2024defense) have explored whether long-context models can replace RAG in long-context reasoning tasks. In particular, lee2024can argues that in-context learning has potential advantages, such as better compatibility with chain-of-thought reasoning and few-shot demonstrations.",
+     "context": "Recently, with the emergence of long-context language models such as GPT4 (achiam2023gpt) and Gemini (team2023gemini), it has become possible to directly put the entire external corpus in the context, eliminating the need for the retriever for document selection, simplifying the pipeline. We refer to this approach as in-context learning (Fig. 1 middle). Several recent works (lee2024can; li2024retrieval; yu2024defense) have explored whether long-context models can replace RAG in long-context reasoning tasks. In particular, lee2024can argues that in-context learning has potential advantages, such as better compatibility with chain-of-thought reasoning and few-shot demonstrations. However, the time and memory complexities of in-context learning are quadratic with the context length. Additionally, the dependencies between tokens in the context introduce difficulties in interpreting the attention matrix and dynamically updating the KV cache.",
+     "point": "Certain studies argue that in-context learning offers potential advantages over RAG, such as better compatibility with chain-of-thought reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote attributes the argument regarding advantages for chain-of-thought and few-shot demonstrations to recent works, specifically mentioning lee2024can.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Emerging long‑context models make it possible to place the entire external corpus directly in the context, removing the need for a retriever for document selection.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2b8d0b3b-2813-4b8c-b63f-77db0f17f33f",
+     "url": "https://arxiv.org/abs/2410.10450",
+     "title": "KBLaM: Knowledge Base augmented Language Model",
+     "quote": "Recently, with the emergence of long-context language models such as GPT4 (achiam2023gpt) and Gemini (team2023gemini), it has become possible to directly put the entire external corpus in the context, eliminating the need for the retriever for document selection, simplifying the pipeline.",
+     "context": "Recently, with the emergence of long-context language models such as GPT4 (achiam2023gpt) and Gemini (team2023gemini), it has become possible to directly put the entire external corpus in the context, eliminating the need for the retriever for document selection, simplifying the pipeline. We refer to this approach as in-context learning (Fig. 1 middle). Several recent works (lee2024can; li2024retrieval; yu2024defense) have explored whether long-context models can replace RAG in long-context reasoning tasks. In particular, lee2024can argues that in-context learning has potential advantages, such as better compatibility with chain-of-thought reasoning and few-shot demonstrations. However, the time and memory complexities of in-context learning are quadratic with the context length",
+     "point": "Emerging long-context language models make it possible to include the entire external corpus directly in the context, thus removing the need for a retriever."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states that recent long-context models make it possible to put the entire external corpus into context, eliminating the need for a retriever.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 17
+ },
+ "disagreements": 2,
+ "limits_hit": [],
+ "seconds": 91.2,
+ "tokens": 23358,
+ "cost_usd": 0.016233
+}

@@ -207,7 +207,9 @@ Commit: `feat: auth, API and limits`
       Same 5 questions before and after: cited papers 4 to 7, claims 81 to 64, citation accuracy
       87.7% to 84.4%, key points 12 of 13 both times. The code was tuned on these questions.
 - [ ] Run all 26 questions with this version. `summary.json` mixes 5 old and 5 new agent answers
-- [ ] Conflict finder: it found no disagreement in the two "conflict" questions tested so far
+- [x] Conflict finder: the prompt excluded studies with different settings and did not contain the
+      question. Now the verifier model confirms each view and that the views are opposite. On 4
+      unseen conflict questions it found disagreements in 2 (3 items, 1 of them weak)
 
 **Test:** the full flow works in the browser; a report is still there after logout and login; the
 layout works on a phone. Done on 2026-12-27 in Edge with a temporary account.

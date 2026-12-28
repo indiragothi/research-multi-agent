@@ -5,7 +5,7 @@ import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from itertools import chain, zip_longest
+from itertools import chain, islice, zip_longest
 
 from langgraph.types import Command, Send, interrupt
 
@@ -24,12 +24,13 @@ from app.agent.schemas import (
     SubQuestion,
 )
 from app.config import Settings
-from app.database.models import RunStatus
+from app.database.models import ClaimStatus, RunStatus
 from app.database.runs import RunRepository
 from app.llm.runner import LlmError, LlmRunner
 from app.retrieval.embed import EmbeddingError
 from app.retrieval.retriever import Passage, Retriever
 from app.retrieval.search import Search, SearchResult
+from app.verification.judge import Judge
 from app.verification.quote import context_of, find_quote
 from app.verification.verifier import Verifier
 
@@ -38,6 +39,10 @@ logger = logging.getLogger(__name__)
 TIME_LIMIT = "time limit"
 CALL_LIMIT = "LLM call limit"
 MIN_SOURCES = 2
+MAX_DISAGREEMENTS = 3
+NOT_COMPARED = "disagreements were not checked"
+# The topic of a disagreement and its views
+type Views = tuple[str, list[Claim]]
 # How the extractor sees the type of a source
 KINDS = {"arxiv": "research paper", "wikipedia": "encyclopedia"}
 # Fits the evidence into one Groq request together with the prompt and the answer.
@@ -59,6 +64,7 @@ class Nodes:
         self.d = deps
         self.s = deps.settings
         self.verifier = Verifier(deps.settings, deps.llm, deps.runs)
+        self.judge = Judge(deps.settings, deps.llm)
 
     async def plan(self, state: State) -> State:
         tell("plan", "Splitting your question into smaller ones")
@@ -239,23 +245,42 @@ class Nodes:
         evidence = select_evidence(state.get("evidence", []))
         if len({item.url for item in evidence}) < 2:
             return {"disagreements": []}
-        if await self.d.runs.llm_calls_used(state["run_id"]) >= self.s.max_llm_calls:
+        # One call finds the disagreements and two check them.
+        if await self.d.runs.llm_calls_used(state["run_id"]) + 3 > self.s.max_llm_calls:
             return {"disagreements": [], "limits_hit": [CALL_LIMIT]}
         tell("check", "Looking for places where sources disagree")
         try:
             result = await self.d.llm.run(
                 step="conflicts",
                 models=[self.s.extractor_model, self.s.fallback_model],
-                system=prompts.CONFLICTS,
-                user=prompts.as_data(list_evidence(evidence)),
+                system=prompts.CONFLICTS.format(most=MAX_DISAGREEMENTS),
+                user=f"Question: {state['question']}\n\n{prompts.as_data(list_evidence(evidence))}",
                 schema=Disagreements,
                 run_id=state["run_id"],
             )
         except LlmError as error:
             # The report is still useful without this section, but the reader must know.
             logger.warning("conflict check failed: %s", error)
-            return {"disagreements": [], "limits_hit": ["disagreements were not checked"]}
-        return {"disagreements": real_disagreements(result.output, evidence)}
+            return {"disagreements": [], "limits_hit": [NOT_COMPARED]}
+        found = real_disagreements(result.output, evidence)
+        # The model that found them must not be the one that confirms them. Each view is checked
+        # against its quotes like a claim, and the views of one topic against each other.
+        checked, opposite = await asyncio.gather(
+            self.judge.check([view for _, views in found for view in views], state["run_id"]),
+            self.judge.disagree(found, state["run_id"]),
+        )
+        if opposite is None or any(view.status == ClaimStatus.UNVERIFIED for view in checked):
+            return {"disagreements": [], "limits_hit": [NOT_COMPARED]}
+        rest = iter(checked)
+        kept = []
+        for number, (topic, views) in enumerate(found, start=1):
+            supported = [
+                view for view in islice(rest, len(views)) if view.status == ClaimStatus.SUPPORTED
+            ]
+            # All views were compared together, so a refused view ends the disagreement.
+            if number in opposite and len(supported) == len(views):
+                kept.append(as_saved(topic, views))
+        return {"disagreements": kept}
 
     async def finish(self, state: State) -> State:
         limits = list(dict.fromkeys(state.get("limits_hit", [])))
@@ -376,21 +401,36 @@ def cited_claims(draft: Draft, evidence: list[Evidence]) -> list[Claim]:
     return sorted((claim for claim in claims if claim.evidence), key=lambda c: c.sub_question)
 
 
-def real_disagreements(found: Disagreements, evidence: list[Evidence]) -> list[dict]:
-    """Keep disagreements with at least two views that name different sources."""
+def real_disagreements(found: Disagreements, evidence: list[Evidence]) -> list[Views]:
+    """Each kept disagreement as its topic and one claim for each view, ready for the verifier."""
     kept = []
     for item in found.items:
         views = [
-            {
-                "view": position.view,
-                "sources": [
-                    {"url": source.url, "title": source.title, "quote": source.quote}
-                    for source in pick(evidence, position.evidence)
-                ],
-            }
+            Claim(sub_question=0, text=position.view, evidence=pick(evidence, position.evidence))
             for position in item.positions
         ]
-        views = [view for view in views if view["sources"]]
-        if len(views) >= 2 and len({s["url"] for view in views for s in view["sources"]}) >= 2:
-            kept.append({"topic": item.topic, "positions": views})
-    return kept
+        if are_opposed(views):
+            kept.append((item.topic, [view for view in views if view.evidence]))
+    return kept[:MAX_DISAGREEMENTS]
+
+
+def are_opposed(views: list[Claim]) -> bool:
+    """At least two views with quotes, from more than one source."""
+    views = [view for view in views if view.evidence]
+    return len(views) >= 2 and len({item.url for view in views for item in view.evidence}) >= 2
+
+
+def as_saved(topic: str, views: list[Claim]) -> dict:
+    return {
+        "topic": topic,
+        "positions": [
+            {
+                "view": view.text,
+                "sources": [
+                    {"url": item.url, "title": item.title, "quote": item.quote}
+                    for item in view.evidence
+                ],
+            }
+            for view in views
+        ],
+    }

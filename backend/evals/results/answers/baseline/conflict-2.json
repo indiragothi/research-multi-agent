@@ -1,0 +1,84 @@
+{
+ "question_id": "conflict-2",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "LLMs primarily rely on statistical pattern matching rather than genuine reasoning.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "50952263-cc7f-4123-9aec-6647b3fdd3c7",
+     "url": "https://medium.com/@efantinatti/do-large-language-models-really-reason-beyond-pattern-recognition-to-true-intelligence-a16c73e6535b",
+     "title": "Medium",
+     "quote": "Multiple academic studies provide evidence that LLMs primarily rely on statistical pattern matching rather than genuine reasoning.",
+     "context": "# Do Large Language Models Really Reason? Beyond Pattern Recognition to True Intelligence\n## The Case for Pattern Matching\nMultiple academic studies provide evidence that LLMs primarily rely on statistical pattern matching rather than genuine reasoning. Research on emergent abilities suggests that so-called reasoning capabilities “are not truly emergent, but result from a combination of in-context learning, model memory, and linguistic knowledge”. This challenges the common narrative that larger models spontaneously develop reasoning abilities. [...] A particularly telling example comes from medical AI research, where current state-of-the-art models “perform poorly compared to physicians on M-ARC, often demonstrating lack of common sense medical reasoning and a propensity to hallucinate”. These models show “inflexible pattern matching from their training data rather than engaging in flexible reasoning”. [...] \n## The Current State: Hybrid Systems\nThe most accurate characterization may be that current LLMs represent hybrid systems — they combine powerful pattern recognition with limited reasoning capabilities. They excel at:\n- Statistical pattern recognition and extrapolation\n- Context-aware language generation\n- In-context learning from examples\n- Following complex instructions and formats\nHowever, they struggle with:",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "What appears to be reasoning is often just following patterns associated with good reasoning in the training data.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "c6ff41e2-7be9-4c6e-9257-86cd9f321122",
+     "url": "https://nat.io/blog/llm-illusion-of-thinking",
+     "title": "LLM Illusion of Thinking: Why Language Models Seem to Reason | nat.io",
+     "quote": "Pattern Matching, Not Reasoning - Improvements from techniques like CoT come from following patterns associated with good reasoning in the training data, not from actual reasoning.",
+     "context": "# Key Principles: Understanding What LLMs Actually Do\n1. Context is Everything - What appears to be \"better thinking\" is usually the result of richer context created through more extensive text generation.\n<!--THE END-->\n1. Pattern Matching, Not Reasoning - Improvements from techniques like CoT come from following patterns associated with good reasoning in the training data, not from actual reasoning.\n<!--THE END-->",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LLM \"learning\" is pattern mimicry; they adjust parameters to reproduce linguistic patterns, not to comprehend or reason.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "6481eed4-04dc-49f8-bb89-2bf951961462",
+     "url": "https://gibbok.github.io/myvar/llm/demystifying-large-language-models-pattern-matching-not-human-learning",
+     "title": "Demystifying Large Language Models: Pattern Matching, Not Human Learning | MyVar.dev",
+     "quote": "LLM “learning” is pattern mimicry: LLMs adjust parameters to reproduce linguistic patterns from vast datasets, not to comprehend or reason.",
+     "context": "# Demystifying Large Language Models: Pattern Matching, Not Human Learning\n- LLM “learning” is pattern mimicry: LLMs adjust parameters to reproduce linguistic patterns from vast datasets, not to comprehend or reason.\n- Optimization for patterns, not truth: Training rewards models for matching statistical patterns in data, regardless of factual correctness. False information in training data is reinforced. [...] \nKey Insights\n- Pattern matching ≠ reasoning: LLMs excel at tasks well-represented in their training data but fail predictably when true logical reasoning, factual verification, or novel problem-solving is required.\n- Verify LLM outputs: Due to their pattern-matching nature, LLM responses, even if authoritative-sounding, require independent verification, especially for critical applications. [...] \n## Limitations and Failure Modes\nWhile pattern matching generates impressive outputs, it is not equivalent to reasoning, leading to predictable failures:\n- Variations on known problems: LLMs may solve familiar logic puzzles but fail when constraints are subtly modified. They often reproduce memorized solutions rather than applying new logical reasoning. This occurs because transformers perform fuzzy matches against training data, failing when minor differences are critical.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LLMs generate fluent text through statistical pattern matching, not through reasoning that mirrors human cognitive processes.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "9b969520-bc88-4202-9fa2-f4db9c815137",
+     "url": "https://www.chatsworthgroup.com/post/ai-vs-human-thinking-llm",
+     "title": "AI vs Human Thinking: How Large Language Models Really Work",
+     "quote": "LLMs predict likely text through pattern matching, not through human-like reasoning.",
+     "context": "How do large language models actually work compared to human thinking and why does this distinction matter?\n\nLLMs predict likely text through pattern matching, not through human-like reasoning. This distinction matters because it determines where AI is a reliable tool and where it introduces risk.\n\n\\- Large language models generate fluent text through statistical pattern matching, not through reasoning that mirrors human cognitive processes - Human thinking involves embodied experience,",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.3,
+ "tokens": 1528,
+ "cost_usd": 0.00062242
+}

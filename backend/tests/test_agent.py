@@ -55,6 +55,8 @@ class World:
         self.result = None
         self.page = f"Intro. {FACT} More."
         self.verdicts: list = []
+        self.conflicts: dict = {"items": []}
+        self.relation: str | Exception = "opposite"
         self.rewrite = "In one test, RAG halved wrong answers."
 
     # runs
@@ -103,10 +105,15 @@ class World:
             answer = self.verdicts.pop(0) if self.verdicts else "supported"
             if isinstance(answer, str):
                 answer = {"verdicts": [{"claim": 1, "reason": "why", "status": answer}]}
+        elif step == "compare":
+            assert models == ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
+            answer = self.relation
+            if isinstance(answer, str):
+                answer = {"comparisons": [{"topic": 1, "reason": "why", "relation": answer}]}
         elif step == "rewrite":
             answer = {"rewrites": [{"claim": 1, "text": self.rewrite}]}
         else:
-            answer = {"plan": PLAN, "write": DRAFT, "conflicts": {"items": []}}[step]
+            answer = {"plan": PLAN, "write": DRAFT, "conflicts": self.conflicts}[step]
         if isinstance(answer, Exception):
             raise answer
         return LlmResult(schema.model_validate(answer), models[0], cached=False)
@@ -257,3 +264,70 @@ async def test_progress_names_every_step_and_question(saver) -> None:
 def test_a_plan_with_one_question_is_invalid() -> None:
     with pytest.raises(ValueError, match="at least two"):
         Plan.model_validate({"sub_questions": PLAN["sub_questions"][:1]})
+
+
+def opposed(first: list[int], second: list[int]) -> dict:
+    views = [{"view": "Faster.", "evidence": first}, {"view": "Slower.", "evidence": second}]
+    item = {"topic": "Speed", "positions": views}
+    return {"items": [item]}
+
+
+def verdicts(*statuses: str) -> dict:
+    return {
+        "verdicts": [
+            {"claim": number, "reason": "why", "status": status}
+            for number, status in enumerate(statuses, start=1)
+        ]
+    }
+
+
+async def test_a_disagreement_is_kept_when_the_checker_agrees_with_both_views(saver) -> None:
+    world = World()
+    world.conflicts = opposed([1], [2])
+    world.verdicts = ["supported", verdicts("supported", "supported")]
+    await research(world, saver, ALL)
+    [item] = world.result["disagreements"]["items"]
+    assert [position["view"] for position in item["positions"]] == ["Faster.", "Slower."]
+    assert item["positions"][0]["sources"][0]["quote"] == FACT
+
+
+@pytest.mark.parametrize(
+    ("found", "answer"),
+    [
+        (opposed([1], [2]), verdicts("supported", "partial")),  # a view says too much
+        (opposed([1], [1]), None),  # only one source
+        (opposed([1], [99]), None),  # a view without a quote
+    ],
+)
+async def test_weak_disagreements_are_dropped(saver, found, answer) -> None:
+    world = World()
+    world.conflicts = found
+    world.verdicts = ["supported", *([answer] if answer else [])]
+    await research(world, saver, ALL)
+    assert world.result["disagreements"]["items"] == []
+    # The checker is asked only if there is something to check.
+    assert world.steps.count("verify") == (2 if answer else 1)
+
+
+async def test_views_that_can_both_be_true_are_dropped(saver) -> None:
+    world = World()
+    world.conflicts = opposed([1], [2])
+    world.verdicts = ["supported", verdicts("supported", "supported")]
+    world.relation = "compatible"
+    await research(world, saver, ALL)
+    assert world.result["disagreements"]["items"] == []
+    assert world.result["limits_hit"]["items"] == []
+
+
+@pytest.mark.parametrize("broken", ["quotes", "comparison"])
+async def test_the_reader_is_told_if_disagreements_could_not_be_checked(saver, broken) -> None:
+    world = World()
+    world.conflicts = opposed([1], [2])
+    world.verdicts = ["supported", verdicts("supported", "supported")]
+    if broken == "quotes":
+        world.verdicts[1] = LlmError("down")
+    else:
+        world.relation = LlmError("down")
+    await research(world, saver, ALL)
+    assert world.result["disagreements"]["items"] == []
+    assert "disagreements were not checked" in world.result["limits_hit"]["items"]

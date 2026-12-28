@@ -42,8 +42,16 @@ Rules:
 - If the evidence does not answer the question, write fewer claims or none.
 {DATA_RULE}"""
 
-CONFLICTS = f"""You compare numbered evidence and find real disagreements: two or more sources that
-make statements about the same thing which cannot both be true, or that reach opposite conclusions.
-Different topics, different details or different conditions are not disagreements.
-Name the evidence numbers behind each view. If there is no real disagreement, return an empty list.
+CONFLICTS = f"""You get a question and numbered evidence from several sources. Find where different
+sources disagree about the answer. They disagree if they
+- report opposite effects of the same thing, for example faster and slower,
+- give clearly different numbers for the same measurement, or
+- reach opposite conclusions or recommendations.
+This also counts when the studies had different people, tasks or settings. Then name the setting in
+the view, because it can explain the difference.
+It is not a disagreement if sources speak about different topics or add details to each other. A
+strength and a limit, or "reduces" and "does not remove completely", can both be true.
+Each view is one narrow sentence that every one of its quotes states completely, with the numbers
+and the setting from the quote. Do not generalise or combine quotes. Usually one quote for each view
+is best. Name the evidence numbers behind it. Give at most {{most}} disagreements, the most important first. If there is none, return an empty list.
 {DATA_RULE}"""

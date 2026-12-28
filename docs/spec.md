@@ -90,7 +90,8 @@ Model names are configuration. Pydantic AI is not used; LangGraph does the orche
 6. **Gap check:** if evidence is thin, run one more search round.
 7. **Write:** claims built only from the extracted evidence.
 8. **Verify:** see section 7.
-9. **Conflicts:** find places where sources disagree.
+9. **Conflicts:** find places where sources disagree. The verifier model then checks each view
+   against its quotes, and that the views are really opposite. Otherwise the item is dropped.
 10. **Finish:** save the report with limits hit, time, tokens and estimated cost.
 
 State is checkpointed in Postgres so that a run can resume after a server restart.

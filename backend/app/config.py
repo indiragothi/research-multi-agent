@@ -49,7 +49,8 @@ class Settings(BaseSettings):
     max_chunks_per_report: int = 60
     max_search_rounds: int = 2
     max_llm_calls: int = 20
-    # write 1, verify 4, rewrite 1, verify again 2, conflicts 1
+    # write 1, verify 4, rewrite 1, verify again 2, conflicts 1. Long reports need all of these, so
+    # the two checks of the conflicts are skipped if no calls are left.
     calls_reserved_for_writing: int = 9
     max_run_seconds: float = 600
     seconds_reserved_for_writing: float = 180

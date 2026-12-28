@@ -1,0 +1,338 @@
+{
+ "question_id": "conflict-2",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Large language models can generate extended chains of thought and solve problems that require multi-step inference.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "LLM reasoning refers to the ability of large language models to perform multi-step logical inference, draw conclusions from premises, solve problems that require planning, and maintain coherent chains of thought.",
+     "context": "LLM reasoning refers to the ability of large language models to perform multi-step logical inference, draw conclusions from premises, solve problems that require planning, and maintain coherent chains of thought. It's one of the most studied and debated capabilities in modern AI research.",
+     "point": "LLM reasoning is defined as performing multi-step logical inference, drawing conclusions, and solving planning problems."
+    },
+    {
+     "sub_question": 4,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "Reasoning models are LLMs specifically trained to produce extended chains of thought before answering. They use reinforcement learning to develop internal reasoning processes, often generating long \"thinking\" traces.",
+     "context": "Reasoning models are LLMs specifically trained to produce extended chains of thought before answering. They use reinforcement learning to develop internal reasoning processes, often generating long \"thinking\" traces. Models like OpenAI's o1 series and DeepSeek-R1 have achieved significant improvements on math and coding benchmarks, though at higher inference cost and latency.",
+     "point": "Specialized reasoning models use reinforcement learning to generate extended chains of thought."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that LLMs can maintain coherent chains of thought and solve problems requiring multi-step inference and planning.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Their reasoning process often functions as probabilistic pattern matching rather than formal logical inference.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "examining the underlying reasoning behavior often reveals that LLMs are not employing the kind of systematic, logical reasoning we might expect. Instead, they frequently rely on pattern matching and statistical correlations from their training data.",
+     "context": "Mirzadeh et al. (2024) highlight a critical distinction between reasoning behavior and reasoning performance. While performance metrics might show high accuracy on specific tasks, examining the underlying reasoning behavior often reveals that LLMs are not employing the kind of systematic, logical reasoning we might expect. Instead, they frequently rely on pattern matching and statistical correlations from their training data.",
+     "point": "LLM behavior often relies on statistical pattern matching rather than true systematic and logical reasoning."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "19769830-af35-406c-a88e-0a2972d03eee",
+     "url": "https://arxiv.org/abs/2410.05229",
+     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+     "quote": "Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning.",
+     "context": "However, the question of whether current LLMs are genuinely capable of true logical reasoning remains an important research focus. While some studies highlight impressive capabilities, a closer examination reveals substantial limitations. Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning. Small changes in input tokens can drastically alter model outputs, indicating a strong token bias and suggesting that these models are highly sensitive and fragile (Jiang et al., 2024; Shi et al., 2023). Additionally, in tasks requiring the correct selection of multiple tokens, the probability of arriving at an accurate answer decreases exponentially with the number of tokens or steps involved, underscoring their inherent unreliability in complex reasoning scenarios (Schaeffer et al., 2023).",
+     "point": "The reasoning process in large language models functions as probabilistic pattern matching rather than formal reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that literature suggests the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Empirical results show they achieve near‑perfect scores on some mathematics exams, indicating capability beyond simple pattern matching.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5f7c5c88-32c2-44fa-a5df-a6da58e87474",
+     "url": "https://medium.com/@efantinatti/do-large-language-models-really-reason-beyond-pattern-recognition-to-true-intelligence-a16c73e6535b",
+     "title": "Medium",
+     "quote": "These models demonstrated “near-perfect performance” on mathematics exams, scoring 76 and 74 out of 76 points on Dutch Mathematics B finals, where only 24 out of 16,414 students achieved perfect scores.",
+     "context": "amining recent developments in AI reasoning. Models equipped with Chain-of-Thought (CoT) prompting demonstrate significant improvements in complex reasoning tasks. Research shows that CoT prompting “improves performance on a range of arithmetic, common sense, and symbolic reasoning tasks”, with some studies reporting accuracy improvements of up to 553% in vulnerability identification tasks. [...] The emergence of System 2 thinking in models like OpenAI’s o1 represents a significant development. These models demonstrated “near-perfect performance” on mathematics exams, scoring 76 and 74 out of 76 points on Dutch Mathematics B finals, where only 24 out of 16,414 students achieved perfect scores. This performance suggests capabilities that extend beyond simple pattern matching.",
+     "point": "Models like OpenAI's o1 achieved near-perfect scores on challenging mathematics exams, indicating advanced capabilities."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms the near-perfect performance on specific exams and states that this performance suggests capabilities extending beyond simple pattern matching.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Reasoning in LLMs is defined as the ability to perform multi‑step logical inference, draw conclusions from premises, and solve planning problems.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "LLM reasoning refers to the ability of large language models to perform multi-step logical inference, draw conclusions from premises, solve problems that require planning, and maintain coherent chains of thought.",
+     "context": "LLM reasoning refers to the ability of large language models to perform multi-step logical inference, draw conclusions from premises, solve problems that require planning, and maintain coherent chains of thought. It's one of the most studied and debated capabilities in modern AI research.",
+     "point": "LLM reasoning is defined as performing multi-step logical inference, drawing conclusions, and solving planning problems."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly provides this exact definition of LLM reasoning.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Logical reasoning involves employing logical steps to achieve a novel goal, distinguishing it from memorization or mimicking past steps.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "19769830-af35-406c-a88e-0a2972d03eee",
+     "url": "https://arxiv.org/abs/2410.05229",
+     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+     "quote": "We define logical reasoning as the process by which an agent (a human or a machine) employs logical steps to achieve a “novel” goal. The emphasis on “novelty” is crucial because it helps distinguish genuine reasoning from mere memorization of solutions or responses, or mimicking the logical steps previously encountered",
+     "context": "We define logical reasoning as the process by which an agent (a human or a machine) employs logical steps to achieve a “novel” goal. The emphasis on “novelty” is crucial because it helps distinguish genuine reasoning from mere memorization of solutions or responses, or mimicking the logical steps previously encountered (Gignac & Szodorai, 2024). This distinction aligns with ideas akin to the Chinese Room Argument (Cole, 2024), underscoring the difference between true comprehension and pattern-matching. Furthermore, this definition connects to several established definitions in AI literature. For instance, the “length-generalization” refers to the ability to apply known logical steps on larger inputs. Moreover, in order to successfully apply such logical steps, an agent often requires other skills such “decomp",
+     "point": "Logical reasoning involves achieving a novel goal through logical steps, distinguishing it from memorization or mimicking past steps."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly defines logical reasoning in the context of achieving novel goals as a way to distinguish it from memorization or mimicry.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "The reasoning process in LLMs is characterized as probabilistic pattern‑matching rather than formal reasoning.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "19769830-af35-406c-a88e-0a2972d03eee",
+     "url": "https://arxiv.org/abs/2410.05229",
+     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+     "quote": "Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning.",
+     "context": "However, the question of whether current LLMs are genuinely capable of true logical reasoning remains an important research focus. While some studies highlight impressive capabilities, a closer examination reveals substantial limitations. Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning. Small changes in input tokens can drastically alter model outputs, indicating a strong token bias and suggesting that these models are highly sensitive and fragile (Jiang et al., 2024; Shi et al., 2023). Additionally, in tasks requiring the correct selection of multiple tokens, the probability of arriving at an accurate answer decreases exponentially with the number of tokens or steps involved, underscoring their inherent unreliability in complex reasoning scenarios (Schaeffer et al., 2023).",
+     "point": "The reasoning process in large language models functions as probabilistic pattern matching rather than formal reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly characterizes the reasoning process in LLMs as probabilistic pattern-matching rather than formal reasoning.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "LLM behavior often relies on statistical pattern matching instead of systematic logical reasoning.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "examining the underlying reasoning behavior often reveals that LLMs are not employing the kind of systematic, logical reasoning we might expect. Instead, they frequently rely on pattern matching and statistical correlations from their training data.",
+     "context": "Mirzadeh et al. (2024) highlight a critical distinction between reasoning behavior and reasoning performance. While performance metrics might show high accuracy on specific tasks, examining the underlying reasoning behavior often reveals that LLMs are not employing the kind of systematic, logical reasoning we might expect. Instead, they frequently rely on pattern matching and statistical correlations from their training data.",
+     "point": "LLM behavior often relies on statistical pattern matching rather than true systematic and logical reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly states that LLMs frequently rely on pattern matching and statistical correlations rather than systematic logical reasoning.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Chain‑of‑Thought prompting improves performance on arithmetic, common‑sense, and symbolic reasoning tasks.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5f7c5c88-32c2-44fa-a5df-a6da58e87474",
+     "url": "https://medium.com/@efantinatti/do-large-language-models-really-reason-beyond-pattern-recognition-to-true-intelligence-a16c73e6535b",
+     "title": "Medium",
+     "quote": "Research shows that CoT prompting “improves performance on a range of arithmetic, common sense, and symbolic reasoning tasks”, with some studies reporting accuracy improvements of up to 553% in vulnerability identification tasks.",
+     "context": "However, the picture becomes more complex when examining recent developments in AI reasoning. Models equipped with Chain-of-Thought (CoT) prompting demonstrate significant improvements in complex reasoning tasks. Research shows that CoT prompting “improves performance on a range of arithmetic, common sense, and symbolic reasoning tasks”, with some studies reporting accuracy improvements of up to 553% in vulnerability identification tasks. [...] The emergence of System 2 thinking in models like OpenAI’s o1 represents a significant development. These models demonstrated “near-perfect performance” on mathematics exams, scoring 76 and 74 out of 76 points on Dutch Mathematics B finals, where only 24 out of 16,414 students achieved perfect scores. This performance suggests capabilities that extend beyond simple pattern matching.",
+     "point": "Chain-of-Thought prompting significantly improves model performance on various reasoning tasks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly confirms that CoT prompting improves performance on arithmetic, common-sense, and symbolic reasoning tasks.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Models have achieved near‑perfect scores (76/76) on Dutch Mathematics B finals.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5f7c5c88-32c2-44fa-a5df-a6da58e87474",
+     "url": "https://medium.com/@efantinatti/do-large-language-models-really-reason-beyond-pattern-recognition-to-true-intelligence-a16c73e6535b",
+     "title": "Medium",
+     "quote": "These models demonstrated “near-perfect performance” on mathematics exams, scoring 76 and 74 out of 76 points on Dutch Mathematics B finals, where only 24 out of 16,414 students achieved perfect scores.",
+     "context": "amining recent developments in AI reasoning. Models equipped with Chain-of-Thought (CoT) prompting demonstrate significant improvements in complex reasoning tasks. Research shows that CoT prompting “improves performance on a range of arithmetic, common sense, and symbolic reasoning tasks”, with some studies reporting accuracy improvements of up to 553% in vulnerability identification tasks. [...] The emergence of System 2 thinking in models like OpenAI’s o1 represents a significant development. These models demonstrated “near-perfect performance” on mathematics exams, scoring 76 and 74 out of 76 points on Dutch Mathematics B finals, where only 24 out of 16,414 students achieved perfect scores. This performance suggests capabilities that extend beyond simple pattern matching.",
+     "point": "Models like OpenAI's o1 achieved near-perfect scores on challenging mathematics exams, indicating advanced capabilities."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote indicates that models scored 76 out of 76 points on the Dutch Mathematics B finals.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Performance degrades on novel problem structures that differ from training data.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "Performance degrades on novel problem structures that differ from training data, suggesting current reasoning is more interpolation than genuine inference.",
+     "context": "This is an active debate. LLMs can produce outputs that look like reasoning — solving math problems, writing code, making logical deductions — but research shows they often rely on learned patterns rather than generalizable reasoning. Performance degrades on novel problem structures that differ from training data, suggesting current reasoning is more interpolation than genuine inference.",
+     "point": "LLM reasoning performance degrades on novel problem structures that differ from the training data."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text directly states that performance degrades on novel problem structures that differ from training data.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Accuracy drops up to 65% when numerical values change in benchmarks, exposing fragile reasoning.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "6fad96e1-bab4-4277-9314-65f17589d6b5",
+     "url": "https://kili-technology.com/large-language-models-llms/llm-reasoning-guide",
+     "title": "The Ultimate Guide to LLM Reasoning (2025)",
+     "quote": "GSM-Symbolic benchmarks reveal up to 65% accuracy drops when numerical values change, exposing fragile reasoning in current models.",
+     "context": "- GSM-Symbolic benchmarks reveal up to 65% accuracy drops when numerical values change, exposing fragile reasoning in current models.",
+     "point": "Changing numerical values in benchmarks causes significant accuracy drops, showing fragile reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote confirms that GSM-Symbolic benchmarks show up to 65% accuracy drops when numerical values change.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Small changes in input tokens can drastically alter model outputs, indicating token bias and fragility.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "19769830-af35-406c-a88e-0a2972d03eee",
+     "url": "https://arxiv.org/abs/2410.05229",
+     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+     "quote": "Small changes in input tokens can drastically alter model outputs, indicating a strong token bias and suggesting that these models are highly sensitive and fragile",
+     "context": "However, the question of whether current LLMs are genuinely capable of true logical reasoning remains an important research focus. While some studies highlight impressive capabilities, a closer examination reveals substantial limitations. Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning. Small changes in input tokens can drastically alter model outputs, indicating a strong token bias and suggesting that these models are highly sensitive and fragile (Jiang et al., 2024; Shi et al., 2023). Additionally, in tasks requiring the correct selection of multiple tokens, the probability of arriving at an accurate answer decreases exponentially with the number of tokens or steps involved, underscoring their inherent unreliability in complex reasoning scenarios (Schaeffer et al., 2023).",
+     "point": "Small changes in input tokens can drastically alter model outputs due to token bias and fragility."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly mentions that small changes in input tokens can drastically alter outputs, indicating token bias and fragility.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Accuracy decreases exponentially with the number of tokens or steps involved, underscoring unreliability in complex reasoning scenarios.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "19769830-af35-406c-a88e-0a2972d03eee",
+     "url": "https://arxiv.org/abs/2410.05229",
+     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+     "quote": "in tasks requiring the correct selection of multiple tokens, the probability of arriving at an accurate answer decreases exponentially with the number of tokens or steps involved, underscoring their inherent unreliability in complex reasoning scenarios",
+     "context": "ination reveals substantial limitations. Literature suggests that the reasoning process in LLMs is probabilistic pattern-matching rather than formal reasoning (Jiang et al., 2024). Although LLMs can match more abstract reasoning patterns, they fall short of true logical reasoning. Small changes in input tokens can drastically alter model outputs, indicating a strong token bias and suggesting that these models are highly sensitive and fragile (Jiang et al., 2024; Shi et al., 2023). Additionally, in tasks requiring the correct selection of multiple tokens, the probability of arriving at an accurate answer decreases exponentially with the number of tokens or steps involved, underscoring their inherent unreliability in complex reasoning scenarios (Schaeffer et al., 2023).",
+     "point": "Accuracy decreases exponentially as the number of tokens or steps increases in complex reasoning scenarios."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that the probability of accuracy decreases exponentially with the number of tokens or steps involved, which supports the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Modular and hybrid architectures that decompose reasoning into specialized components are being explored.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "9fa1bde6-1ff3-4cc7-b27d-d8be074776e5",
+     "url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176581130.09718203",
+     "title": "Hybrid Architectures for Efficient Reasoning in Large Language Models",
+     "quote": "modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks.",
+     "context": "This survey provides a comprehensive overview of efficient reasoning models designed to enhance the reasoning abilities of LLMs. We systematically review a wide array of methodologies, including prompt engineering techniques such as Chain-of-Thought prompting, tool-augmented reasoning frameworks that integrate external systems, modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks. [...] variety of methods aimed at improving the reasoning efficiency of LLMs. These include:",
+     "point": "Modular/hybrid architectures and neuro-symbolic approaches are explored to enhance LLM reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly mentions exploring modular and hybrid architectures that decompose reasoning into specialized components as part of a reviewed methodology.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Neuro‑symbolic approaches that fuse symbolic logic with neural networks are investigated to enhance reasoning.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "9fa1bde6-1ff3-4cc7-b27d-d8be074776e5",
+     "url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176581130.09718203",
+     "title": "Hybrid Architectures for Efficient Reasoning in Large Language Models",
+     "quote": "modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks.",
+     "context": "This survey provides a comprehensive overview of efficient reasoning models designed to enhance the reasoning abilities of LLMs. We systematically review a wide array of methodologies, including prompt engineering techniques such as Chain-of-Thought prompting, tool-augmented reasoning frameworks that integrate external systems, modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks. [...] variety of methods aimed at improving the reasoning efficiency of LLMs. These include:",
+     "point": "Modular/hybrid architectures and neuro-symbolic approaches are explored to enhance LLM reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text identifies neuro-symbolic approaches as a methodology reviewed to enhance the reasoning abilities of large language models.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Sparse and adaptive inference methods selectively activate relevant parts of the model to reduce inference costs during reasoning.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "9fa1bde6-1ff3-4cc7-b27d-d8be074776e5",
+     "url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176581130.09718203",
+     "title": "Hybrid Architectures for Efficient Reasoning in Large Language Models",
+     "quote": "Sparse and Adaptive Inference: Designing methods to selectively ac- tivate only relevant parts of the model or computation graph, reducing inference costs during reasoning tasks .",
+     "context": "- Sparse and Adaptive Inference: Designing methods to selectively ac- tivate only relevant parts of the model or computation graph, reducing inference costs during reasoning tasks .",
+     "point": "Sparse and adaptive inference is used to selectively activate parts of the model for reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text defines sparse and adaptive inference methods as designing techniques to selectively activate relevant parts of a model to reduce costs, which matches the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Recursive Language Models treat large documents as external environments for search, decomposition, and recursive analysis to improve long‑context reasoning.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "ae4545a6-0918-427c-b488-ced7c73791c3",
+     "url": "https://www.linkedin.com/posts/ashmit-gautam-asar_ai-artificialintelligence-llm-activity-7482477764969717760-cDOt",
+     "title": "LLM Reasoning Failures: Hallucinations, Inconsistencies, and More | Ashmit Gautam posted on the topic | LinkedIn",
+     "quote": "The Recursive Language Models (RLMs) paper introduces a smarter paradigm—treating large documents as an external environment that the model can search, inspect, decompose, and recursively analyze instead of reading everything at once.",
+     "context": "- Recursive Language Models (RLMs): Rethinking Long-Context Reasoning As Large Language Models continue to evolve, one major challenge remains: context window limitations. Simply increasing the context size isn't always efficient or scalable. The Recursive Language Models (RLMs) paper introduces a smarter paradigm—treating large documents as an external environment that the model can search, inspect, decompose, and recursively analyze instead of reading everything at once. Rather than forcing millions of tokens into a single prompt, RLMs break complex problems into smaller subproblems, solve them recursively, and combine the results into a final answer. This approach mimics how humans tackle difficult tasks—solving one piece at a time instead of processing everything simultaneously. Key Highlights ✅ Overcomes long-context limitations through recursive reasoning. ✅ Uses external tools (such as Python REPL) for searching, reading, and analyzing documents. ✅ Decompo",
+     "point": "Recursive Language Models use decomposition and external search to handle long-context reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that Recursive Language Models treat large documents as an external environment for search, decomposition, and recursive analysis.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 17
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 65.2,
+ "tokens": 22442,
+ "cost_usd": 0.014983
+}

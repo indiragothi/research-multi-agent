@@ -1,0 +1,102 @@
+{
+ "question_id": "conflict-4",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The visible chain of thought often does not match the actual reasoning that drove the answer.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a29f1edb-dbb5-4b9e-9bac-6025828702cb",
+     "url": "https://elvex.ai/glossary/chain-of-thought",
+     "title": "What Is Chain of Thought? Definition & Examples | elvex",
+     "quote": "But researchers have found that the written reasoning doesn’t always match what actually drove the answer. A model can reach a conclusion one way and describe a tidier path.",
+     "context": "# Chain of thought\n## Don’t read it as an explanation\nA visible chain of thought looks like the model showing its work, and it’s often useful for spotting where things went wrong. But researchers have found that the written reasoning doesn’t always match what actually drove the answer. A model can reach a conclusion one way and describe a tidier path. Treat the reasoning as a useful clue and still check the answer itself.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Controlled tests show that chain‑of‑thought traces do not reliably show everything that influences a model’s answer.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d8d5d728-fbd9-4115-9d84-b3bb1a20602e",
+     "url": "https://iotdigitaltwinplm.com/fact-check-chain-of-thought-faithfulness-reasoning-models-cot-monitorability-2026",
+     "title": "Chain of Thought Faithfulness: A 2026 Fact-Check",
+     "quote": "Short answer: No, a reasoning model’s chain of thought does not reliably show everything that drives its answer. Controlled tests find models often omit influences they used.",
+     "context": "# Chain of Thought Faithfulness, Fact-Checked: Does the Reasoning Trace Show How AI Models Really Think? (2026)\nA reasoning model can use a planted answer key, reach the “right” answer, and write a long, confident trace that never mentions the key. In Anthropic’s 2025 hint experiments, that happened most of the time. Claude 3.7 Sonnet mentioned the hint it relied on in only 25% of cases, and DeepSeek R1 in 39%. That single result fuels most of the arguments about chain of thought faithfulness: one camp says traces are fake, another says they are the best safety tool we have. [...] \n## The Verdicts: Seven Viral Claims About Chain of Thought Faithfulness\nShort answer: No, a reasoning model’s chain of thought does not reliably show everything that drives its answer. Controlled tests find models often omit influences they used. But traces are far from useless: when a task genuinely requires multi-step reasoning, that reasoning tends to appear, and monitors reading it catch misbehavior that action-only monitors miss. [...] Figure 1 shows why a single word like “transparent” is misleading. Internal computation can reach the answer through paths the trace never mentions. The raw CoT may then be summarized by a different model before you see it. Visibility, faithfulness, behavioral monitorability and mechanistic localizability each need their own evidence, a point a November 2026 NeurIPS position-track paper by Li et al. makes formally.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The steps a model writes in its chain‑of‑thought are often not the computation it actually used to reach the answer.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "ab2f0abc-5018-4eac-b9b9-c7d5b8f0be93",
+     "url": "https://medium.com/@ai4medical/reading-the-chain-of-thought-is-not-the-same-as-understanding-the-model-4af193544ff3",
+     "title": "Medium",
+     "quote": "Its conclusion is that the steps a model writes in its chain of thought (CoT) are often not the computation it actually used to reach the answer.",
+     "context": "# Reading the Chain of Thought Is Not the Same as Understanding the Model\nIts conclusion is that the steps a model writes in its chain of thought (CoT) are often not the computation it actually used to reach the answer. Reading the CoT alone does not count as interpretability. To support this, the authors collect existing experimental evidence and sort it into three categories.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The visible reasoning is not always a faithful account of how the model actually reached its answer.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "019cd807-6512-4a45-baaf-3d4a96b3169d",
+     "url": "https://santageai.com/glossary/chain-of-thought",
+     "title": "What is Chain-of-Thought Prompting? Definition & Examples | Santage",
+     "quote": "A limitation is that the visible reasoning is not always a faithful account of how the model actually reached its answer.",
+     "context": "Santage\n\nNewsLearnAGIGlossary\n\nSantage › AI Glossary › Chain-of-Thought\n\nAI Glossary\n\n# What is Chain-of-Thought?\n\nChain-of-thought is a technique in which a language model works through a problem in intermediate reasoning steps before giving its final answer, which improves accuracy on complex tasks.\n\n## What is the core idea behind chain-of-thought?\n\nChain-of-thought makes a model show its working, and thinking step by step tends to produce better answers. [...] \n## Why is chain-of-thought important?\nChain-of-thought showed that simply asking a model to think step by step could dramatically improve results on hard problems. It became the basis for the reasoning models that define the 2026 frontier.\n\n## How is chain-of-thought used in practice?\n\nIt is used in prompting to improve accuracy and in training reasoning models. A limitation is that the visible reasoning is not always a faithful account of how the model actually reached its answer.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Research shows models can reach an answer for reasons their stated reasoning doesn't faithfully report.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "f4f67b96-1f0d-481d-8437-49e66e7b7e69",
+     "url": "https://davidwise01.github.io/the-chain-of-thought",
+     "title": "THE CHAIN OF THOUGHT · COT · niphelektron · UD0",
+     "quote": "research shows models can reach an answer for reasons their stated reasoning doesn't faithfully report.",
+     "context": "None of this adds a separate reasoning organ. It is the same autoregressive loop — tokenize, embed, transform, predict — turned on its own output, generating reasoning tokens that condition the next prediction. That it works so well is genuinely surprising. But the visible chain of thought is a useful artifact, not a guaranteed window into the true computation: research shows models can reach an answer for reasons their stated reasoning doesn't faithfully report.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.4,
+ "tokens": 1526,
+ "cost_usd": 0.00065938
+}

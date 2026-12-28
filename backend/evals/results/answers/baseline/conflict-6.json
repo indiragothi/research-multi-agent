@@ -1,0 +1,92 @@
+{
+ "question_id": "conflict-6",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The study concludes that emergent abilities of LLMs are not truly emergent but stem from in‑context learning, model memory, and linguistic knowledge.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "5463b208-f076-4de5-9ce0-9360b1840892",
+     "url": "https://www.marktechpost.com/2024/08/23/unraveling-the-nature-of-emergent-abilities-in-large-language-models-the-role-of-in-context-learning-and-model-memory",
+     "title": "Unraveling the Nature of Emergent Abilities in Large Language Models: The Role of In-Context Learning and Model Memory - MarkTechPost",
+     "quote": "In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge.",
+     "context": "LLMs, with their many parameters and large training datasets, often exhibit unexpected skills known as “emergent abilities.” However, these abilities are often confused with skills gained through different prompting methods, such as in-context learning, where models learn from examples. The research, supported by over 1000 experiments, shows that these abilities are not truly emergent but rather stem from a mix of in-context learning, memory, and language knowledge rather than being innate. [...] Pre-trained language models (PLMs) excel at learning language rules but struggle with real-world language use, which requires more complex understanding. LLMs, being larger versions of PLMs, demonstrate better performance on tasks without specific training, suggesting they have emergent abilities. However, the study argues that successful task performance through techniques like in-context learning and instruction-tuning does not mean the model has an inherent ability. [...] In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge. Through extensive experimentation, the authors demonstrate that LLM performance is often predictable based on smaller models or falls below baseline, challenging the notion of robust emergent abilities.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The authors argue that successful task performance through in‑context learning does not indicate an inherent ability of the model.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "c5a27f6c-7119-488e-a4ed-4830f1998638",
+     "url": "https://www.marktechpost.com/2024/08/23/unraveling-the-nature-of-emergent-abilities-in-large-language-models-the-role-of-in-context-learning-and-model-memory",
+     "title": "Unraveling the Nature of Emergent Abilities in Large Language Models: The Role of In-Context Learning and Model Memory - MarkTechPost",
+     "quote": "However, the study argues that successful task performance through techniques like in-context learning and instruction-tuning does not mean the model has an inherent ability.",
+     "context": "LLMs, with their many parameters and large training datasets, often exhibit unexpected skills known as “emergent abilities.” However, these abilities are often confused with skills gained through different prompting methods, such as in-context learning, where models learn from examples. The research, supported by over 1000 experiments, shows that these abilities are not truly emergent but rather stem from a mix of in-context learning, memory, and language knowledge rather than being innate. [...] Pre-trained language models (PLMs) excel at learning language rules but struggle with real-world language use, which requires more complex understanding. LLMs, being larger versions of PLMs, demonstrate better performance on tasks without specific training, suggesting they have emergent abilities. However, the study argues that successful task performance through techniques like in-context learning and instruction-tuning does not mean the model has an inherent ability. [...] In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge. Through extensive experimentation, the authors demonstrate that LLM performance is often predictable based on smaller models or falls below baseline, challenging the notion of robust emergent abilities.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Over 1,000 experiments show that purported emergent abilities are better explained by a combination of in‑context learning, model memory, and linguistic knowledge.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Our findings suggest that purported emergent abilities are not truly emergent, but result from a combination of in‑context learning, model memory, and linguistic knowledge.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The research demonstrates that LLM performance is often predictable from smaller models, challenging the notion of robust emergent abilities.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "cb0c3ba7-f89b-4df0-bfcf-dfab1176ca71",
+     "url": "https://www.marktechpost.com/2024/08/23/unraveling-the-nature-of-emergent-abilities-in-large-language-models-the-role-of-in-context-learning-and-model-memory",
+     "title": "Unraveling the Nature of Emergent Abilities in Large Language Models: The Role of In-Context Learning and Model Memory - MarkTechPost",
+     "quote": "Through extensive experimentation, the authors demonstrate that LLM performance is often predictable based on smaller models or falls below baseline, challenging the notion of robust emergent abilities.",
+     "context": "LLMs, with their many parameters and large training datasets, often exhibit unexpected skills known as “emergent abilities.” However, these abilities are often confused with skills gained through different prompting methods, such as in-context learning, where models learn from examples. The research, supported by over 1000 experiments, shows that these abilities are not truly emergent but rather stem from a mix of in-context learning, memory, and language knowledge rather than being innate. [...] Pre-trained language models (PLMs) excel at learning language rules but struggle with real-world language use, which requires more complex understanding. LLMs, being larger versions of PLMs, demonstrate better performance on tasks without specific training, suggesting they have emergent abilities. However, the study argues that successful task performance through techniques like in-context learning and instruction-tuning does not mean the model has an inherent ability. [...] In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge. Through extensive experimentation, the authors demonstrate that LLM performance is often predictable based on smaller models or falls below baseline, challenging the notion of robust emergent abilities.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The authors emphasize that capabilities should not be overestimated because the observed abilities arise from prompting techniques rather than intrinsic emergence.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "2d279791-e7a3-46df-bf21-034189005da5",
+     "url": "https://aclanthology.org/2024.acl-long.279",
+     "title": "Are Emergent Abilities in Large Language Models just In-Context Learning? - ACL Anthology",
+     "quote": "Thus, we demonstrate that their capabilities should not be overestimated.",
+     "context": "# Are Emergent Abilities in Large Language Models just In-Context Learning?\nOur findings suggest that purported emergent abilities are not truly emergent, but result from a combination of in-context learning, model memory, and linguistic knowledge. Our work is a foundational step in explaining language model performance, providing a template for their efficient use and clarifying the paradox of their ability to excel in some instances while faltering in others. Thus, we demonstrate that their capabilities should not be overestimated.\n\nAnthology ID:\n\n2024.acl-long.279 [...] \n```\nalternative prompting techniques, including in-context learning, which is the ability of models to complete a task based on a few examples. We present a novel theory that explains emergent abilities, taking into account their potential confounding factors, and rigorously substantiate this theory through over 1000 experiments. Our findings suggest that purported emergent abilities are not truly emergent, but result from a combination of in-context learning, model memory, and linguistic ",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.0,
+ "tokens": 1624,
+ "cost_usd": 0.00070122
+}
