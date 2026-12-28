@@ -222,10 +222,10 @@ Commit: `feat: web interface`
 - [x] Search the repo and history for secrets: none found
 - [x] Docker image tested with 512 MB and half a CPU: starts in 20 s, two reports at once finish
 - [x] `render.yaml` describes the Render service; the connection pool leaves room for deployments
-- [ ] **You:** Render: New > Blueprint, choose the repo, fill in the environment variables
-- [ ] **You:** Vercel project from `frontend/`; add the `VITE_*` variables
-- [ ] Set `FRONTEND_ORIGIN` on Render to the Vercel address
-- [ ] Check `/health/deps` on Render, then remove it
+- [x] **You:** Render: New > Blueprint, choose the repo, fill in the environment variables
+- [x] **You:** Vercel project from `frontend/`; add the `VITE_*` variables
+- [x] Set `FRONTEND_ORIGIN` on Render to the Vercel address
+- [x] Check `/health/deps` on Render, then remove it
 - [ ] Create 2 to 3 sample reports on the live app
 - [ ] Final evaluation on the deployed models; build the evaluation page data
 - [ ] `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what

@@ -4,10 +4,9 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated
 
 import httpx
-from fastapi import Depends, FastAPI, Response
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -17,8 +16,7 @@ from app.api import account, runs, samples
 from app.api.deps import Services
 from app.auth.supabase import SupabaseAdmin
 from app.auth.tokens import TokenVerifier
-from app.checks import check_database, check_embedding
-from app.config import Settings, get_settings
+from app.config import get_settings
 from app.database.history import HistoryRepository
 from app.database.maintenance import MaintenanceRepository
 from app.database.runs import RunRepository
@@ -31,11 +29,6 @@ DAY_SECONDS = 24 * 60 * 60
 
 class Health(BaseModel):
     status: str
-
-
-class DependencyHealth(BaseModel):
-    database: str
-    embedding: str
 
 
 @asynccontextmanager
@@ -88,19 +81,6 @@ app.add_middleware(
 @app.get("/health")
 async def health() -> Health:
     return Health(status="ok")
-
-
-@app.get("/health/deps")
-async def health_deps(
-    response: Response, settings: Annotated[Settings, Depends(get_settings)]
-) -> DependencyHealth:
-    result = DependencyHealth(
-        database=await check_database(settings),
-        embedding=await check_embedding(settings),
-    )
-    if (result.database, result.embedding) != ("ok", "ok"):
-        response.status_code = 503
-    return result
 
 
 for router in (account.router, runs.router, samples.router):
