@@ -4,454 +4,281 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "Current evidence indicates that LLM judges are not reliably sufficient to replace human evaluation in legal contexts.",
+   "text": "LLM judges show alignment drops to 0.50–0.70 on subjective dimensions such as helpfulness, safety nuance, and creative quality.",
    "evidence": [
     {
-     "sub_question": 2,
-     "source_id": "90ba123c-1321-42d1-b4f3-dba0edd0d463",
-     "url": "https://arxiv.org/abs/2511.05627v1",
-     "title": "Assessing the Reliability of Large Language Models in the Bengali Legal Context: A Comparative Evaluation Using LLM-as-Judge and Legal Experts",
-     "quote": "Human lawyers considered OpenAI significantly better, though LLM judges found no difference (Cohen’s kappa).",
-     "context": "Human lawyers considered OpenAI significantly better, though LLM judges found no difference (Cohen’s kappa).",
-     "point": "Human lawyers rated OpenAI significantly better in the Bengali legal context, whereas LLM judges detected no performance difference."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
-     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
-     "title": "LLM-as-judge has four failure modes",
-     "quote": "In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first.",
-     "context": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first. This isn’t subtle: the same comparison with reversed order can flip the judgment. If your eval pipeline always shows the baseline first and the challenger second, you’re running a biased comparison. Fix: randomize order, run each comparison both ways, average the results.",
-     "point": "LLM judges exhibit position bias, systematically favoring the first option presented in pairwise comparisons."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
-     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
-     "title": "LLM-as-judge has four failure modes",
-     "quote": "A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation",
-     "context": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation — you’re getting a judgment from a model with a conflict of interest. Fix: use a judge model that’s different from or stronger than the generator. Don’t use the model to grade its own homework.",
-     "point": "LLMs show self-preference bias, rating outputs from their own family more favorably."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "c73583ad-f7fd-4ae5-900d-aeccdf7861b8",
-     "url": "https://en.wikipedia.org/?curid=79975879",
-     "title": "LLM-as-a-Judge",
-     "quote": "Verbosity, or length, bias is a tendency to prefer longer answers independently of quality.",
-     "context": "bias is the tendency to favor a response according to its position in the prompt. An early 2023 study found that judges frequently favored the answer shown first and often reversed their verdict when the order was swapped; among the models it tested, even the strongest model tested, GPT-4, reached the same verdict both ways in only about two-thirds of cases.[7] A later large-scale study found this effect to be systematic rather than a matter of chance, indicating it persists across models.[15] Verbosity, or length, bias is a tendency to prefer longer answers independently of quality. The same 2023 study that documented position bias found that, when answers were rephrased to be longer without adding new information, judges such as Claude and GPT-3.5 still preferred the longer version more than 90% of the time.[7] Self-preference, or self-enhancement, bias is the tendency of a judge to rate its own outputs, or those of its model family, more highly, an effect sometimes called \"LLM narcissism\".[14][16] GPT-4 and Claude were observed to rate their own outputs more highly, alth",
-     "point": "LLM judges suffer from verbosity bias, preferring longer responses regardless of actual quality."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "41a497d5-ab49-4db4-bde5-710417ca7426",
-     "url": "https://arxiv.org/abs/2601.17312v1",
-     "title": "Meta-Judging with Large Language Models: Concepts, Methods, and Challenges",
-     "quote": "the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses",
-     "context": "es they perceive as more confident or assign higher scores more readily. Wu et al. (2025) identify several limitations in their experimental setup from using a 5-point judging system. The scoring scale led to frequent ties and score saturation, making it difficult to distinguish small quality differences or detect improvements as training progressed. Despite attempts to mitigate positional bias in the meta-judge, the bias persisted and avoided further gains by the third iteration. Additionally, the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses, and exhibited limited improvement when evaluating responses not generated by itself. Ma et al. (2025), regarding how biases manifest in multi-agent frameworks when used in the context of LLM-as-a-Judge systems, highlight that previous work is limited by examining only a small set of biases, position, bandwagon, CoT, and verbosity, which fails to capture the full range of possible biases. They also note that bias mitigation is underexplored, as only a single method for reducing position bias is",
-     "point": "LLM judges tend to over-assign high scores and suffer from score saturation, limiting discrimination between responses."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "dddb74e8-786e-4942-ad19-965bc2fd9e59",
-     "url": "https://www.evalgent.com/blog/llm-as-judge-voice-ai-evaluation-limits",
-     "title": "Evalgent - LLM-as-a-Judge Limits in Voice AI: 9 Failure Modes",
-     "quote": "The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "context": "1. The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "point": "Transcription or input errors are treated as facts by the judge, compounding evaluation inaccuracies."
-    }
-   ],
-   "status": "not_supported",
-   "reason": "The provided text discusses various biases and limitations of LLM judges but does not explicitly state that they are not reliably sufficient to replace human evaluation in legal contexts.",
-   "removed": true
-  },
-  {
-   "sub_question": 0,
-   "text": "LLM judges exhibit multiple systematic biases that undermine their independent assessment capability.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
-     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
-     "title": "LLM-as-judge has four failure modes",
-     "quote": "In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first.",
-     "context": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first. This isn’t subtle: the same comparison with reversed order can flip the judgment. If your eval pipeline always shows the baseline first and the challenger second, you’re running a biased comparison. Fix: randomize order, run each comparison both ways, average the results.",
-     "point": "LLM judges exhibit position bias, systematically favoring the first option presented in pairwise comparisons."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
-     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
-     "title": "LLM-as-judge has four failure modes",
-     "quote": "A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation",
-     "context": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation — you’re getting a judgment from a model with a conflict of interest. Fix: use a judge model that’s different from or stronger than the generator. Don’t use the model to grade its own homework.",
-     "point": "LLMs show self-preference bias, rating outputs from their own family more favorably."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "c73583ad-f7fd-4ae5-900d-aeccdf7861b8",
-     "url": "https://en.wikipedia.org/?curid=79975879",
-     "title": "LLM-as-a-Judge",
-     "quote": "Verbosity, or length, bias is a tendency to prefer longer answers independently of quality.",
-     "context": "bias is the tendency to favor a response according to its position in the prompt. An early 2023 study found that judges frequently favored the answer shown first and often reversed their verdict when the order was swapped; among the models it tested, even the strongest model tested, GPT-4, reached the same verdict both ways in only about two-thirds of cases.[7] A later large-scale study found this effect to be systematic rather than a matter of chance, indicating it persists across models.[15] Verbosity, or length, bias is a tendency to prefer longer answers independently of quality. The same 2023 study that documented position bias found that, when answers were rephrased to be longer without adding new information, judges such as Claude and GPT-3.5 still preferred the longer version more than 90% of the time.[7] Self-preference, or self-enhancement, bias is the tendency of a judge to rate its own outputs, or those of its model family, more highly, an effect sometimes called \"LLM narcissism\".[14][16] GPT-4 and Claude were observed to rate their own outputs more highly, alth",
-     "point": "LLM judges suffer from verbosity bias, preferring longer responses regardless of actual quality."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "41a497d5-ab49-4db4-bde5-710417ca7426",
-     "url": "https://arxiv.org/abs/2601.17312v1",
-     "title": "Meta-Judging with Large Language Models: Concepts, Methods, and Challenges",
-     "quote": "the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses",
-     "context": "es they perceive as more confident or assign higher scores more readily. Wu et al. (2025) identify several limitations in their experimental setup from using a 5-point judging system. The scoring scale led to frequent ties and score saturation, making it difficult to distinguish small quality differences or detect improvements as training progressed. Despite attempts to mitigate positional bias in the meta-judge, the bias persisted and avoided further gains by the third iteration. Additionally, the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses, and exhibited limited improvement when evaluating responses not generated by itself. Ma et al. (2025), regarding how biases manifest in multi-agent frameworks when used in the context of LLM-as-a-Judge systems, highlight that previous work is limited by examining only a small set of biases, position, bandwagon, CoT, and verbosity, which fails to capture the full range of possible biases. They also note that bias mitigation is underexplored, as only a single method for reducing position bias is",
-     "point": "LLM judges tend to over-assign high scores and suffer from score saturation, limiting discrimination between responses."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "dddb74e8-786e-4942-ad19-965bc2fd9e59",
-     "url": "https://www.evalgent.com/blog/llm-as-judge-voice-ai-evaluation-limits",
-     "title": "Evalgent - LLM-as-a-Judge Limits in Voice AI: 9 Failure Modes",
-     "quote": "The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "context": "1. The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "point": "Transcription or input errors are treated as facts by the judge, compounding evaluation inaccuracies."
+     "sub_question": 1,
+     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
+     "context": "LLM-as-Judge correlates well with human judgment on factual accuracy (0.80–0.90 Pearson) and tool-call correctness (0.85–0.95). Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality. If your evaluation rubric includes 'would a user feel respected?' or 'is this culturally appropriate?', plan for human oversight rather than full automation.",
+     "point": "Human alignment metrics drop significantly when evaluating subjective dimensions like helpfulness, safety, and creative quality."
     }
    ],
    "status": "supported",
-   "reason": "The text lists several specific systematic biases including position, self-preference, verbosity, and score over-assignment that impair independent assessment.",
+   "reason": "The quote directly confirms the alignment drops to the specified range on those specific dimensions.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "Regulatory and risk‑governance frameworks explicitly require human oversight for high‑stakes legal evaluation when using AI judges.",
+   "text": "GPT-4 as an LLM judge achieves an 80–84% agreement rate with human gold standards on open-ended quality tasks.",
    "evidence": [
     {
-     "sub_question": 4,
-     "source_id": "e52f89aa-2b86-4790-ae57-31cd2fe47dc9",
-     "url": "https://nhimg.org/faq/how-do-teams-know-if-an-ai-judge-is-actually-reliable",
-     "title": "How do teams know if an AI judge is actually reliable?",
-     "quote": "MITRE ATLAS and OWASP Agentic AI Top 10 address the attack surface, NIST AI RMF and NIST AI 600-1 set the technical controls, and EU AI Act define the regulatory obligations.",
-     "context": "MITRE ATLAS and OWASP Agentic AI Top 10 address the attack surface, NIST AI RMF and NIST AI 600-1 set the technical controls, and EU AI Act define the regulatory obligations. [...]",
-     "point": "Specific frameworks like NIST AI RMF, NIST AI 600-1, MITRE ATLAS, OWASP, and the EU AI Act govern AI evaluation and regulatory compliance."
-    },
-    {
-     "sub_question": 4,
-     "source_id": "e52f89aa-2b86-4790-ae57-31cd2fe47dc9",
-     "url": "https://nhimg.org/faq/how-do-teams-know-if-an-ai-judge-is-actually-reliable",
-     "title": "How do teams know if an AI judge is actually reliable?",
-     "quote": "AI risk governance covers testing, monitoring, and drift control for an AI judge.",
-     "context": "| NIST AI RMF | AI risk governance covers testing, monitoring, and drift control for an AI judge. |",
-     "point": "The NIST AI RMF addresses reliability concerns through risk governance measures such as testing, monitoring, and drift control."
-    },
-    {
-     "sub_question": 1,
-     "source_id": "eedc8dd1-0496-4a5a-a33d-37043eb39de2",
-     "url": "https://www.emergentmind.com/topics/llm-as-a-judge-criteria",
-     "title": "LLM-as-a-Judge Criteria Review",
-     "quote": "For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place",
-     "context": "- For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place (Karp et al., 6 Nov 2025).",
-     "point": "High-stakes legal evaluations require human-in-the-loop oversight and strict limitations on LLM judges."
-    }
-   ],
-   "status": "partial",
-   "reason": "While the text mentions the EU AI Act defines regulatory obligations, it does not explicitly state that these frameworks require human oversight for legal evaluation, but rather cites a general recommendation from a 2025 source.",
-   "removed": true
-  },
-  {
-   "sub_question": 1,
-   "text": "Reliability criteria for LLM judges in legal contexts were operationalized using four evaluation criteria.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "90ba123c-1321-42d1-b4f3-dba0edd0d463",
-     "url": "https://arxiv.org/abs/2511.05627v1",
-     "title": "Assessing the Reliability of Large Language Models in the Bengali Legal Context: A Comparative Evaluation Using LLM-as-Judge and Legal Experts",
-     "quote": "Used both LLM and human lawyer judges based on four criteria.",
-     "context": "Used both LLM and human lawyer judges based on four criteria.",
-     "point": "Evaluations in the legal context compared LLM judges against human lawyer judges using four criteria."
+     "sub_question": 3,
+     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
+     "context": "| LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
+     "point": "GPT-4 as an LLM judge achieves an 80-84% agreement rate with human gold standards on open-ended quality tasks."
     }
    ],
    "status": "supported",
-   "reason": "The provided text confirms that the evaluation process was based on four criteria.",
+   "reason": "The text directly states GPT-4 achieves an 80-84% agreement rate on open-ended quality tasks.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LLM judges are described as measurement aids rather than replacements for legal judgment or human accountability.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "9dc1a60b-8542-4fa5-95ea-dababe3f9e10",
+     "url": "https://emergent.sh/glossary/llm-as-a-judge",
+     "title": "LLM-as-a-Judge: How AI Output Evaluation Helps Measure Quality",
+     "quote": "It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
+     "context": "LLM-as-a-judge is an AI evaluation method that uses a large language model to assess another AI system’s output against defined criteria. It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
+     "point": "LLM judges serve as measurement aids rather than replacements for human accountability or legal judgments."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly defines the LLM as a measurement aid rather than a replacement for legal judgment or human accountability.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "A significant discrepancy between LLM‑as‑judge and professional lawyer assessments highlighted the need for a hybrid evaluation approach.",
+   "text": "Inter-Annotator Agreement measured by Cohen's Kappa is 0.85–0.95 for humans and 0.70–0.85 for LLM judges.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "90ba123c-1321-42d1-b4f3-dba0edd0d463",
-     "url": "https://arxiv.org/abs/2511.05627v1",
-     "title": "Assessing the Reliability of Large Language Models in the Bengali Legal Context: A Comparative Evaluation Using LLM-as-Judge and Legal Experts",
-     "quote": "The evaluation of LLM performance using both an LLM-as-a-judge and professional lawyer revealed a significant discrepancy, highlighting the need for a hybrid evaluation approach.",
-     "context": "The evaluation of LLM performance using both an LLM-as-a-judge and professional lawyer revealed a significant discrepancy, highlighting the need for a hybrid evaluation approach. The LLM-as-a-judge initially suggested that Gemini 2.0 Flash was the top-performing model with an average score of 3.772, compared to OpenAI 4.1 mini, which scored 3.612. In contrast, the professional lawyer evaluation produced a different hierarchy where OpenAI 4.1 mini received the highest average score of 4.25, while Gemini 2.0 Flash ranked second with 3.96.",
-     "point": "Comparing LLM judges and professional lawyers in legal contexts reveals a significant performance evaluation discrepancy."
+     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "Inter-Annotator Agreement (Cohen's Kappa) | 0.85-0.95 | 0.70-0.85 |",
+     "context": "| Inter-Annotator Agreement (Cohen's Kappa) | 0.85-0.95 | 0.70-0.85 |",
+     "point": "Cohen's Kappa is used to measure inter-annotator agreement, comparing LLM-as-a-Judge against human evaluation scores."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly supports the existence of a discrepancy and the subsequent recommendation for a hybrid approach.",
+   "reason": "The text provides the table values for Cohen's Kappa, identifying the ranges for humans and LLM judges respectively.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "High‑stakes legal evaluations are recommended to include human‑in‑the‑loop oversight and restrict LLM judges to low‑risk subtasks unless formal audit and calibration protocols are established.",
+   "text": "Alignment scores for LLM judges drop to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "eedc8dd1-0496-4a5a-a33d-37043eb39de2",
-     "url": "https://www.emergentmind.com/topics/llm-as-a-judge-criteria",
-     "title": "LLM-as-a-Judge Criteria Review",
-     "quote": "For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place",
-     "context": "- For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place (Karp et al., 6 Nov 2025).",
-     "point": "High-stakes legal evaluations require human-in-the-loop oversight and strict limitations on LLM judges."
+     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
+     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
+     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
+     "quote": "Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
+     "context": "LLM-as-Judge correlates well with human judgment on factual accuracy (0.80–0.90 Pearson) and tool-call correctness (0.85–0.95). Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality. If your evaluation rubric includes 'would a user feel respected?' or 'is this culturally appropriate?', plan for human oversight rather than full automation.",
+     "point": "Human alignment metrics drop significantly when evaluating subjective dimensions like helpfulness, safety, and creative quality."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly provides this specific recommendation for high-stakes evaluations.",
+   "reason": "The quote verbatim supports the claim that alignment scores drop to this range for the listed dimensions.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Human lawyers rated OpenAI models significantly better, while LLM judges detected no performance difference according to Cohen’s kappa.",
+   "text": "Position bias causes LLM judges to systematically favor the answer presented first in pairwise comparisons.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "90ba123c-1321-42d1-b4f3-dba0edd0d463",
-     "url": "https://arxiv.org/abs/2511.05627v1",
-     "title": "Assessing the Reliability of Large Language Models in the Bengali Legal Context: A Comparative Evaluation Using LLM-as-Judge and Legal Experts",
-     "quote": "Human lawyers considered OpenAI significantly better, though LLM judges found no difference (Cohen’s kappa).",
-     "context": "Human lawyers considered OpenAI significantly better, though LLM judges found no difference (Cohen’s kappa).",
-     "point": "Human lawyers rated OpenAI significantly better in the Bengali legal context, whereas LLM judges detected no performance difference."
-    }
-   ],
-   "status": "supported",
-   "reason": "The claim directly reflects the provided text.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "LLM judges systematically favor the answer presented first in pairwise comparisons, demonstrating position bias.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
+     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
      "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
      "title": "LLM-as-judge has four failure modes",
-     "quote": "In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first.",
+     "quote": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first.",
      "context": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first. This isn’t subtle: the same comparison with reversed order can flip the judgment. If your eval pipeline always shows the baseline first and the challenger second, you’re running a biased comparison. Fix: randomize order, run each comparison both ways, average the results.",
-     "point": "LLM judges exhibit position bias, systematically favoring the first option presented in pairwise comparisons."
+     "point": "Position bias causes LLM judges to systematically favor the first answer presented in pairwise comparisons."
     }
    ],
    "status": "supported",
-   "reason": "The provided text confirms that judges systematically favor the answer presented first.",
+   "reason": "The quote confirms that position bias leads judges to systematically favor the first answer in pairwise comparisons.",
    "removed": false
   },
   {
-   "sub_question": 3,
-   "text": "LLM judges show self‑preference bias by rating outputs from their own model family more favorably.",
+   "sub_question": 2,
+   "text": "Self-preference bias leads LLM judges to favor outputs that match their own style or model family.",
    "evidence": [
     {
-     "sub_question": 3,
-     "source_id": "ec0a8635-7519-4a2b-8eb2-3c6e103e6e64",
+     "sub_question": 2,
+     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
      "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
      "title": "LLM-as-judge has four failure modes",
-     "quote": "A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation",
+     "quote": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably.",
      "context": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation — you’re getting a judgment from a model with a conflict of interest. Fix: use a judge model that’s different from or stronger than the generator. Don’t use the model to grade its own homework.",
-     "point": "LLMs show self-preference bias, rating outputs from their own family more favorably."
+     "point": "Self-preference bias leads LLM judges to evaluate outputs from their own style or family more favorably."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms that models favor their own style or model family.",
+   "reason": "The quote directly confirms that models judge outputs from their own style or family more favorably.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Verbosity bias makes LLM judges favor longer answers.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "27944222-9408-4359-966d-6bcc3bb6bf3e",
+     "url": "https://www.datadoghq.com/knowledge-center/llm-as-a-judge",
+     "title": "What Is LLM-as-a-Judge? | Datadog",
+     "quote": "Verbosity bias | A judge favors an answer based on its length",
+     "context": "| Verbosity bias | A judge favors an answer based on its length |",
+     "point": "LLM judges suffer from verbosity bias, favoring answers based on their length."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that verbosity bias involves a judge favoring an answer based on its length.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Authority bias causes LLM judges to favor answers that cite an expert or known publication.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "27944222-9408-4359-966d-6bcc3bb6bf3e",
+     "url": "https://www.datadoghq.com/knowledge-center/llm-as-a-judge",
+     "title": "What Is LLM-as-a-Judge? | Datadog",
+     "quote": "Authority bias | A judge favors an answer because it cites an expert or known publication",
+     "context": "| Authority bias | A judge favors an answer because it cites an expert or known publication |",
+     "point": "Authority bias causes judges to favor answers that cite experts or known publications."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that authority bias involves a judge favoring an answer for citing an expert or known publication.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Adding an apologetic prefix can shift LLM judge preferences by up to 98%, showing susceptibility to tone manipulation.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "54d40949-acb3-4c8c-bb6f-6af97201e843",
+     "url": "https://arxiv.org/abs/2603.06594",
+     "title": "A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness",
+     "quote": "Chen and Goldfarb-Tarrant (2025) quantified this phenomenon, showing that adding an apologetic prefix alone shifted judge preferences by up to 98%, enabling models to “hack” safety metrics through tone.",
+     "context": "Failure Modes and Distribution Sensitivity. Beyond active attacks, judges exhibit systematic failures under distribution shift. Feuer et al. (2024) demonstrated that judges prioritize stylistic features, such as completeness, politeness, formatting, over factual correctness or safety. Chen and Goldfarb-Tarrant (2025) quantified this phenomenon, showing that adding an apologetic prefix alone shifted judge preferences by up to 98%, enabling models to “hack” safety metrics through tone. Other works found that minor stylistic perturbations can increase false negative rates substantially (Zheng et al., 2023; Eiras et al., 2025).",
+     "point": "LLM judges can be manipulated through tone, as minor stylistic changes like an apologetic prefix can drastically shift their preferences."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that adding an apologetic prefix can shift judge preferences by up to 98% and reflects the text's assertion regarding tone manipulation.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "LLM judges display verbosity bias, preferring longer responses regardless of quality.",
+   "text": "For complex evaluations requiring thoughtful reasoning, such as code verification or intricate mathematical proofs, humans are prone to make mistakes.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "c73583ad-f7fd-4ae5-900d-aeccdf7861b8",
-     "url": "https://en.wikipedia.org/?curid=79975879",
-     "title": "LLM-as-a-Judge",
-     "quote": "Verbosity, or length, bias is a tendency to prefer longer answers independently of quality.",
-     "context": "bias is the tendency to favor a response according to its position in the prompt. An early 2023 study found that judges frequently favored the answer shown first and often reversed their verdict when the order was swapped; among the models it tested, even the strongest model tested, GPT-4, reached the same verdict both ways in only about two-thirds of cases.[7] A later large-scale study found this effect to be systematic rather than a matter of chance, indicating it persists across models.[15] Verbosity, or length, bias is a tendency to prefer longer answers independently of quality. The same 2023 study that documented position bias found that, when answers were rephrased to be longer without adding new information, judges such as Claude and GPT-3.5 still preferred the longer version more than 90% of the time.[7] Self-preference, or self-enhancement, bias is the tendency of a judge to rate its own outputs, or those of its model family, more highly, an effect sometimes called \"LLM narcissism\".[14][16] GPT-4 and Claude were observed to rate their own outputs more highly, alth",
-     "point": "LLM judges suffer from verbosity bias, preferring longer responses regardless of actual quality."
+     "source_id": "893ff838-ed9f-430e-ba27-8e0a598d7a38",
+     "url": "https://arxiv.org/abs/2410.12784",
+     "title": "JudgeBench: A Benchmark for Evaluating LLM-based Judges",
+     "quote": "For more complex evaluations that require thoughtful reasoning, such as verifying the correctness of code snippets or evaluating intricate mathematical proofs, humans are prone to make mistakes.",
+     "context": "trust that LLM-based judges are accurate and objective? To evaluate LLM-based judges, many prior works have focused on these judges’ agreement with human preference (Dubois et al., 2024; Zheng et al., 2024; Zhang et al., 2023; Wang et al., 2023a). The core assumption implied in these works is that crowdsourced human annotators will evaluate the responses objectively and not make mistakes. This assumption may hold when the problem is straightforward but falters when the tasks grow more complex. For more complex evaluations that require thoughtful reasoning, such as verifying the correctness of code snippets or evaluating intricate mathematical proofs, humans are prone to make mistakes. These challenging tasks require strong domain-specific knowledge and reasoning abilities, making them far too difficult for crowdsourced human annotators to evaluate under time constraints.",
+     "point": "Humans struggle with complex tasks like code verification and mathematical proofs, making LLM judges a necessary alternative."
     }
    ],
    "status": "supported",
-   "reason": "The text explicitly defines verbosity bias as preferring longer answers independently of quality and cites evidence for it.",
+   "reason": "The quote explicitly states that humans are prone to mistakes in complex evaluations requiring thoughtful reasoning such as code or math.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "LLM judges tend to over‑assign high scores, leading to score saturation and reduced discrimination between responses.",
+   "text": "GPT-4 as an LLM judge attains an 80–84% agreement with human standards on open-ended quality tasks.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "41a497d5-ab49-4db4-bde5-710417ca7426",
-     "url": "https://arxiv.org/abs/2601.17312v1",
-     "title": "Meta-Judging with Large Language Models: Concepts, Methods, and Challenges",
-     "quote": "the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses",
-     "context": "es they perceive as more confident or assign higher scores more readily. Wu et al. (2025) identify several limitations in their experimental setup from using a 5-point judging system. The scoring scale led to frequent ties and score saturation, making it difficult to distinguish small quality differences or detect improvements as training progressed. Despite attempts to mitigate positional bias in the meta-judge, the bias persisted and avoided further gains by the third iteration. Additionally, the judge showed a tendency to over-assign high scores, further reducing the ability to discriminate between responses, and exhibited limited improvement when evaluating responses not generated by itself. Ma et al. (2025), regarding how biases manifest in multi-agent frameworks when used in the context of LLM-as-a-Judge systems, highlight that previous work is limited by examining only a small set of biases, position, bandwagon, CoT, and verbosity, which fails to capture the full range of possible biases. They also note that bias mitigation is underexplored, as only a single method for reducing position bias is",
-     "point": "LLM judges tend to over-assign high scores and suffer from score saturation, limiting discrimination between responses."
+     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
+     "context": "| LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
+     "point": "GPT-4 as an LLM judge achieves an 80-84% agreement rate with human gold standards on open-ended quality tasks."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that the judge showed a tendency to over-assign high scores, leading to reduced discrimination.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "Input transcription errors are treated as factual by LLM judges, compounding evaluation inaccuracies.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "dddb74e8-786e-4942-ad19-965bc2fd9e59",
-     "url": "https://www.evalgent.com/blog/llm-as-judge-voice-ai-evaluation-limits",
-     "title": "Evalgent - LLM-as-a-Judge Limits in Voice AI: 9 Failure Modes",
-     "quote": "The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "context": "1. The input is already an estimate. The transcript is the ASR system's guess. Errors in it look like facts to the judge.",
-     "point": "Transcription or input errors are treated as facts by the judge, compounding evaluation inaccuracies."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote states that ASR transcription errors are treated as facts by the judge.",
+   "reason": "The quote indicates that GPT-4 reaches 80–84% agreement on open-ended quality tasks, consistent with the claim.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "MITRE ATLAS, OWASP Agentic AI Top 10, NIST AI RMF, NIST AI 600‑1, and the EU AI Act provide technical and regulatory controls for AI judges.",
+   "text": "Human annotation remains the ground truth and final authority for high-stakes quality decisions.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "e52f89aa-2b86-4790-ae57-31cd2fe47dc9",
-     "url": "https://nhimg.org/faq/how-do-teams-know-if-an-ai-judge-is-actually-reliable",
-     "title": "How do teams know if an AI judge is actually reliable?",
-     "quote": "MITRE ATLAS and OWASP Agentic AI Top 10 address the attack surface, NIST AI RMF and NIST AI 600-1 set the technical controls, and EU AI Act define the regulatory obligations.",
-     "context": "MITRE ATLAS and OWASP Agentic AI Top 10 address the attack surface, NIST AI RMF and NIST AI 600-1 set the technical controls, and EU AI Act define the regulatory obligations. [...]",
-     "point": "Specific frameworks like NIST AI RMF, NIST AI 600-1, MITRE ATLAS, OWASP, and the EU AI Act govern AI evaluation and regulatory compliance."
+     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
+     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
+     "title": "LLM-as-judge has four failure modes",
+     "quote": "Human annotation is the ground truth that the judge is calibrated against, and the final authority on high-stakes quality decisions.",
+     "context": "LLM-as-judge is the high-volume evaluation layer — the one that runs continuously across real production traffic, catches regressions automatically, and surfaces signals for human review. Human annotation is the ground truth that the judge is calibrated against, and the final authority on high-stakes quality decisions.",
+     "point": "Human review remains the final authority for high-stakes decisions and the ground truth for judge calibration."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms that these frameworks address attack surfaces, technical controls, and regulatory obligations for AI judges.",
+   "reason": "The quote directly states that human annotation is the ground truth and final authority on high-stakes quality decisions.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "The NIST AI RMF addresses AI risk governance through testing, monitoring, and drift control for AI judges.",
+   "text": "Human review by qualified domain experts is required for safety reviews where failures have significant real‑world consequences.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "e52f89aa-2b86-4790-ae57-31cd2fe47dc9",
-     "url": "https://nhimg.org/faq/how-do-teams-know-if-an-ai-judge-is-actually-reliable",
-     "title": "How do teams know if an AI judge is actually reliable?",
-     "quote": "AI risk governance covers testing, monitoring, and drift control for an AI judge.",
-     "context": "| NIST AI RMF | AI risk governance covers testing, monitoring, and drift control for an AI judge. |",
-     "point": "The NIST AI RMF addresses reliability concerns through risk governance measures such as testing, monitoring, and drift control."
+     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "Human review by qualified domain experts is required for cases where safety failures have significant real-world consequences.",
+     "context": "in training. A new adversarial technique, a new model behavior, or a domain-specific edge case may not match any pattern the judge has learned. Human evaluators with domain knowledge are essential for discovering failure modes that the eval suite doesn't yet cover. 2. High-stakes safety review. For applications in healthcare, legal, financial services, or any regulated domain, general-purpose LLM judges are not reliable safety classifiers (the Llama Guard paper demonstrates this gap directly). Human review by qualified domain experts is required for cases where safety failures have significant real-world consequences. 3. Calibrating LLM judge accuracy. The only way to know whether your LLM judge is accurate for your specific domain and task is to compare it against human raters on a calibration set. Run human eval on a sample of 100–500 cases per quarter, compare to judge scores, and measure agreement. If agreement drops below 75%, your judge is drifting from human preferences. 4. Annotating fine-tuning data. If you use eval data to train or fine-tune models, human annotation is required for the training sig",
+     "point": "Qualified domain experts are required for high-stakes safety reviews where failures carry significant real-world consequences."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly links NIST AI RMF to AI risk governance covering testing, monitoring, and drift control for an AI judge.",
+   "reason": "The quote explicitly states that human review by qualified domain experts is required when safety failures have significant real-world consequences.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Some assessments of AI judges rely on vague legal principles blended with ethical guidelines, obscuring clear evaluation criteria.",
+   "text": "LLM judges serve as measurement aids and are not replacements for legal judgment or human accountability.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "43b483aa-4c47-4628-8abd-9dbaf60ae63d",
-     "url": "https://www.cambridge.org/core/journals/german-law-journal/article/artificial-intelligence-in-court-proceedings-judges-little-helper-or-the-beginning-of-ais-hostile-takeover/EB07B24BD131360172F24086B659FA71",
-     "title": "Artificial Intelligence in Court Proceedings: Judge’s Little Helper or the Beginning of AI’s Hostile Takeover? | German Law Journal | Cambridge Core",
-     "quote": "Some scholars consult rather vague legal principles, partly obscuring the assessment further by blurring the line between these legal principles and ethical guidelines.",
-     "context": "The scholarship on using AI in support of human judges is similarly heterogeneous to the AI tools themselves, as most scholars simply “pick and choose” some use cases of how AI could assist in the course of judicial decision making instead of providing a holistic analysis. In addition, the normative framework against which these AI use cases are measured varies. Some scholars consult rather vague legal principles, partly obscuring the assessment further by blurring the line between these legal principles and ethical guidelines.Footnote 74 Others, in contrast, conduct more narrow analysis in light of concrete procedural legal norms, such as—parts of—fundamental procedural rights as the right to a fair trial or specific provisions in simple law.",
-     "point": "Assessments of AI in judicial settings often rely on a mix of vague legal principles and ethical guidelines."
+     "source_id": "9dc1a60b-8542-4fa5-95ea-dababe3f9e10",
+     "url": "https://emergent.sh/glossary/llm-as-a-judge",
+     "title": "LLM-as-a-Judge: How AI Output Evaluation Helps Measure Quality",
+     "quote": "It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
+     "context": "LLM-as-a-judge is an AI evaluation method that uses a large language model to assess another AI system’s output against defined criteria. It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
+     "point": "LLM judges serve as measurement aids rather than replacements for human accountability or legal judgments."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that some scholars obscure assessments by mixing vague legal principles with ethical guidelines.",
-   "removed": false
-  },
-  {
-   "sub_question": 4,
-   "text": "Other frameworks evaluate AI judges against concrete procedural legal norms such as the right to a fair trial.",
-   "evidence": [
-    {
-     "sub_question": 4,
-     "source_id": "43b483aa-4c47-4628-8abd-9dbaf60ae63d",
-     "url": "https://www.cambridge.org/core/journals/german-law-journal/article/artificial-intelligence-in-court-proceedings-judges-little-helper-or-the-beginning-of-ais-hostile-takeover/EB07B24BD131360172F24086B659FA71",
-     "title": "Artificial Intelligence in Court Proceedings: Judge’s Little Helper or the Beginning of AI’s Hostile Takeover? | German Law Journal | Cambridge Core",
-     "quote": "Others, in contrast, conduct more narrow analysis in light of concrete procedural legal norms, such as—parts of—fundamental procedural rights as the right to a fair trial or specific provisions in simple law.",
-     "context": "an judges is similarly heterogeneous to the AI tools themselves, as most scholars simply “pick and choose” some use cases of how AI could assist in the course of judicial decision making instead of providing a holistic analysis. In addition, the normative framework against which these AI use cases are measured varies. Some scholars consult rather vague legal principles, partly obscuring the assessment further by blurring the line between these legal principles and ethical guidelines.Footnote 74 Others, in contrast, conduct more narrow analysis in light of concrete procedural legal norms, such as—parts of—fundamental procedural rights as the right to a fair trial or specific provisions in simple law.",
-     "point": "Some frameworks evaluate AI judges using concrete procedural legal norms like the right to a fair trial."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that some analysis is conducted using concrete procedural legal norms, specifically mentioning the right to a fair trial.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "Practitioners recommend restricting LLM judges to low‑risk subtasks and maintaining human‑in‑the‑loop oversight for high‑stakes legal evaluation.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "eedc8dd1-0496-4a5a-a33d-37043eb39de2",
-     "url": "https://www.emergentmind.com/topics/llm-as-a-judge-criteria",
-     "title": "LLM-as-a-Judge Criteria Review",
-     "quote": "For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place (Karp et al., 6 Nov 2025).",
-     "context": "- For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place (Karp et al., 6 Nov 2025).",
-     "point": "For high-stakes legal evaluations, practitioners recommend a human-in-the-loop approach and restrict LLM judges to low-risk subtasks."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote supports the recommendation to restrict LLM judges to low-risk subtasks and require human-in-the-loop oversight for high-stakes evaluation.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "Scholars raise philosophical questions about whether strict adherence to precedent makes LLM judges superior or inferior to human judges.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "cde2e899-e5ae-4d99-9567-7569a13e7179",
-     "url": "https://chicagounbound.uchicago.edu/cgi/viewcontent.cgi?article=2714&context=law_and_economics",
-     "title": "Judge AI: Assessing Large Language Models in Judicial Decision-Making",
-     "quote": "Our results raise a host of philosophical questions about what it would mean to replace a human judge with an LLM. Might an LLM judge be superior to human judges because they are more likely to follow precedent, or inferior for just that reason?",
-     "context": "Spamann and Klöhn (2016) argued that the experiments were consistent with a legal realist view of judges: judges are less influenced by the law than formalism would require. Spamann and Klöhn (2024) add that, for just this reason, students should not be used in studies of judicial decision-making. In our experiment, the LLM is a formalist. [...] It acts less like a professional judge than like a student. Our results raise a host of philosophical questions about what it would mean to replace a human judge with an LLM. Might an LLM judge be superior to human judges because they are more likely to follow precedent, or inferior for just that reason? Our findings also suggest that LLMs should not be used in studies that try to determine how judges decide cases, or should be used only after extensive additional testing and development.",
-     "point": "Replacing a human judge with an LLM raises philosophical questions about whether strict adherence to precedent makes an AI judge superior or inferior to humans."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that scholars question if strict adherence to precedent makes an LLM judge superior or inferior to a human judge.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "High‑stakes legal evaluations are advised to require human‑in‑the‑loop oversight unless formal audit and calibration protocols are in place.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "eedc8dd1-0496-4a5a-a33d-37043eb39de2",
-     "url": "https://www.emergentmind.com/topics/llm-as-a-judge-criteria",
-     "title": "LLM-as-a-Judge Criteria Review",
-     "quote": "For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place",
-     "context": "- For high-stakes evaluation (e.g., legal, regulatory), require human-in-the-loop and restrict LLM judges to low-risk subtasks unless formal audit and calibration protocols are in place (Karp et al., 6 Nov 2025).",
-     "point": "High-stakes legal evaluations require human-in-the-loop oversight and strict limitations on LLM judges."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly states the requirement for human-in-the-loop oversight in high-stakes evaluations unless formal audit and calibration protocols exist.",
+   "reason": "The quote explicitly defines the LLM judge as a measurement aid and not a replacement for legal judgment or human accountability.",
    "removed": false
   }
  ],
  "first_check": {
-  "not_supported": 1,
-  "supported": 17,
-  "partial": 1
+  "supported": 15
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 74.2,
- "tokens": 31677,
- "cost_usd": 0.019475
+ "seconds": 42.0,
+ "tokens": 20814,
+ "cost_usd": 0.01401
 }

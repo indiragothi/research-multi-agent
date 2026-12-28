@@ -34,7 +34,15 @@ export type Claim = {
   citations: Citation[]
 }
 
-export type Source = { id: string; url: string; title: string; type: string }
+export type Source = {
+  id: string
+  url: string
+  title: string
+  type: string
+  /** Known for research papers only. */
+  authors?: string[]
+  year?: number | null
+}
 
 export type Disagreement = {
   topic: string

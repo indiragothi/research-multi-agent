@@ -25,6 +25,8 @@ logger = logging.getLogger(__name__)
 # Receives the name of a stage and a message for the person who watches.
 Say = Callable[[str, str], None]
 CANDIDATES = 20
+# Places kept for papers. Blogs repeat the words of the question, so they fill the top otherwise.
+PAPER_PASSAGES = 2
 RRF_K = 60
 
 
@@ -35,6 +37,7 @@ class Passage:
     title: str
     url: str
     text: str
+    type: str = "web"
 
 
 class Retriever:
@@ -62,7 +65,9 @@ class Retriever:
         """Fetch, split, choose, embed and store. Returns the number of stored chunks."""
         async with self._sessions() as session:
             known = set(await session.scalars(select(Source.url).where(Source.run_id == run_id)))
-        results = [result for result in results if result.url not in known][:max_sources]
+        # The web search can find a paper that the paper search has found too.
+        unique = {result.url: result for result in reversed(results) if result.url not in known}
+        results = list(reversed(unique.values()))[:max_sources]
         if not results:
             return 0
         say("read", f"Reading {', '.join(dict.fromkeys(site(result.url) for result in results))}")
@@ -83,6 +88,8 @@ class Retriever:
                 url=results[i].url,
                 title=results[i].title,
                 type=results[i].type,
+                authors=results[i].authors,
+                year=results[i].year,
                 text=texts[i],
             )
             for i in {chunk.source for chunk in chunks}
@@ -103,16 +110,13 @@ class Retriever:
 
     async def _read(self, result: SearchResult) -> str:
         """The page text, or the search engine's extract if the page cannot be read."""
-        url = result.url
         headers = wikipedia_headers(self._settings) if result.type == "wikipedia" else None
-        if result.type == "arxiv":
-            # The search result links to the summary page. Most papers also have a full text page.
-            url = url.replace("arxiv.org/abs/", "arxiv.org/html/")
-        try:
-            return await fetch_text(self._pages, url, headers)
-        except FetchError as error:
-            logger.info("using the search extract for %s: %s", url, error)
-            return result.snippet
+        for url in full_text_urls(result):
+            try:
+                return await fetch_text(self._pages, url, headers)
+            except FetchError as error:
+                logger.info("cannot read %s: %s", url, error)
+        return result.snippet
 
     async def search(self, run_id: uuid.UUID, question: str, limit: int = 6) -> list[Passage]:
         """Hybrid search: vectors find the same meaning, keywords find the exact terms."""
@@ -137,14 +141,32 @@ class Retriever:
             ]
             best = fuse(rankings)
             rows = await session.execute(
-                select(Chunk.id, Source.id, Source.title, Source.url, Chunk.text)
+                select(Chunk.id, Source.id, Source.title, Source.url, Chunk.text, Source.type)
                 .join(Source, Source.id == Chunk.source_id)
                 .where(Chunk.id.in_(best))
             )
             passages = {row[0]: Passage(*row) for row in rows}
         # Two researchers can store the same page, so skip repeated text.
         unique = {passages[chunk_id].text: passages[chunk_id] for chunk_id in reversed(best)}
-        return list(reversed(unique.values()))[:limit]
+        return with_papers(list(reversed(unique.values())), limit)
+
+
+def with_papers(ranked: list[Passage], limit: int) -> list[Passage]:
+    """The best passages, with at least two from papers if there are any.
+
+    The extractor still decides if they help, so a paper on another topic is not cited.
+    """
+    papers = [passage for passage in ranked if passage.type == "arxiv"][:PAPER_PASSAGES]
+    others = [passage for passage in ranked if passage not in papers][: limit - len(papers)]
+    return [passage for passage in ranked if passage in papers or passage in others]
+
+
+def full_text_urls(result: SearchResult) -> list[str]:
+    """A paper links to its summary page. The full text is on arXiv or, if older, on ar5iv."""
+    if result.type != "arxiv":
+        return [result.url]
+    paper = result.url.removeprefix("https://arxiv.org/abs/")
+    return [f"https://arxiv.org/html/{paper}", f"https://ar5iv.labs.arxiv.org/html/{paper}"]
 
 
 def site(url: str) -> str:

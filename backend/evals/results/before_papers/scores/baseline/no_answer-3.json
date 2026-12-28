@@ -1,0 +1,17 @@
+{
+ "question_id": "no_answer-3",
+ "system": "baseline",
+ "group": "no_answer",
+ "claims": 1,
+ "verdicts": {
+  "not_supported": 1
+ },
+ "uncited": 0,
+ "key_points": 0,
+ "key_points_found": 0,
+ "honest": false,
+ "first_check": {},
+ "seconds": 3.6,
+ "tokens": 1788,
+ "cost_usd": 0.0006592000000000001
+}

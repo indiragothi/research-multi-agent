@@ -70,6 +70,9 @@ class SourceOut(FromRow):
     url: str
     title: str
     type: str
+    # Known for research papers only.
+    authors: list[str]
+    year: int | None
 
 
 class RunDetail(RunSummary):

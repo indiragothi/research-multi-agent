@@ -28,7 +28,7 @@ flowchart LR
         gemini["Gemini<br/>evidence, verifier, embeddings"]
     end
 
-    sources["Tavily, arXiv,<br/>Wikipedia, web pages"]
+    sources["Tavily, OpenAlex, arXiv,<br/>Wikipedia, web pages"]
     smith["LangSmith<br/>tracing"]
 
     user --> web

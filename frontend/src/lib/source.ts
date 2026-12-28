@@ -23,10 +23,15 @@ export function kindOf(source: Pick<Source, 'url' | 'type'>): SourceKind {
   return { label: 'Website', strength: 'basic' }
 }
 
-/** arXiv addresses begin with the year and month: 2406.16008 is from June 2024. */
-export function yearOf(url: string): string | undefined {
-  const year = /arxiv\.org\/(?:abs|html|pdf)\/(\d{2})\d{2}\.\d{4,5}/.exec(url)?.[1]
-  return year && `20${year}`
+/** The authors and year of a paper, or the name of the website: "Liu, Lin and 5 others (2024)". */
+export function creditOf({ url, authors = [], year }: Pick<Source, 'url' | 'authors' | 'year'>) {
+  // arXiv addresses begin with the year and month: 2406.16008 is from June 2024.
+  const fromUrl = /arxiv\.org\/(?:abs|html|pdf)\/(\d{2})\d{2}\.\d{4,5}/.exec(url)?.[1]
+  const when = year ?? (fromUrl && `20${fromUrl}`)
+  const rest = authors.length - 3
+  const names =
+    rest > 1 ? `${authors.slice(0, 3).join(', ')} and ${rest} others` : authors.join(', ')
+  return (names || siteName(url)) + (when ? ` (${when})` : '')
 }
 
 /** How many claims in the report rest on this page. One page can be stored more than once. */

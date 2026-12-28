@@ -55,7 +55,7 @@ function TopicList({ userId }: { userId: string | null | undefined }) {
         <aside className="rounded-xl border bg-card p-5 text-sm lg:mt-10">
           <h2 className="label mb-1.5">How a report is made</h2>
           <p className="text-muted-foreground">
-            The agent reads the web, arXiv and Wikipedia and copies exact quotes. A second AI model
+            The agent reads research papers, websites and Wikipedia and copies exact quotes. A second AI model
             then checks every claim against its quote.
           </p>
           <Link

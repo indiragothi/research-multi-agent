@@ -1,8 +1,8 @@
 import { ExternalLink } from 'lucide-react'
 import { StrengthBadge } from '@/components/Badges'
 import type { Citation, Claim, Source } from '@/lib/api'
-import { cleanEdges, isWebLink, shortTitle, siteName, splitAtQuote } from '@/lib/quote'
-import { kindOf, yearOf } from '@/lib/source'
+import { cleanEdges, isWebLink, shortTitle, splitAtQuote } from '@/lib/quote'
+import { creditOf, kindOf } from '@/lib/source'
 
 const VERDICTS = {
   supported: { label: 'Supported', color: 'text-good' },
@@ -55,15 +55,11 @@ function Excerpt({ citation, source }: { citation: Citation; source?: Source }) 
   )
 }
 
-/** Who published it, with the year if we know it, and the linked title below. */
-export function SourceName({ source }: { source: Pick<Source, 'url' | 'title'> }) {
-  const year = yearOf(source.url)
+/** Who wrote or published it, and the linked title below. */
+export function SourceName({ source }: { source: Source }) {
   return (
     <div className="min-w-0">
-      <p className="font-semibold wrap-anywhere">
-        {siteName(source.url)}
-        {year && ` (${year})`}
-      </p>
+      <p className="font-semibold wrap-anywhere">{creditOf(source)}</p>
       <SourceLink source={source} />
     </div>
   )

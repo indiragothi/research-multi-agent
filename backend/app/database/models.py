@@ -108,6 +108,9 @@ class Source(WithId, Base):
     url: Mapped[str]
     title: Mapped[str]
     type: Mapped[str]
+    # Known for research papers only.
+    authors: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default=text("'[]'"))
+    year: Mapped[int | None]
     fetched_at: Mapped[datetime] = mapped_column(server_default=func.now())
     # Full page text. Set to null 7 days after the run finishes.
     text: Mapped[str | None]

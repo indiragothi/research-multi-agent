@@ -5,7 +5,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from app.agent.checkpoints import serializer
 from app.agent.nodes import CALL_LIMIT, Deps, mix_providers, select_evidence
-from app.agent.schemas import Evidence
+from app.agent.schemas import Evidence, Plan
 from app.agent.service import ResearchService
 from app.config import Settings
 from app.database.models import RunStatus
@@ -16,7 +16,12 @@ from app.retrieval.search import SearchResult
 pytestmark = pytest.mark.anyio
 
 FACT = "RAG reduced wrong answers by half in one test."
-PLAN = {"sub_questions": [{"text": f"Question {i}?", "search_query": f"q{i}"} for i in (1, 2, 3)]}
+PLAN = {
+    "sub_questions": [
+        {"text": f"Question {i}?", "search_query": f"q{i}", "paper_query": f"p{i}"}
+        for i in (1, 2, 3)
+    ]
+}
 GOOD = {
     "quotes": [{"passage": 1, "quote": FACT, "point": "RAG helps"}],
     "enough": True,
@@ -44,6 +49,7 @@ class World:
         self.calls_used = calls_used
         self.statuses: list[str] = []
         self.queries: list[str] = []
+        self.paper_queries: list[str] = []
         self.steps: list[str] = []
         self.places = 0
         self.result = None
@@ -71,8 +77,9 @@ class World:
         self.result = {"claims": claims, **values}
 
     # search and retriever
-    async def all(self, query, limit):
+    async def all(self, query, paper_query, limit):
         self.queries.append(query)
+        self.paper_queries.append(paper_query)
         return []
 
     async def collect(self, run_id, question, results, max_chunks, max_sources, say):
@@ -143,6 +150,7 @@ async def test_waits_for_approval_and_continues_after_a_restart(saver) -> None:
     assert world.approved == ["Question 1?", "My own question?"]
     # The planned question keeps its search words, the user's question is searched as it is.
     assert sorted(world.queries) == ["My own question?", "q1"]
+    assert sorted(world.paper_queries) == ["My own question?", "p1"]
     assert world.result is not None
 
 
@@ -222,7 +230,7 @@ def test_providers_take_turns() -> None:
         return SearchResult(title=name, url=name, snippet="", type=kind)
 
     results = [result("w1", "web"), result("w2", "web"), result("a1", "arxiv")]
-    assert [item.title for item in mix_providers(results)] == ["w1", "a1", "w2"]
+    assert [item.title for item in mix_providers(results)] == ["a1", "w1", "w2"]
 
 
 async def test_progress_names_every_step_and_question(saver) -> None:
@@ -244,3 +252,8 @@ async def test_progress_names_every_step_and_question(saver) -> None:
     assert list(stages) == ["search", "embed", "quote"]
     assert (second[-1]["done"], second[-1]["quotes"]) == (True, 1)
     assert any("rewriting it" in item["message"] for item in news)
+
+
+def test_a_plan_with_one_question_is_invalid() -> None:
+    with pytest.raises(ValueError, match="at least two"):
+        Plan.model_validate({"sub_questions": PLAN["sub_questions"][:1]})

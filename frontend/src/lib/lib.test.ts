@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readEvents } from './events.ts'
 import { joinTopic, mainWord, numberSources, splitTopic } from './report.ts'
-import { claimsFrom, confidenceOf, kindOf, yearOf } from './source.ts'
+import { claimsFrom, confidenceOf, creditOf, kindOf } from './source.ts'
 import { clock, countQuotes, toLines, toQuestions, toSteps, type News } from './progress.ts'
 import { cleanEdges, isWebLink, shortTitle, splitAtQuote } from './quote.ts'
 
@@ -82,8 +82,15 @@ test('strength of a source follows from its kind', () => {
   assert.equal(strength('https://notarxiv.org/abs/1'), 'basic')
   assert.equal(strength('https://arxiv.org.example.com/abs/1'), 'basic')
   assert.equal(strength('https://harvard.edu.example.com/'), 'basic')
-  assert.equal(yearOf('https://arxiv.org/abs/2406.16008v2'), '2024')
-  assert.equal(yearOf('https://example.com/2406.16008'), undefined)
+})
+
+test('a source is named by its authors or its website', () => {
+  const url = 'https://arxiv.org/abs/2406.16008v2'
+  assert.equal(creditOf({ url }), 'arxiv.org (2024)')
+  assert.equal(creditOf({ url, authors: ['A', 'B'], year: 2025 }), 'A, B (2025)')
+  const many = ['A', 'B', 'C', 'D', 'E']
+  assert.equal(creditOf({ url, authors: many, year: null }), 'A, B, C and 2 others (2024)')
+  assert.equal(creditOf({ url: 'https://www.example.com/2406.16008' }), 'example.com')
 })
 
 test('a page that was stored twice counts each claim once', () => {

@@ -1,0 +1,15 @@
+{
+ "question_id": "no_answer-3",
+ "system": "agent",
+ "group": "no_answer",
+ "claims": 0,
+ "verdicts": {},
+ "uncited": 0,
+ "key_points": 0,
+ "key_points_found": 0,
+ "honest": true,
+ "first_check": {},
+ "seconds": 80.2,
+ "tokens": 25454,
+ "cost_usd": 0.012476
+}

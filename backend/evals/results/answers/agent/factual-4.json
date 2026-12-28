@@ -4,381 +4,264 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "RRF combines search results by assigning each document a fusion score that is the sum of the reciprocals of a constant plus its rank in each input list.",
+   "text": "Reciprocal rank fusion (RRF) merges multiple ranked search-result lists into a single final ranking without needing to compare raw relevance scores.",
    "evidence": [
     {
-     "sub_question": 2,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that combines multiple ranked result lists into a single unified ranking by scoring documents based on the harmonic mean of their ranks. Unlike score-based fusion methods that require normalized relevance scores, RRF operates purely on rank positions, making it inherently agnostic to the scoring distributions of different retrieval systems. Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "point": "RRF calculates a fusion score by summing the reciprocal of a constant plus the rank across input lists."
-    },
-    {
      "sub_question": 1,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "The core formula is RRF_score(d) = Σ 1 / (k + rank_i(d)), where k is a constant (typically 60) that mitigates the impact of high rankings from outlier systems.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that combines multiple ranked result lists into a single consensus ranking by computing a weighted sum of the reciprocal of each document's rank position. The core formula is RRF_score(d) = Σ 1 / (k + rank_i(d)), where k is a constant (typically 60) that mitigates the impact of high rankings from outlier systems. Unlike score-based fusion methods, RRF does not require normalized relevance scores—it operates purely on ordinal rank positions. This makes it inherently robust to the disparate, non-calibrated score distributions produced by heterogeneous retrievers such as BM25 sparse retrieval and dense vector search. The algorithm effectively rewards documents that appear consistently near the top across multiple ranked lists while penalizing those with highly variable positions.",
-     "point": "The mathematical formula sums 1 divided by the sum of constant k and the rank of the document across input lists."
+     "source_id": "1e4f441a-553c-4019-b0e7-4376765fe054",
+     "url": "https://emergent.sh/glossary/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: Hybrid Search and RAG Retrieval Explained",
+     "quote": "Reciprocal rank fusion, or RRF, combines several ranked search-result lists into one final ranking. It can blend keyword search, vector search, and rewritten-query results without comparing incompatible raw relevance scores.",
+     "context": "Reciprocal rank fusion, or RRF, combines several ranked search-result lists into one final ranking. It can blend keyword search, vector search, and rewritten-query results without comparing incompatible raw relevance scores.",
+     "point": "RRF merges multiple ranked search lists into a single ranking without needing to compare raw relevance scores."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms that the fusion score is the sum of reciprocals of a constant k plus the rank.",
+   "reason": "The text states that RRF combines ranked lists without comparing incompatible raw relevance scores.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "Documents are then ordered in descending order of their aggregated RRF scores to produce the final combined ranking.",
+   "text": "RRF computes a fused score for each document by summing the reciprocal of its rank plus a constant k across all input lists.",
    "evidence": [
     {
-     "sub_question": 2,
-     "source_id": "080de35a-32f5-4f22-9c35-7296feb2a53d",
-     "url": "https://www.cloudthat.com/resources/blog/reciprocal-rank-fusion-for-effective-ranking-aggregation",
-     "title": "Reciprocal Rank Fusion for Effective Ranking Aggregation",
-     "quote": "Documents are sorted in descending order of their aggregated RRF scores.",
-     "context": "Documents are sorted in descending order of their aggregated RRF scores.",
-     "point": "The final combined list is created by sorting documents in descending order of their total RRF scores."
+     "sub_question": 1,
+     "source_id": "cfd7020a-484b-47ca-bf22-cfa75d98bfc4",
+     "url": "https://app-lab.ai/blog/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: The Algorithm Behind Hybrid Search",
+     "quote": "RRF_score(d) = Σ  1 / (k + rank_i(d))",
+     "context": "RRF_score(d) = Σ  1 / (k + rank_i(d))",
+     "point": "The combined score for each document is computed by summing the reciprocal of its rank plus a constant k across all retrieval lists."
     }
    ],
    "status": "supported",
-   "reason": "The text explicitly states that documents are sorted in descending order of their aggregated RRF scores.",
+   "reason": "The quote shows the formula for the RRF score as the sum of the reciprocal of rank plus k, matching the claim.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "The method relies only on rank positions and does not use the original retrieval scores.",
+   "text": "RRF operates solely on rank positions, making it invariant to score scaling and suitable for heterogeneous retrieval outputs.",
    "evidence": [
     {
-     "sub_question": 5,
-     "source_id": "6ab5da7b-6580-483e-92ae-b66c507e73c9",
-     "url": "https://www.cloudthat.com/resources/blog/reciprocal-rank-fusion-for-effective-ranking-aggregation",
-     "title": "Reciprocal Rank Fusion for Effective Ranking Aggregation",
-     "quote": "Ignores actual scores: Only considers rank positions",
-     "context": "- Ignores actual scores: Only considers rank positions",
-     "point": "RRF ignores actual document scores and only looks at rank positions."
+     "sub_question": 1,
+     "source_id": "bc04c74e-2038-48ab-9252-e5df532c357e",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "It operates solely on rank positions, making it invariant to score scaling and effective in handling heterogeneous data from IR, neural ranking, and multimodal search.",
+     "context": "- It operates solely on rank positions, making it invariant to score scaling and effective in handling heterogeneous data from IR, neural ranking, and multimodal search.",
+     "point": "RRF relies only on document rank positions rather than raw scores to perform fusion."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms that the method ignores actual scores and only considers rank positions.",
+   "reason": "The quote confirms that RRF operates solely on rank positions and is effective for heterogeneous data.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "Reciprocal Rank Fusion is a rank aggregation algorithm that merges multiple independently ranked lists into a single unified ranking.",
+   "text": "RRF combines several ranked lists into one final ranking without comparing incompatible raw relevance scores.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that merges multiple independently ranked lists into a single unified ranking by computing a weighted sum of the reciprocal of each document's rank position across all lists.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that merges multiple independently ranked lists into a single unified ranking by computing a weighted sum of the reciprocal of each document's rank position across all lists. Unlike score-based fusion methods, RRF operates purely on rank positions, making it immune to incompatible score distributions between different retrieval systems such as dense vector search and sparse lexical BM25 scoring.",
-     "point": "RRF defines a rank aggregation algorithm that combines multiple lists using the reciprocal of document rank positions."
+     "source_id": "1e4f441a-553c-4019-b0e7-4376765fe054",
+     "url": "https://emergent.sh/glossary/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: Hybrid Search and RAG Retrieval Explained",
+     "quote": "Reciprocal rank fusion, or RRF, combines several ranked search-result lists into one final ranking. It can blend keyword search, vector search, and rewritten-query results without comparing incompatible raw relevance scores.",
+     "context": "Reciprocal rank fusion, or RRF, combines several ranked search-result lists into one final ranking. It can blend keyword search, vector search, and rewritten-query results without comparing incompatible raw relevance scores.",
+     "point": "RRF merges multiple ranked search lists into a single ranking without needing to compare raw relevance scores."
     }
    ],
    "status": "supported",
-   "reason": "The quote provides a definition that matches the claim exactly.",
+   "reason": "The quote explicitly states that RRF combines lists without comparing incompatible raw relevance scores.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "The core formula is RRF_score(d) = Σ 1 / (k + rank_i(d)), where k is a constant (typically 60).",
+   "text": "The combined score for each document is calculated as the sum over lists of 1 / (k + rank_i(d)).",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "The core formula is RRF_score(d) = Σ 1 / (k + rank_i(d)), where k is a constant (typically 60) that mitigates the impact of high rankings from outlier systems.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that combines multiple ranked result lists into a single consensus ranking by computing a weighted sum of the reciprocal of each document's rank position. The core formula is RRF_score(d) = Σ 1 / (k + rank_i(d)), where k is a constant (typically 60) that mitigates the impact of high rankings from outlier systems. Unlike score-based fusion methods, RRF does not require normalized relevance scores—it operates purely on ordinal rank positions. This makes it inherently robust to the disparate, non-calibrated score distributions produced by heterogeneous retrievers such as BM25 sparse retrieval and dense vector search. The algorithm effectively rewards documents that appear consistently near the top across multiple ranked lists while penalizing those with highly variable positions.",
-     "point": "The mathematical formula sums 1 divided by the sum of constant k and the rank of the document across input lists."
+     "source_id": "cfd7020a-484b-47ca-bf22-cfa75d98bfc4",
+     "url": "https://app-lab.ai/blog/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: The Algorithm Behind Hybrid Search",
+     "quote": "RRF_score(d) = Σ  1 / (k + rank_i(d))",
+     "context": "RRF_score(d) = Σ  1 / (k + rank_i(d))",
+     "point": "The combined score for each document is computed by summing the reciprocal of its rank plus a constant k across all retrieval lists."
     }
    ],
    "status": "supported",
-   "reason": "The quote provides the exact formula and mentions the constant k is typically 60.",
+   "reason": "The provided formula matches the description of the calculation provided in the claim.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Each document receives a score of 1/(k + rank) from each list, where rank is its position in that list.",
+   "text": "RRF assigns each document a fused score that incorporates diminishing credit as a function of its rank position, robustly promoting items that appear near the top in multiple rankings.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that combines multiple ranked result lists into a single unified ranking by scoring documents based on the harmonic mean of their ranks. Unlike score-based fusion methods that require normalized relevance scores, RRF operates purely on rank positions, making it inherently agnostic to the scoring distributions of different retrieval systems. Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "point": "RRF calculates a fusion score by summing the reciprocal of a constant plus the rank across input lists."
-    },
-    {
-     "sub_question": 2,
-     "source_id": "63736038-7b41-400c-9c33-b89e4865abf7",
-     "url": "https://www.assembled.com/blog/better-rag-results-with-reciprocal-rank-fusion-and-hybrid-search",
-     "title": "Better RAG Results with Reciprocal Rank Fusion",
-     "quote": "Rank assignment: Each document from the individual ranked lists is assigned a score based on its rank position. Typically, the score is the reciprocal of its rank (i.e., 1/rank).",
-     "context": "- Rank assignment: Each document from the individual ranked lists is assigned a score based on its rank position. Typically, the score is the reciprocal of its rank (i.e., 1/rank). For example, a document ranked first gets a score of 1, the second gets 0.5, the third gets 0.33, and so on.",
-     "point": "Documents are initially assigned scores based on the reciprocal of their rank position."
-    }
-   ],
-   "status": "partial",
-   "reason": "The quote clarifies that the score is calculated using the reciprocal of (k + rank), not just the reciprocal of rank.",
-   "removed": true
-  },
-  {
-   "sub_question": 2,
-   "text": "Each document receives a fusion score equal to the sum of 1 / (k + rank) across all input lists.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that combines multiple ranked result lists into a single unified ranking by scoring documents based on the harmonic mean of their ranks. Unlike score-based fusion methods that require normalized relevance scores, RRF operates purely on rank positions, making it inherently agnostic to the scoring distributions of different retrieval systems. Each document receives a fusion score calculated as the sum of 1 / (k + rank_i) across all input lists, where k is a constant (typically 60) that mitigates the impact of high ranks from outlier systems.",
-     "point": "RRF calculates a fusion score by summing the reciprocal of a constant plus the rank across input lists."
-    },
-    {
-     "sub_question": 2,
-     "source_id": "63736038-7b41-400c-9c33-b89e4865abf7",
-     "url": "https://www.assembled.com/blog/better-rag-results-with-reciprocal-rank-fusion-and-hybrid-search",
-     "title": "Better RAG Results with Reciprocal Rank Fusion",
-     "quote": "Rank assignment: Each document from the individual ranked lists is assigned a score based on its rank position. Typically, the score is the reciprocal of its rank (i.e., 1/rank).",
-     "context": "- Rank assignment: Each document from the individual ranked lists is assigned a score based on its rank position. Typically, the score is the reciprocal of its rank (i.e., 1/rank). For example, a document ranked first gets a score of 1, the second gets 0.5, the third gets 0.33, and so on.",
-     "point": "Documents are initially assigned scores based on the reciprocal of their rank position."
+     "source_id": "245d8e93-1235-4a93-8d7d-5ab66b2c0f58",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion-rrf-algorithm",
+     "title": "Reciprocal Rank Fusion Algorithm",
+     "quote": "RRF assigns each document a fused score, incorporating diminishing credit as a function of the rank position, thus robustly promoting items that appear closer to the top in multiple constituent rankings.",
+     "context": "Reciprocal Rank Fusion (RRF) is a rank-based data fusion algorithm widely utilized in information retrieval (IR), entity normalization, and multimodal retrieval to combine the outputs of multiple independently ranked lists. RRF assigns each document a fused score, incorporating diminishing credit as a function of the rank position, thus robustly promoting items that appear closer to the top in multiple constituent rankings. It is parameterized by the number of lists, per-list document ranks, and a smoothing constant that controls the influence of low-ranked results. RRF and its extensions have been used in diverse applications such as personalized conversational passage retrieval, hybrid semantic–lexical search, multimodal video search, and zero-shot biomedical normalization, consistently delivering gains over constituent rankers—often at a modest computational cost.",
+     "point": "RRF robustly promotes documents that rank high across multiple input lists by giving them credit based on their rank positions."
     }
    ],
    "status": "supported",
-   "reason": "The provided text explicitly defines the fusion score formula as the sum of 1 / (k + rank_i) across all input lists.",
+   "reason": "The quote directly confirms the claim regarding the diminishing credit function and promotion of top-ranked items.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "The scores from all lists are summed for each document, giving higher total scores to documents appearing in multiple lists.",
+   "text": "Each time a document appears in an input list, RRF adds a small score contribution, with higher-ranked positions contributing more.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "63736038-7b41-400c-9c33-b89e4865abf7",
-     "url": "https://www.assembled.com/blog/better-rag-results-with-reciprocal-rank-fusion-and-hybrid-search",
-     "title": "Better RAG Results with Reciprocal Rank Fusion",
-     "quote": "Score summation: The scores from all ranked lists are summed for each document. Documents appearing in multiple lists accumulate higher combined scores.",
-     "context": "- Score summation: The scores from all ranked lists are summed for each document. Documents appearing in multiple lists accumulate higher combined scores.",
-     "point": "Individual scores are summed across lists, giving higher cumulative scores to documents appearing in multiple lists."
+     "source_id": "1e4f441a-553c-4019-b0e7-4376765fe054",
+     "url": "https://emergent.sh/glossary/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: Hybrid Search and RAG Retrieval Explained",
+     "quote": "RRF adds a small score contribution each time a document appears in a list. Higher positions contribute more.",
+     "context": "RRF adds a small score contribution each time a document appears in a list. Higher positions contribute more.",
+     "point": "Each appearance of a document in an input list adds a score contribution, with higher positions contributing more."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly confirms that scores are summed and documents in multiple lists get higher combined scores.",
+   "reason": "The quote directly states that RRF adds a score contribution each time a document appears and that higher positions contribute more.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "The final combined list is created by sorting documents in descending order of their aggregated RRF scores.",
+   "text": "RRF rewards agreement across complementary retrievers when a document appears in multiple rankings.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "080de35a-32f5-4f22-9c35-7296feb2a53d",
-     "url": "https://www.cloudthat.com/resources/blog/reciprocal-rank-fusion-for-effective-ranking-aggregation",
-     "title": "Reciprocal Rank Fusion for Effective Ranking Aggregation",
-     "quote": "Documents are sorted in descending order of their aggregated RRF scores.",
-     "context": "Documents are sorted in descending order of their aggregated RRF scores.",
-     "point": "The final combined list is created by sorting documents in descending order of their total RRF scores."
+     "source_id": "1e4f441a-553c-4019-b0e7-4376765fe054",
+     "url": "https://emergent.sh/glossary/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion: Hybrid Search and RAG Retrieval Explained",
+     "quote": "It rewards agreement across complementary retrievers.",
+     "context": "- It rewards agreement across complementary retrievers.",
+     "point": "The impact of appearing in multiple rankings is that RRF rewards the agreement between different retrievers."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that documents are sorted in descending order of their aggregated RRF scores.",
+   "reason": "The quote explicitly states that RRF rewards agreement across complementary retrievers.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "RRF operates purely on rank positions, making it immune to incompatible score distributions between different retrieval systems.",
+   "text": "RRF is immediately deployable in zero-shot contexts, requires no labeled data for score calibration, and is robust to heterogeneity in retrieval methodology and output scale.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "Unlike score-based fusion methods, RRF operates purely on rank positions, making it immune to incompatible score distributions between different retrieval systems such as dense vector search and sparse lexical BM25 scoring.",
-     "context": "Reciprocal Rank Fusion (RRF) is a rank aggregation algorithm that merges multiple independently ranked lists into a single unified ranking by computing a weighted sum of the reciprocal of each document's rank position across all lists. Unlike score-based fusion methods, RRF operates purely on rank positions, making it immune to incompatible score distributions between different retrieval systems such as dense vector search and sparse lexical BM25 scoring.",
-     "point": "RRF operates purely on rank positions, avoiding score incompatibility issues found in score-based methods."
+     "source_id": "be560c96-bf63-40b4-b0e4-0c8c4052fc73",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "RRF is immediately deployable in zero-shot contexts, requires no labeled data for score calibration, and is robust to heterogeneity in retrieval methodology and output scale",
+     "context": "- RRF is immediately deployable in zero-shot contexts, requires no labeled data for score calibration, and is robust to heterogeneity in retrieval methodology and output scale (Bruch et al., 2022, Chang et al., 19 Sep 2025).",
+     "point": "RRF is advantageous because it works zero-shot without needing labeled data for score calibration across diverse retrievers."
     }
    ],
    "status": "supported",
-   "reason": "The provided text confirms that RRF operates purely on rank positions and is immune to incompatible score distributions.",
+   "reason": "The quote matches the claim word-for-word regarding deployability, lack of labeled data requirement, and robustness.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "Score‑based fusion methods require normalization of disparate scores and are sensitive to outlier scores, whereas RRF avoids this sensitivity.",
+   "text": "RRF’s rank‑only nature discards potentially informative relative score gaps, leading to inferior performance compared to convex combination methods on tested datasets.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "Unlike RRF, these methods require score normalization (e.g., min-max scaling) to make disparate score distributions comparable, which introduces sensitivity to outlier scores that RRF's rank-based approach avoids entirely.",
-     "context": "Classic score-based fusion algorithms that predate RRF. CombSUM sums the normalized relevance scores from each retrieval system for a document. CombMNZ multiplies that sum by the number of systems that retrieved the document, boosting items found by multiple retrievers. Unlike RRF, these methods require score normalization (e.g., min-max scaling) to make disparate score distributions comparable, which introduces sensitivity to outlier scores that RRF's rank-based approach avoids entirely.",
-     "point": "Score-based fusion techniques like CombSUM require normalization and are sensitive to outliers unlike RRF."
+     "source_id": "245d8e93-1235-4a93-8d7d-5ab66b2c0f58",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion-rrf-algorithm",
+     "title": "Reciprocal Rank Fusion Algorithm",
+     "quote": "However, (Bruch et al., 2022) finds that convex combination methods outperform RRF on all tested datasets in terms of NDCG, and tuning for RRF is less sample efficient and less robust to domain shift. RRF's rank-only nature discards potentially informative relative score gaps.",
+     "context": "However, (Bruch et al., 2022) finds that convex combination methods outperform RRF on all tested datasets in terms of NDCG, and tuning for RRF is less sample efficient and less robust to domain shift. RRF's rank-only nature discards potentially informative relative score gaps.",
+     "point": "RRF has limitations such as inferior performance compared to convex combination methods and discarding relative score gaps."
     }
    ],
    "status": "supported",
-   "reason": "The quote states that score-based methods require normalization and are sensitive to outliers, while RRF avoids this.",
+   "reason": "The quote confirms RRF's rank-only nature discards score gaps and cites research finding convex combination methods outperform RRF on all tested datasets.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "RRF ignores actual document scores, which can limit its ability to exploit fine‑grained relevance information.",
+   "text": "Convex combination fusion of normalized scores outperforms RRF by being more sample‑efficient and more robust both in‑domain and out‑of‑domain.",
    "evidence": [
     {
-     "sub_question": 5,
-     "source_id": "6ab5da7b-6580-483e-92ae-b66c507e73c9",
-     "url": "https://www.cloudthat.com/resources/blog/reciprocal-rank-fusion-for-effective-ranking-aggregation",
-     "title": "Reciprocal Rank Fusion for Effective Ranking Aggregation",
-     "quote": "Ignores actual scores: Only considers rank positions",
-     "context": "- Ignores actual scores: Only considers rank positions",
-     "point": "RRF ignores actual document scores and only looks at rank positions."
-    }
-   ],
-   "status": "partial",
-   "reason": "The quote confirms RRF ignores actual scores, but the provided text does not mention the limitation regarding fine-grained relevance information.",
-   "removed": true
-  },
-  {
-   "sub_question": 3,
-   "text": "RRF shows rank insensitivity in the tail of the lists, giving nearly identical scores to documents ranked far apart.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Rank Insensitivity: A document ranked 100th and 101st have nearly identical scores, meaning the tail of the list contributes almost no signal.",
-     "context": "- Rank Insensitivity: A document ranked 100th and 101st have nearly identical scores, meaning the tail of the list contributes almost no signal.",
-     "point": "RRF suffers from rank insensitivity in the tail of the ranked lists."
+     "sub_question": 3,
+     "source_id": "be560c96-bf63-40b4-b0e4-0c8c4052fc73",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "Comparative analyses demonstrate that convex combination (CC) fusion of normalized scores yields better in-domain results, is sample-efficient (reliable α parameter estimation with minimal data), and is more robust out-of-domain than RRF",
+     "context": "- Comparative analyses demonstrate that convex combination (CC) fusion of normalized scores yields better in-domain results, is sample-efficient (reliable α parameter estimation with minimal data), and is more robust out-of-domain than RRF with default \\(r_i(d)\\)7 (Bruch et al., 2022).",
+     "point": "Convex combination fusion of normalized scores outperforms RRF by being more sample-efficient and robust both in-domain and out-of-domain."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly mentions that documents ranked 100th and 101st have nearly identical scores and contribute almost no signal.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "Documents that appear in many short lists can accumulate artificially high scores, a phenomenon sometimes mitigated by normalizing by list length.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Duplicate Dominance: A document appearing in many short lists (e.g., from sharded indices) can accumulate an artificially high score compared to a document in fewer, longer lists. Normalization by list length is sometimes applied as a mitigation.",
-     "context": "- Duplicate Dominance: A document appearing in many short lists (e.g., from sharded indices) can accumulate an artificially high score compared to a document in fewer, longer lists. Normalization by list length is sometimes applied as a mitigation.",
-     "point": "Duplicate dominance can inflate scores, which is sometimes mitigated by normalizing by list length."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that documents in many short lists can receive artificially high scores and that list length normalization is used as a mitigation.",
+   "reason": "The quote confirms that convex combination fusion is more sample-efficient and robust out-of-domain compared to RRF.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "The default constant k = 60 has been empirically validated in the original paper and provides stable consensus across benchmarks.",
+   "text": "In sparse retrieval with query expansion, RRF variants (e.g., Exp4Fuse) achieve up to +8.7 absolute points improvement on benchmarks such as MS MARCO and BEIR.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "e6584f0d-29f2-4928-a324-43f47627d1fe",
-     "url": "https://inferensys.com/glossary/semantic-search-and-entity-recognition/cross-encoder-re-ranking/reciprocal-rank-fusion-rrf",
-     "title": "What is Reciprocal Rank Fusion (RRF)? | AI Glossary | Inference Systems",
-     "quote": "k=60: The empirically validated default from the original paper; provides stable consensus",
-     "context": "- k=60: The empirically validated default from the original paper; provides stable consensus",
-     "point": "The standard parameter setting is typically k=60, which provides a stable consensus across retrieval benchmarks."
+     "source_id": "bc04c74e-2038-48ab-9252-e5df532c357e",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "In sparse retrieval with query expansion (Liu et al., 5 Jun 2025): Exp4Fuse outperforms classical and dense rerankers on MS MARCO, BEIR, and low-resource settings, with up to +8.7 absolute points improvement.",
+     "context": "- In sparse retrieval with query expansion (Liu et al., 5 Jun 2025): Exp4Fuse outperforms classical and dense rerankers on MS MARCO, BEIR, and low-resource settings, with up to +8.7 absolute points improvement.",
+     "point": "In sparse retrieval with query expansion, RRF variants achieve up to +8.7 absolute points improvement on benchmark datasets."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote attributes the +8.7 absolute points improvement to Exp4Fuse rather than generic RRF variants.",
+   "removed": true
+  },
+  {
+   "sub_question": 4,
+   "text": "Exp4Fuse achieves up to +8.7 absolute points improvement on benchmarks such as MS MARCO and BEIR in sparse retrieval with query expansion.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "bc04c74e-2038-48ab-9252-e5df532c357e",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "In sparse retrieval with query expansion (Liu et al., 5 Jun 2025): Exp4Fuse outperforms classical and dense rerankers on MS MARCO, BEIR, and low-resource settings, with up to +8.7 absolute points improvement.",
+     "context": "- In sparse retrieval with query expansion (Liu et al., 5 Jun 2025): Exp4Fuse outperforms classical and dense rerankers on MS MARCO, BEIR, and low-resource settings, with up to +8.7 absolute points improvement.",
+     "point": "In sparse retrieval with query expansion, RRF variants achieve up to +8.7 absolute points improvement on benchmark datasets."
     }
    ],
    "status": "supported",
-   "reason": "The quote states k=60 is the empirically validated default and provides stable consensus, consistent with the claim.",
+   "reason": "The provided text explicitly states Exp4Fuse achieves up to +8.7 absolute points improvement on MS MARCO and BEIR in sparse retrieval with query expansion.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "RRF has demonstrated strong empirical performance on benchmarks such as TREC, leading to its adoption in modern retrieval pipelines.",
+   "text": "Weighted RRF yields up to +6.4% nDCG@10 improvement over single-modality baselines on multimodal video benchmarks.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "strong empirical performance on benchmarks like TREC have made it a standard component in modern retrieval pipelines",
-     "context": "RRF is widely adopted in hybrid retrieval architectures that fuse results from dense vector search and sparse keyword retrieval (BM25) because it eliminates the calibration problem of merging incomparable similarity scores. The algorithm's simplicity, deterministic behavior, and strong empirical performance on benchmarks like TREC have made it a standard component in modern retrieval pipelines, including those powering retrieval-augmented generation (RAG) systems where combining lexical and semantic signals is critical for recall.",
-     "point": "RRF has shown strong empirical performance on benchmarks such as TREC."
+     "source_id": "bc04c74e-2038-48ab-9252-e5df532c357e",
+     "url": "https://www.emergentmind.com/topics/reciprocal-rank-fusion",
+     "title": "Reciprocal Rank Fusion Overview",
+     "quote": "On multimodal video benchmarks (Samuel et al., 26 Mar 2025), weighted RRF achieves up to +6.4% nDCG@10 versus single-modality baselines.",
+     "context": "- On multimodal video benchmarks (Samuel et al., 26 Mar 2025), weighted RRF achieves up to +6.4% nDCG@10 versus single-modality baselines.",
+     "point": "Weighted RRF yields up to a +6.4% nDCG@10 increase over single-modality baselines on video benchmarks."
     }
    ],
    "status": "supported",
-   "reason": "The quote indicates RRF has strong empirical performance on benchmarks like TREC and has become a standard component in modern pipelines.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "RRF exhibits rank insensitivity, where documents near the end of the ranked lists contribute little signal.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Rank Insensitivity: A document ranked 100th and 101st have nearly identical scores, meaning the tail of the list contributes almost no signal.",
-     "context": "- Rank Insensitivity: A document ranked 100th and 101st have nearly identical scores, meaning the tail of the list contributes almost no signal.",
-     "point": "RRF suffers from rank insensitivity in the tail of the ranked lists."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that documents at the end of the list contribute almost no signal due to having nearly identical scores.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "Duplicate dominance can cause documents appearing in many short lists to receive disproportionately high scores.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "3f7d131d-c852-45e3-bbea-ae20253fb248",
-     "url": "https://inferensys.com/glossary/answer-engine-architecture/latency-budgeting-for-retrieval/reciprocal-rank-fusion-rrf",
-     "title": "Reciprocal Rank Fusion (RRF) Definition | Inference Systems",
-     "quote": "Duplicate Dominance: A document appearing in many short lists (e.g., from sharded indices) can accumulate an artificially high score compared to a document in fewer, longer lists. Normalization by list length is sometimes applied as a mitigation.",
-     "context": "- Duplicate Dominance: A document appearing in many short lists (e.g., from sharded indices) can accumulate an artificially high score compared to a document in fewer, longer lists. Normalization by list length is sometimes applied as a mitigation.",
-     "point": "Duplicate dominance can inflate scores, which is sometimes mitigated by normalizing by list length."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly states that a document in many short lists can accumulate an artificially high score.",
-   "removed": false
-  },
-  {
-   "sub_question": 5,
-   "text": "RRF applies the same behavior to all queries without query‑specific adaptation.",
-   "evidence": [
-    {
-     "sub_question": 5,
-     "source_id": "6ab5da7b-6580-483e-92ae-b66c507e73c9",
-     "url": "https://www.cloudthat.com/resources/blog/reciprocal-rank-fusion-for-effective-ranking-aggregation",
-     "title": "Reciprocal Rank Fusion for Effective Ranking Aggregation",
-     "quote": "No query-specific adaptation: Same behavior across all queries",
-     "context": "- No query-specific adaptation: Same behavior across all queries",
-     "point": "RRF behaves the same way across all queries without adaptation."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly confirms the algorithm exhibits the same behavior across all queries without query-specific adaptation.",
+   "reason": "The quote directly confirms the specified performance improvement on multimodal video benchmarks.",
    "removed": false
   }
  ],
  "first_check": {
-  "supported": 16,
-  "partial": 2
+  "supported": 12,
+  "partial": 1
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 79.8,
- "tokens": 24419,
- "cost_usd": 0.01585
+ "seconds": 78.3,
+ "tokens": 21877,
+ "cost_usd": 0.014994
 }

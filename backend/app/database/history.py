@@ -76,9 +76,9 @@ class HistoryRepository:
             cited = {item.source_id for items in citations.values() for item in items}
             # Without the page text, which is large and not shown.
             sources = await session.execute(
-                select(Source.id, Source.url, Source.title, Source.type).where(
-                    Source.run_id == run_id, Source.id.in_(cited)
-                )
+                select(
+                    Source.id, Source.url, Source.title, Source.type, Source.authors, Source.year
+                ).where(Source.run_id == run_id, Source.id.in_(cited))
             )
             numbers = {item.id: item.position for item in questions}
             return RunDetail(

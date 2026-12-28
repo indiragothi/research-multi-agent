@@ -38,6 +38,8 @@ logger = logging.getLogger(__name__)
 TIME_LIMIT = "time limit"
 CALL_LIMIT = "LLM call limit"
 MIN_SOURCES = 2
+# How the extractor sees the type of a source
+KINDS = {"arxiv": "research paper", "wikipedia": "encyclopedia"}
 # Fits the evidence into one Groq request together with the prompt and the answer.
 MAX_EVIDENCE_CHARS = 11_000
 
@@ -78,8 +80,12 @@ class Nodes:
         await self.d.runs.set_status(state["run_id"], RunStatus.AWAITING_APPROVAL)
         # The graph stops here and is saved. It continues with the user's final list.
         approved: list[str] = interrupt({"sub_questions": [item.text for item in planned]})
-        queries = {item.text: item.search_query for item in planned}
-        final = [SubQuestion(text=text, search_query=queries.get(text, text)) for text in approved]
+        known = {item.text: item for item in planned}
+        # A question from the user has no search words, so it is searched as it is.
+        final = [
+            known.get(text) or SubQuestion(text=text, search_query=text, paper_query=text)
+            for text in approved
+        ]
         await self.d.runs.save_sub_questions(state["run_id"], approved)
         await self.d.runs.set_status(state["run_id"], RunStatus.RESEARCHING)
         return {"sub_questions": final, "round": 1, "started_at": self.d.clock()}
@@ -90,16 +96,19 @@ class Nodes:
         # A quarter of the embedding places is kept for the second round.
         places = self.s.max_chunks_per_report * 3 // 4 // len(items)
         return [
-            Send("research", self._task(state, number, item.search_query, places))
+            Send("research", self._task(state, number, item.search_query, item.paper_query, places))
             for number, item in enumerate(items, start=1)
         ]
 
-    def _task(self, state: State, number: int, query: str, places: int) -> ResearchTask:
+    def _task(
+        self, state: State, number: int, query: str, paper_query: str, places: int
+    ) -> ResearchTask:
         return ResearchTask(
             run_id=state["run_id"],
             number=number,
             sub_question=state["sub_questions"][number - 1].text,
             query=query,
+            paper_query=paper_query,
             round=state["round"],
             started_at=state["started_at"],
             max_chunks=places,
@@ -133,9 +142,11 @@ class Nodes:
             tell("research", message, question=task["number"], stage=stage)
 
         limit = self.s.max_sources_per_sub_question
-        say("search", "Searching the web, arXiv and Wikipedia")
+        say("search", "Searching the web, research papers and Wikipedia")
         # In the second round the first results are already known, so look further down.
-        found = await self.d.search.all(task["query"], limit if task["round"] > 1 else 2)
+        found = await self.d.search.all(
+            task["query"], task["paper_query"], limit if task["round"] > 1 else 2
+        )
         await self.d.retriever.collect(
             task["run_id"],
             task["sub_question"],
@@ -150,7 +161,7 @@ class Nodes:
             return [], Gap(enough=False)
         say("quote", f"Copying exact quotes from {count(len(passages), 'passage')}")
         listed = "\n\n".join(
-            f"[{number}] {passage.title}\n{passage.text}"
+            f"[{number}] {KINDS.get(passage.type, 'website')}: {passage.title}\n{passage.text}"
             for number, passage in enumerate(passages, start=1)
         )
         result = await self.d.llm.run(
@@ -181,7 +192,7 @@ class Nodes:
         for number in weak:
             query = state["gaps"][number].missing_query
             query = query or state["sub_questions"][number - 1].text
-            tasks.append(Send("research", self._task(next_round, number, query, places)))
+            tasks.append(Send("research", self._task(next_round, number, query, query, places)))
         return Command(goto=tasks, update={"round": next_round["round"]})
 
     async def write(self, state: State) -> State:
@@ -284,10 +295,10 @@ class Nodes:
 
 
 def mix_providers(results: list[SearchResult]) -> list[SearchResult]:
-    """Take turns between web, arXiv and Wikipedia instead of using one after the other."""
-    groups: dict[str, list[SearchResult]] = {}
+    """Take turns between papers, web and Wikipedia. Papers come first, as the best evidence."""
+    groups: dict[str, list[SearchResult]] = {"arxiv": [], "web": [], "wikipedia": []}
     for result in results:
-        groups.setdefault(result.type, []).append(result)
+        groups[result.type].append(result)
     return [item for item in chain(*zip_longest(*groups.values())) if item is not None]
 
 

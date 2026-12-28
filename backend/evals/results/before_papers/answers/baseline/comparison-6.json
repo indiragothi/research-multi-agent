@@ -1,0 +1,110 @@
+{
+ "question_id": "comparison-6",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Single‑agent systems have lower latency and lower infrastructure cost because they involve only one reasoning loop.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "74dc7a7c-6beb-4eba-8420-b347287ccf6d",
+     "url": "https://dev.to/aiaddict25709/single-agent-vs-multi-agent-systems-architecture-tradeoffs-361m",
+     "title": "Single-Agent vs Multi-Agent Systems: Architecture Tradeoffs - DEV Community",
+     "quote": "Single-agent → low latency, low infra",
+     "context": "Single-agent systems = monolithic LLM orchestration.  \nMulti-agent = distributed task execution with coordination layer.\n\nCore difference\n\nSingle-agent:  \ninput → prompt → output\n\nMulti-agent:  \ninput → router → agents → aggregator → output\n\nTradeoffs\n\nSingle-agent → low latency, low infra  \nMulti-agent → high flexibility, higher cost\n\nKey insight\n\nMost “multi-agent systems” fail because:\n- no orchestration layer\n- poor task decomposition",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi‑agent systems provide higher flexibility and can handle larger, more diverse tasks by decomposing work across specialized agents.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "433ab563-c983-43d6-bcd8-4ac5f4acbae5",
+     "url": "https://dev.to/aiaddict25709/single-agent-vs-multi-agent-systems-architecture-tradeoffs-361m",
+     "title": "Single-Agent vs Multi-Agent Systems: Architecture Tradeoffs - DEV Community",
+     "quote": "Multi-agent → high flexibility, higher cost",
+     "context": "Single-agent systems = monolithic LLM orchestration.  \nMulti-agent = distributed task execution with coordination layer.\n\nCore difference\n\nSingle-agent:  \ninput → prompt → output\n\nMulti-agent:  \ninput → router → agents → aggregator → output\n\nTradeoffs\n\nSingle-agent → low latency, low infra  \nMulti-agent → high flexibility, higher cost\n\nKey insight\n\nMost “multi-agent systems” fail because:\n- no orchestration layer\n- poor task decomposition",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi‑agent architectures incur higher token usage, often several times that of a single‑agent approach, due to routing, message passing, and context duplication.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "084a4b8f-3782-4495-a714-8fa8755e5a0a",
+     "url": "https://www.tecorb.com/single-agent-vs-multi-agent-systems",
+     "title": "Single Agent vs Multi-Agent Systems: Which to Use",
+     "quote": "Every additional agent adds coordination cost: routing, message passing, and the tokens spent describing context to each agent. A multi-agent system can consume several times the tokens of a single agent for the same task",
+     "context": "# Single Agent vs Multi-Agent Systems: The Quick Comparison\n| Dimension | Single-agent system | Multi-agent system |\n|---|---|---|\n| Best for | Focused, bounded tasks in one context window | Large, diverse tasks needing decomposition |\n| Latency | Lower — one reasoning loop | Higher — routing and message passing add hops |\n| Token cost | Lower baseline | Several times higher for the same task | [...] \n# Single Agent vs Multi-Agent Systems: The Core Trade-Offs\n## Orchestration overhead\nEvery additional agent adds coordination cost: routing, message passing, and the tokens spent describing context to each agent. A multi-agent system can consume several times the tokens of a single agent for the same task — Anthropic reported its own multi-agent research system used roughly 15 times more tokens than a standard chat interaction. If your task does not need decomposition, that overhead is pure waste. [...] \n# Frequently Asked Questions\n## What is the difference between a single-agent and a multi-agent system?\nA single-agent system uses one LLM with one tool set, one reasoning loop, and one context window to complete a task. A multi-agent system splits the work across several specialized agents that coordinate, usually through an orchestrator that delegates subtasks. The single agent trades capability ceiling for lower cost and latency; the multi-agent system trades simplicity for scale and fault isolation.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "When tasks are simple and bounded, a single‑agent system is preferable because it is cheaper and faster.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a877757b-bea6-4ffe-831d-0c43a03af392",
+     "url": "https://www.tecorb.com/single-agent-vs-multi-agent-systems",
+     "title": "Single Agent vs Multi-Agent Systems: Which to Use",
+     "quote": "Best for | Focused, bounded tasks in one context window",
+     "context": "# Single Agent vs Multi-Agent Systems: The Quick Comparison\n| Dimension | Single-agent system | Multi-agent system |\n|---|---|---|\n| Best for | Focused, bounded tasks in one context window | Large, diverse tasks needing decomposition |\n| Latency | Lower — one reasoning loop | Higher — routing and message passing add hops |\n| Token cost | Lower baseline | Several times higher for the same task | [...] \n# Single Agent vs Multi-Agent Systems: The Core Trade-Offs\n## Orchestration overhead\nEvery additional agent adds coordination cost: routing, message passing, and the tokens spent describing context to each agent. A multi-agent system can consume several times the tokens of a single agent for the same task — Anthropic reported its own multi-agent research system used roughly 15 times more tokens than a standard chat interaction. If your task does not need decomposition, that overhead is pure waste. [...] \n# Frequently Asked Questions\n## What is the difference between a single-agent and a multi-agent system?\nA single-agent system uses one LLM with one tool set, one reasoning loop, and one context window to complete a task. A multi-agent system splits the work across several specialized agents that coordinate, usually through an orchestrator that delegates subtasks. The single agent trades capability ceiling for lower cost and latency; the multi-agent system trades simplicity for scale and fault isolation.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi‑agent systems scale better for complex tasks that exceed a single context window, allowing parallel execution and specialization.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Scalability | Can scale by adding agents; parallel execution possible",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Debugging and tracing are more straightforward in single‑agent setups, while multi‑agent systems make debugging harder due to distributed traces and emergent behavior.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "32ec3015-c936-4246-bbfa-70ba4e0f535c",
+     "url": "https://thinking.inc/en/blue-ocean/comparisons/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI Systems (2026)",
+     "quote": "Debugging difficulty | Straightforward (single trace) | Hard (distributed traces, emergent behavior)",
+     "context": "# Single-Agent vs Multi-Agent Systems: When Does Adding Agents Actually Help?\n## Quick Comparison\n| Dimension | Single-Agent | Multi-Agent |\n|---|---|---|\n| Best for | Focused tasks, clear workflows | Complex tasks requiring specialization |\n| Complexity | Low | High (coordination overhead) |\n| Latency | Lower (no inter-agent communication) | Higher (agent handoffs add latency) |\n| Cost per task | Lower (fewer LLM calls) | 2-5x higher (multiple agents reasoning) |\n| Debugging difficulty | Straightforward (single trace) | Hard (distributed traces, emergent behavior) | [...] \n## Single-Agent Systems: Strengths and Limitations\n### What Single-Agent Systems Do Well\n- Lower latency and cost: One agent making one sequence of LLM calls is inherently faster and cheaper than multiple agents communicating. For a customer support agent resolving tickets, single-agent responses typically return in a few seconds, while multi-agent equivalents handling the same tickets take materially longer because of inter-agent communication. Anthropic’s guidance on building effective agents makes a similar point about favoring the simplest architecture that works. \\[Source: [...] \n## When to Use Single-Agent vs Multi-Agent\n### Use a single agent when:\n- Latency is critical: Customer-facing applications where response time matters — chatbots, copilots, real-time assistants — benefit from single-agent simplicity. Each additional agent adds 2-5 seconds of latency from inter-agent communication.\n- Your tea",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 3.6,
+ "tokens": 1904,
+ "cost_usd": 0.0007894400000000001
+}

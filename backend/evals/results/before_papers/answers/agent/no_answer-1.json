@@ -1,0 +1,11 @@
+{
+ "question_id": "no_answer-1",
+ "system": "agent",
+ "claims": [],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 80.1,
+ "tokens": 20577,
+ "cost_usd": 0.01171
+}

@@ -4,7 +4,7 @@ import operator
 import uuid
 from typing import Annotated, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.database.models import ClaimStatus
 
@@ -13,10 +13,22 @@ from app.database.models import ClaimStatus
 class SubQuestion(BaseModel):
     text: str = Field(description="A clear question")
     search_query: str = Field(description="2 to 5 important keywords for a search engine")
+    paper_query: str = Field(
+        description="2 to 4 technical terms that the title or abstract of a research paper on "
+        "this would contain"
+    )
 
 
 class Plan(BaseModel):
     sub_questions: list[SubQuestion]
+
+    @field_validator("sub_questions")
+    @classmethod
+    def not_only_one(cls, value: list[SubQuestion]) -> list[SubQuestion]:
+        """Small models sometimes stop after one. An invalid answer makes the runner ask again."""
+        if len(value) < 2:
+            raise ValueError("a plan needs at least two sub-questions")
+        return value
 
 
 class ExtractedQuote(BaseModel):
@@ -107,6 +119,7 @@ class ResearchTask(TypedDict):
     number: int
     sub_question: str
     query: str
+    paper_query: str
     round: int
     started_at: float
     max_chunks: int

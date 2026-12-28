@@ -40,7 +40,7 @@ All values are configuration (environment variables), not hard-coded.
 - Global daily report cap: 8, to be adjusted after measuring real reports.
 - Groq requests stay under 7,000 tokens, prompt and output together (free limit: 8,000 per minute).
 - Question length: 10 to 500 characters.
-- Sub-questions: 3 to 5. Sources per sub-question: up to 4.
+- Sub-questions: 3 to 5. Sources per sub-question: up to 5.
 - Embedded chunks: 60 per report, chosen by keyword match. The free tier allows 100 texts per
   minute and counts every text in a batch (measured 2026-12-26).
 - Search rounds: 2 at most. Claim rewrites: 1 per claim.
@@ -67,7 +67,7 @@ Screens: landing, sample report, signup/login, new research, progress, report, h
 - Database: Supabase Postgres with pgvector and full-text search.
 - Migrations: SQLAlchemy models and Alembic.
 - Auth: Supabase Auth (email and password).
-- Search: Tavily, arXiv, Wikipedia.
+- Search: Tavily (web), OpenAlex with arXiv as its fallback (papers), Wikipedia.
 - Embeddings: Gemini gemini-embedding-2 (1024 dimensions).
 - Planner: Groq gpt-oss-20b.
 - Evidence extraction: Gemini gemini-3.5-flash-lite.
@@ -124,7 +124,7 @@ states this.
 - `research_runs`: id, user_id (empty for script runs), question, status, is_sample, report, disagreements, thin_evidence,
   limits_hit, duration, tokens, estimated_cost, error, created_at, finished_at
 - `sub_questions`: id, run_id, text, position
-- `sources`: id, run_id, url, title, type, fetched_at, text
+- `sources`: id, run_id, url, title, type, authors, year, fetched_at, text
 - `chunks`: id, source_id, run_id, text, embedding, search_vector
 - `claims`: id, run_id, sub_question_id, text, status, reason, position, removed
 - `citations`: id, claim_id, source_id, quote, context (the surrounding paragraph)

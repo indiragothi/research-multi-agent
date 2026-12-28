@@ -1,4 +1,4 @@
-"""Search the web (Tavily), arXiv and Wikipedia."""
+"""Search the web (Tavily), research papers (OpenAlex, then arXiv) and Wikipedia."""
 
 import asyncio
 import hashlib
@@ -7,7 +7,7 @@ import logging
 import re
 import time
 from collections.abc import Awaitable, Callable
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from defusedxml import ElementTree
@@ -21,6 +21,11 @@ logger = logging.getLogger(__name__)
 
 HEADERS = {"User-Agent": "research-agent/0.1"}
 ATOM = "{http://www.w3.org/2005/Atom}"
+# OpenAlex knows most papers of all fields. This filter keeps those that arXiv has as free full text.
+OPENALEX_ARXIV_ONLY = "locations.source.id:S4306400194"
+ARXIV_ID = re.compile(r"//(?:www\.|export\.)?arxiv\.org/(?:abs|html|pdf)/(\d{4}\.\d{4,5})")
+# Without this, arXiv answers questions about AI with papers about physics and medicine.
+ARXIV_AREAS = "(cat:cs.* OR cat:stat.ML)"
 ARXIV_PAUSE_SECONDS = 3  # arXiv asks for at most one request every three seconds
 ARXIV_BREAK_SECONDS = 60  # after "too many requests"; the other providers go on meanwhile
 
@@ -41,7 +46,15 @@ class SearchResult(BaseModel):
     title: str
     url: str
     snippet: str
-    type: str
+    type: Literal["web", "arxiv", "wikipedia"]
+    authors: list[str] = []
+    year: int | None = None
+
+
+def paper_url(url: str) -> str | None:
+    """The same address for every form and version of an arXiv paper."""
+    found = ARXIV_ID.search(url)
+    return f"https://arxiv.org/abs/{found[1]}" if found else None
 
 
 class Search:
@@ -59,16 +72,14 @@ class Search:
         self._arxiv_lock = asyncio.Lock()
         self._arxiv_ready_at = 0.0
 
-    async def all(self, query: str, limit: int = 4) -> list[SearchResult]:
+    async def all(self, query: str, paper_query: str, limit: int = 4) -> list[SearchResult]:
         """Results from every configured provider. One failing provider does not stop the others."""
-        names = ["tavily", "arxiv"]
+        searches = {"tavily": self.tavily(query, limit), "papers": self.papers(paper_query, limit)}
         if self._settings.wikipedia_contact:
-            names.append("wikipedia")
-        answers = await asyncio.gather(
-            *(getattr(self, name)(query, limit) for name in names), return_exceptions=True
-        )
+            searches["wikipedia"] = self.wikipedia(query, limit)
+        answers = await asyncio.gather(*searches.values(), return_exceptions=True)
         results = []
-        for name, answer in zip(names, answers, strict=True):
+        for name, answer in zip(searches, answers, strict=True):
             if isinstance(answer, BaseException):
                 logger.warning("%s search failed: %s", name, describe(answer))
             else:
@@ -77,6 +88,15 @@ class Search:
 
     async def tavily(self, query: str, limit: int = 4) -> list[SearchResult]:
         return await self._cached("tavily", query, limit, self._tavily)
+
+    async def papers(self, query: str, limit: int = 4) -> list[SearchResult]:
+        """OpenAlex ranks papers better. arXiv's own search helps if it fails or finds nothing."""
+        try:
+            if found := await self._cached("openalex", query, limit, self._openalex):
+                return found
+        except httpx.HTTPError as error:
+            logger.warning("openalex search failed: %s", describe(error))
+        return await self.arxiv(query, limit)
 
     async def arxiv(self, query: str, limit: int = 4) -> list[SearchResult]:
         return await self._cached("arxiv", query, limit, self._arxiv)
@@ -109,18 +129,52 @@ class Search:
             json={"query": query, "max_results": limit},
         )
         response.raise_for_status()
-        return [
-            SearchResult(
-                title=item["title"],
-                url=item["url"],
-                snippet=html.unescape(item["content"]),
-                type="web",
+        results = []
+        for item in response.json()["results"]:
+            paper = paper_url(item["url"])
+            results.append(
+                SearchResult(
+                    title=item["title"],
+                    url=paper or item["url"],
+                    snippet=html.unescape(item["content"]),
+                    type="arxiv" if paper else "web",
+                )
             )
-            for item in response.json()["results"]
-        ]
+        return results
+
+    async def _openalex(self, query: str, limit: int) -> list[SearchResult]:
+        params = {
+            "search": " ".join(keywords(query)[:8]),
+            "filter": OPENALEX_ARXIV_ONLY,
+            "per-page": limit,
+            "select": "title,publication_year,authorships,locations,abstract_inverted_index",
+        }
+        if self._settings.openalex_api_key is not None:
+            params["api_key"] = self._settings.openalex_api_key.get_secret_value()
+        response = await self._client.get(
+            "https://api.openalex.org/works", headers=HEADERS, params=params
+        )
+        response.raise_for_status()
+        results = []
+        for work in response.json()["results"]:
+            links = (paper_url(place.get("landing_page_url") or "") for place in work["locations"])
+            url = next(filter(None, links), None)
+            if url is None or not work["title"]:
+                continue
+            results.append(
+                SearchResult(
+                    title=work["title"],
+                    url=url,
+                    snippet=abstract(work["abstract_inverted_index"] or {}),
+                    type="arxiv",
+                    authors=[person["author"]["display_name"] for person in work["authorships"]],
+                    year=work["publication_year"],
+                )
+            )
+        return results
 
     async def _arxiv(self, query: str, limit: int) -> list[SearchResult]:
-        terms = [f"all:{word}" for word in keywords(query)[:8]]
+        terms = [f"abs:{word}" for word in keywords(query)[:8]]
         # Papers that contain every word are the best match. Any word is the second choice.
         return await self._arxiv_query(" AND ".join(terms), limit) or await self._arxiv_query(
             " OR ".join(terms), limit
@@ -136,7 +190,7 @@ class Search:
                 "https://export.arxiv.org/api/query",
                 headers=HEADERS,
                 params={
-                    "search_query": search_query,
+                    "search_query": f"{ARXIV_AREAS} AND ({search_query})",
                     "max_results": limit,
                     "sortBy": "relevance",
                 },
@@ -151,8 +205,18 @@ class Search:
                 " ".join(entry.findtext(f"{ATOM}{tag}", "").split())
                 for tag in ("title", "id", "summary")
             )
-            url = url.replace("http://", "https://")
-            results.append(SearchResult(title=title, url=url, snippet=summary, type="arxiv"))
+            people = [person.findtext(f"{ATOM}name", "") for person in entry.iter(f"{ATOM}author")]
+            results.append(
+                SearchResult(
+                    title=title,
+                    # Papers from before 2007 have another kind of number.
+                    url=paper_url(url) or url.replace("http://", "https://"),
+                    snippet=summary,
+                    type="arxiv",
+                    authors=[name for name in people if name],
+                    year=int(entry.findtext(f"{ATOM}published", "")[:4] or 0) or None,
+                )
+            )
         return results
 
     async def _wikipedia(self, query: str, limit: int) -> list[SearchResult]:
@@ -185,3 +249,9 @@ class Search:
         )
         response.raise_for_status()
         return response.json()
+
+
+def abstract(positions: dict[str, list[int]]) -> str:
+    """OpenAlex stores an abstract as a list of its words with their places in the text."""
+    words = sorted((place, word) for word, places in positions.items() for place in places)
+    return " ".join(word for _, word in words)

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     google_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
     tavily_api_key: SecretStr | None = None
+    # Optional. Paper search works without a key, but with a small daily limit for each IP address.
+    openalex_api_key: SecretStr | None = None
     # A public address, such as the GitHub repo. Wikipedia search is off without it.
     wikipedia_contact: str | None = None
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
@@ -42,7 +44,7 @@ class Settings(BaseSettings):
     # Limits for one report
     min_sub_questions: int = 3
     max_sub_questions: int = 5
-    max_sources_per_sub_question: int = 4
+    max_sources_per_sub_question: int = 5
     max_quotes_per_search: int = 5
     max_chunks_per_report: int = 60
     max_search_rounds: int = 2

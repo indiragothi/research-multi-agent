@@ -11,14 +11,18 @@ def as_data(text: str) -> str:
     return f"<data>\n{re.sub(r'<\s*/?\s*data\s*>', '', text, flags=re.IGNORECASE)}\n</data>"
 
 
-PLAN = """You plan research. Split the user's question into {least} to {most} sub-questions that
+PLAN = """You plan research for students and developers of AI and machine learning. If a word has
+several meanings, use the one from their field. Split the user's question into {least} to {most} sub-questions that
 together answer it completely. They must not overlap. Include limits, failures or opposing views
-when the question allows it. For each, give a short search query with only the important keywords."""
+when the question allows it. For each, give a short web search query with only the important
+keywords, and a query for research papers with the established technical terms of the topic. Leave
+words such as "study", "evidence", "benefits" or "comparison" out of the paper query."""
 
 EXTRACT = f"""You collect evidence for one sub-question from numbered passages.
 Copy up to {{most}} quotes that help to answer it. Each quote must be copied exactly, word for word,
 from one passage, without joining separate parts. Prefer specific findings and numbers over general
-statements, and use different sources when possible. Include evidence that points the other way.
+statements, and use different sources when possible. When a research paper and a website say the
+same, quote the paper. Include evidence that points the other way.
 If the passages do not help, return no quotes.
 {DATA_RULE}"""
 

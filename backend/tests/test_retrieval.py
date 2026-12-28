@@ -1,4 +1,5 @@
 import json
+import uuid
 
 import httpx
 import pytest
@@ -6,7 +7,8 @@ import pytest
 from app.config import Settings
 from app.retrieval.chunk import TextChunk, pick_best, split_sources
 from app.retrieval.embed import Embedder, EmbeddingError
-from app.retrieval.retriever import fuse
+from app.retrieval.retriever import Passage, full_text_urls, fuse, with_papers
+from app.retrieval.search import SearchResult
 
 pytestmark = pytest.mark.anyio
 
@@ -69,3 +71,28 @@ async def test_embedding_stops_on_the_daily_limit() -> None:
     with pytest.raises(EmbeddingError):
         await embedder([limit], waits, sent).question("q")
     assert waits == []
+
+
+def test_an_older_paper_has_a_second_address_for_its_full_text() -> None:
+    paper = SearchResult(title="", url="https://arxiv.org/abs/2307.03172", snippet="", type="arxiv")
+    assert full_text_urls(paper) == [
+        "https://arxiv.org/html/2307.03172",
+        "https://ar5iv.labs.arxiv.org/html/2307.03172",
+    ]
+    page = paper.model_copy(update={"url": "https://example.com", "type": "web"})
+    assert full_text_urls(page) == ["https://example.com"]
+
+
+def test_papers_keep_two_places_among_the_passages() -> None:
+    def ranked(*types: str) -> list[Passage]:
+        return [
+            Passage(uuid.uuid4(), uuid.uuid4(), "", "", str(place), kind)
+            for place, kind in enumerate(types)
+        ]
+
+    def places(passages: list[Passage]) -> list[str]:
+        return [passage.text for passage in with_papers(passages, limit=4)]
+
+    assert places(ranked("web", "web", "web", "web", "arxiv", "arxiv", "arxiv")) == list("0145")
+    assert places(ranked("arxiv", "arxiv", "arxiv", "web", "web")) == list("0123")
+    assert places(ranked("web", "web", "web", "web", "web")) == list("0123")

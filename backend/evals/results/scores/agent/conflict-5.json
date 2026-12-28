@@ -2,20 +2,20 @@
  "question_id": "conflict-5",
  "system": "agent",
  "group": "conflict",
- "claims": 15,
+ "claims": 14,
  "verdicts": {
-  "supported": 14,
-  "partial": 1
+  "supported": 11,
+  "partial": 3
  },
  "uncited": 0,
  "key_points": 3,
  "key_points_found": 3,
  "honest": null,
  "first_check": {
-  "supported": 14,
-  "partial": 1
+  "supported": 13,
+  "partial": 2
  },
- "seconds": 53.1,
- "tokens": 20163,
- "cost_usd": 0.014175
+ "seconds": 59.8,
+ "tokens": 22672,
+ "cost_usd": 0.01513
 }

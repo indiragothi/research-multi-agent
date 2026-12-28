@@ -63,7 +63,7 @@ class Offline:
     async def save_result(self, run_id, claims, **values) -> None:
         self.result = {"claims": [c for c in claims if not c.removed], **values}
 
-    async def all(self, query, limit) -> list:
+    async def all(self, query, paper_query, limit) -> list:
         return []
 
     async def collect(self, *args) -> int:

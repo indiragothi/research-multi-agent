@@ -1,0 +1,118 @@
+{
+ "question_id": "factual-6",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Prompt injection is an application‑security problem where malicious input can cause an LLM to follow unintended instructions or leak data.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "17b919d0-4eef-4196-acb2-aad311b474ea",
+     "url": "https://www.itechguides.com/prompt-injection-explained-direct-and-indirect-attacks-real-risks-and-how-to-defend-ai-agents",
+     "title": "Prompt Injection Explained: Direct, Indirect Attacks and AI Agent Defense",
+     "quote": "Prompt injection is a genuine application-security problem, not just a trick involving the phrase “ignore previous instructions.”",
+     "context": "Prompt injection is a genuine application-security problem, not just a trick involving the phrase “ignore previous instructions.” A reliable defense does not come from one system prompt, delimiter, filter, or model. Developers need layered controls: least-privilege access, deterministic authorization outside the model, isolated untrusted content, constrained tools, runtime monitoring, human approval for consequential actions, logging, testing, and recovery.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "A reliable defense requires layered controls rather than a single prompt or filter.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "79989e9c-c91e-4509-9d62-81a29073bc39",
+     "url": "https://www.itechguides.com/prompt-injection-explained-direct-and-indirect-attacks-real-risks-and-how-to-defend-ai-agents",
+     "title": "Prompt Injection Explained: Direct, Indirect Attacks and AI Agent Defense",
+     "quote": "A reliable defense does not come from one system prompt, delimiter, filter, or model. Developers need layered controls: least-privilege access, deterministic authorization outside the model, isolated untrusted content, constrained tools, runtime monitoring, human approval for consequential actions, logging, testing, and recovery.",
+     "context": "Prompt injection is a genuine application-security problem, not just a trick involving the phrase “ignore previous instructions.” A reliable defense does not come from one system prompt, delimiter, filter, or model. Developers need layered controls: least-privilege access, deterministic authorization outside the model, isolated untrusted content, constrained tools, runtime monitoring, human approval for consequential actions, logging, testing, and recovery.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Least‑privilege design limits the impact of a successful injection by restricting the model’s access to tools and data.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "1a8e72b7-6325-452d-a622-20c94793d627",
+     "url": "https://www.truefoundry.com/glossary/prompt-injection",
+     "title": "What Is Prompt Injection? | TrueFoundry",
+     "quote": "Least privilege. Limit what tools and data the model can access, so a hijack can do little.",
+     "context": "# What Is Prompt Injection and How Does It Work?\n## Direct vs. indirect injection vs. jailbreak\n### How do you defend against prompt injection?\n- Least privilege. Limit what tools and data the model can access, so a hijack can do little.\n- Input and output guardrails. Scan for injection patterns and filter unsafe responses.\n- Separate trust levels. Treat retrieved and user content as untrusted, not as instructions.\n- Human approval. Require confirmation before high-impact actions a model might take.\n- Defense in depth. Combine multiple controls, since no single one fully prevents injection. [...] \n## Best practices for reducing prompt injection risk\n- Give the model the least access to tools and data that the task requires.\n- Treat all retrieved and user-supplied content as untrusted data, never as trusted instructions.\n- Add input and output guardrails to detect injection attempts and unsafe outputs.\n- Require human approval before any high-impact or irreversible action.\n- Test your application against known injection techniques, not just the happy path.\n- Enforce guardrails and access limits centrally at a gateway across all models. [...] \n## Frequently Asked Questions\n### How do you defend against prompt injection?\nWith layered defenses: give the model the least access to tools and data, treat external content as untrusted, add input and output guardrails, require human approval for high-impact actions, and test against known attacks. No single measure is enough on its own",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Treat all retrieved and user‑supplied content as untrusted and never as instructions.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Treat all retrieved and user-supplied content as untrusted, not as instructions.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Input and output guardrails—validation, sanitization, and filtering—detect injection patterns and block unsafe responses.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "2702878a-390b-4c2b-8e58-9d83f1853cca",
+     "url": "https://prompttrace.airedlab.com/blog/what-is-prompt-injection",
+     "title": "What Is Prompt Injection? Definition, Examples & How to Defend Against It",
+     "quote": "Input validation and sanitization: Filter or flag suspicious patterns in user input before they reach the model.",
+     "context": "# What Is Prompt Injection? Definition, Examples & How to Defend Against It\n## How to defend against prompt injection\n* Input validation and sanitization: Filter or flag suspicious patterns in user input before they reach the model.\n* Instruction hierarchy: Use model features that give system prompts higher priority than user messages (though this is not foolproof).\n* Least privilege: Limit the tools and data the LLM can access, so even a successful injection has limited impact. [...] \n* Output filtering: Validate model outputs before they reach the user or trigger actions.\n* Human-in-the-loop: Require human approval for high-risk actions like sending emails, making purchases, or modifying data.\n* Monitoring and logging: Record privacy-aware security telemetry and retain sensitive prompt content only when necessary and permitted.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Human‑in‑the‑loop approval should be required for high‑impact or irreversible actions.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "7062c2d3-d67a-49d5-a418-562a7ea4d003",
+     "url": "https://prompttrace.airedlab.com/blog/what-is-prompt-injection",
+     "title": "What Is Prompt Injection? Definition, Examples & How to Defend Against It",
+     "quote": "Human-in-the-loop: Require human approval for high-risk actions like sending emails, making purchases, or modifying data.",
+     "context": "# What Is Prompt Injection? Definition, Examples & How to Defend Against It\n## How to defend against prompt injection\n* Input validation and sanitization: Filter or flag suspicious patterns in user input before they reach the model.\n* Instruction hierarchy: Use model features that give system prompts higher priority than user messages (though this is not foolproof).\n* Least privilege: Limit the tools and data the LLM can access, so even a successful injection has limited impact. [...] \n* Output filtering: Validate model outputs before they reach the user or trigger actions.\n* Human-in-the-loop: Require human approval for high-risk actions like sending emails, making purchases, or modifying data.\n* Monitoring and logging: Record privacy-aware security telemetry and retain sensitive prompt content only when necessary and permitted.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Monitoring, logging, and testing against known injection techniques provide ongoing detection and recovery capabilities.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Monitoring and logging: Record privacy-aware security telemetry and retain sensitive prompt content only when necessary and permitted.",
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.2,
+ "tokens": 1684,
+ "cost_usd": 0.00074914
+}
