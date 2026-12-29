@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "questions": 10,
+    "claims": 43,
+    "citation_accuracy": 0.706,
+    "supported_of_all_claims": 0.558,
+    "verdicts": {
+      "supported": 24,
+      "partial": 9,
+      "not_supported": 1
+    },
+    "uncited_rate": 0.209,
+    "coverage": 0.773,
+    "honest_when_no_answer": "1 of 2",
+    "own_first_check_supported": null,
+    "median_seconds": 4.2,
+    "median_tokens": 1831.5,
+    "median_cost_usd": 0.00077
+  },
+  "agent": {
+    "questions": 10,
+    "claims": 113,
+    "citation_accuracy": 0.876,
+    "supported_of_all_claims": 0.876,
+    "verdicts": {
+      "partial": 14,
+      "supported": 99
+    },
+    "uncited_rate": 0.0,
+    "coverage": 0.955,
+    "honest_when_no_answer": "2 of 2",
+    "own_first_check_supported": 0.948,
+    "median_seconds": 60.75,
+    "median_tokens": 21141.5,
+    "median_cost_usd": 0.01404
+  },
+  "same_questions_only": {
+    "baseline": {
+      "questions": 10,
+      "claims": 43,
+      "citation_accuracy": 0.706,
+      "supported_of_all_claims": 0.558,
+      "verdicts": {
+        "supported": 24,
+        "partial": 9,
+        "not_supported": 1
+      },
+      "uncited_rate": 0.209,
+      "coverage": 0.773,
+      "honest_when_no_answer": "1 of 2",
+      "own_first_check_supported": null,
+      "median_seconds": 4.2,
+      "median_tokens": 1831.5,
+      "median_cost_usd": 0.00077
+    },
+    "agent": {
+      "questions": 10,
+      "claims": 113,
+      "citation_accuracy": 0.876,
+      "supported_of_all_claims": 0.876,
+      "verdicts": {
+        "partial": 14,
+        "supported": 99
+      },
+      "uncited_rate": 0.0,
+      "coverage": 0.955,
+      "honest_when_no_answer": "2 of 2",
+      "own_first_check_supported": 0.948,
+      "median_seconds": 60.75,
+      "median_tokens": 21141.5,
+      "median_cost_usd": 0.01404
+    }
+  }
+}

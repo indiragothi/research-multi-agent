@@ -1,0 +1,203 @@
+{
+ "question_id": "factual-2",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "LoRA reduces fine‑tuning cost by training only small low‑rank adapter matrices instead of the full model weights.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6dfb567e-3b4b-4349-be07-7e7d9bdaba99",
+     "url": "https://inferensys.com/glossary/context-engineering-and-prompt-architecture/instruction-tuning-methodologies/lora-low-rank-adaptation",
+     "title": "LoRA (Low-Rank Adaptation) - Definition & How It Works | Inference Systems",
+     "quote": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (ΔW) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices.",
+     "context": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (ΔW) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices. Instead of updating all parameters of the original model, LoRA injects these trainable adapter matrices (A and B) in parallel with the frozen pre-trained weights (W). During fine-tuning, only the low-rank matrices are optimized, and the adapted output for a layer becomes: h = Wx + BAx, where x is the input. This approach leverages the low-rank intrinsic dimensionality hypothesis, which suggests that weight updates during adaptation have a low \"intrinsic rank,\" allowing them to be represented ef",
+     "point": "LoRA approximates weight updates using a product of two smaller trainable low-rank matrices."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+     "url": "https://leanlm.ai/blog/lora-adapters",
+     "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+     "quote": "By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost.",
+     "context": "The cost reason to avoid fine-tuning LLMs used to be real: training a 70B parameter model required a rack of H100s and weeks of compute budget. LoRA changed that. By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost. It also opens a path to replacing expensive frontier API calls with a purpose-built model that costs 50–200× less per token at inference time.",
+     "point": "LoRA lowers costs by training a small set of adapter weights rather than the entire model."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that LoRA reduces fine-tuning cost by training adapter matrices instead of full model weights.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Because LoRA freezes the base model, no gradients or optimizer states are needed for most parameters.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+     "url": "https://leanlm.ai/blog/lora-adapters",
+     "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+     "quote": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients",
+     "context": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients:",
+     "point": "Freezing the base model eliminates the need for gradients and optimizer states on those parameters."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm that because the base model is frozen and receives no gradients, it requires no optimizer states or gradients.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The parameter reduction achieved by LoRA typically exceeds 99%, dramatically lowering memory and compute requirements.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "3e69b983-6254-4968-9d46-10e5950f796e",
+     "url": "https://inferensys.com/glossary/synthetic-data-generation/diffusion-models/lora-low-rank-adaptation",
+     "title": "LoRA (Low-Rank Adaptation) - AI Fine-Tuning Explained | Inference Systems",
+     "quote": "By updating only these injected matrices, LoRA drastically reduces the number of trainable parameters—often by over 99%—and memory footprint compared to full fine-tuning",
+     "context": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that adapts a large pretrained model by injecting trainable, low-rank decomposition matrices into its existing weight layers, leaving the original parameters frozen. This approach hinges on the hypothesis that weight updates during adaptation have a low intrinsic rank, allowing them to be represented by the product of two much smaller matrices. By updating only these injected matrices, LoRA drastically reduces the number of trainable parameters—often by over 99%—and memory footprint compared to full fine-tuning, while often matching or exceeding its performance.",
+     "point": "LoRA reduces trainable parameters by over 99% by only updating the injected low-rank matrices."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states the reduction is often over 99%, which supports the claim that the reduction typically exceeds 99%.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "LoRA approximates the weight update matrix by decomposing it into two smaller trainable low‑rank matrices.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6dfb567e-3b4b-4349-be07-7e7d9bdaba99",
+     "url": "https://inferensys.com/glossary/context-engineering-and-prompt-architecture/instruction-tuning-methodologies/lora-low-rank-adaptation",
+     "title": "LoRA (Low-Rank Adaptation) - Definition & How It Works | Inference Systems",
+     "quote": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (ΔW) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices.",
+     "context": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (ΔW) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices. Instead of updating all parameters of the original model, LoRA injects these trainable adapter matrices (A and B) in parallel with the frozen pre-trained weights (W). During fine-tuning, only the low-rank matrices are optimized, and the adapted output for a layer becomes: h = Wx + BAx, where x is the input. This approach leverages the low-rank intrinsic dimensionality hypothesis, which suggests that weight updates during adaptation have a low \"intrinsic rank,\" allowing them to be represented ef",
+     "point": "LoRA approximates weight updates using a product of two smaller trainable low-rank matrices."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that LoRA approximates the weight update matrix by decomposing it into two smaller, trainable low-rank matrices.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "By updating only the injected low‑rank matrices, LoRA drastically reduces the number of trainable parameters compared with full fine‑tuning.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "3e69b983-6254-4968-9d46-10e5950f796e",
+     "url": "https://inferensys.com/glossary/synthetic-data-generation/diffusion-models/lora-low-rank-adaptation",
+     "title": "LoRA (Low-Rank Adaptation) - AI Fine-Tuning Explained | Inference Systems",
+     "quote": "By updating only these injected matrices, LoRA drastically reduces the number of trainable parameters—often by over 99%—and memory footprint compared to full fine-tuning",
+     "context": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that adapts a large pretrained model by injecting trainable, low-rank decomposition matrices into its existing weight layers, leaving the original parameters frozen. This approach hinges on the hypothesis that weight updates during adaptation have a low intrinsic rank, allowing them to be represented by the product of two much smaller matrices. By updating only these injected matrices, LoRA drastically reduces the number of trainable parameters—often by over 99%—and memory footprint compared to full fine-tuning, while often matching or exceeding its performance.",
+     "point": "LoRA reduces trainable parameters by over 99% by only updating the injected low-rank matrices."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text confirms that updating only the injected matrices drastically reduces trainable parameters compared to full fine-tuning.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Training only a small set of adapter weights allows LoRA to fine‑tune at a fraction of the original cost.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+     "url": "https://leanlm.ai/blog/lora-adapters",
+     "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+     "quote": "By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost.",
+     "context": "The cost reason to avoid fine-tuning LLMs used to be real: training a 70B parameter model required a rack of H100s and weeks of compute budget. LoRA changed that. By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost. It also opens a path to replacing expensive frontier API calls with a purpose-built model that costs 50–200× less per token at inference time.",
+     "point": "LoRA lowers costs by training a small set of adapter weights rather than the entire model."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quoted text directly supports the claim that training only a small set of adapter weights enables fine-tuning at a fraction of the cost.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Freezing the entire base model eliminates the need for gradients and optimizer states for those parameters.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+     "url": "https://leanlm.ai/blog/lora-adapters",
+     "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+     "quote": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients",
+     "context": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients:",
+     "point": "Freezing the base model eliminates the need for gradients and optimizer states on those parameters."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that freezing the base model means no gradient updates are required, which in turn necessitates zero optimizer states and zero gradients.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Adapting multiple parts of a large model simultaneously with LoRA can lead to decreased performance.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "d12e71a2-ee49-481f-b0e5-95d4321b9beb",
+     "url": "https://awslabs.github.io/generative-ai-atlas/topics/2_0_technical_foundations_and_patterns/2_3_core_archtectural_concepts/2_3_4_fine-tuning/2_3_4-2_PEFT%28parameter%20efficient%20fine-tuning%29/2_3_4_2_1LoRA/lora.html",
+     "title": "LoRA - Generative AI Atlas",
+     "quote": "When LoRA adapts multiple parts of a large model at once, the model's performance can decrease.",
+     "context": "- Model Architecture Constraints: When LoRA adapts multiple parts of a large model at once, the model's performance can decrease. This is especially true for models with billions of parameters. Some model designs work better with LoRA than others. For example, models with many attention layers tend to work well with LoRA, while models with different architectural choices might show reduced performance when using LoRA adaptation.",
+     "point": "Adapting multiple parts of a large model simultaneously using LoRA can lead to decreased performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote uses the word 'can', which indicates that this is a possibility rather than a guaranteed outcome, making the claim supported.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Some model designs work better with LoRA than others, indicating architecture‑dependent applicability.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "d12e71a2-ee49-481f-b0e5-95d4321b9beb",
+     "url": "https://awslabs.github.io/generative-ai-atlas/topics/2_0_technical_foundations_and_patterns/2_3_core_archtectural_concepts/2_3_4_fine-tuning/2_3_4-2_PEFT%28parameter%20efficient%20fine-tuning%29/2_3_4_2_1LoRA/lora.html",
+     "title": "LoRA - Generative AI Atlas",
+     "quote": "Some model designs work better with LoRA than others.",
+     "context": "- Model Architecture Constraints: When LoRA adapts multiple parts of a large model at once, the model's performance can decrease. This is especially true for models with billions of parameters. Some model designs work better with LoRA than others. For example, models with many attention layers tend to work well with LoRA, while models with different architectural choices might show reduced performance when using LoRA adaptation.",
+     "point": "LoRA's effectiveness varies depending on the specific model architecture."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that some designs perform better with LoRA, supporting the concept of architecture-dependent applicability.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Benchmark testing shows the performance difference between full fine‑tuning and LoRA is typically minimal, often within a few percentage points.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "d12e71a2-ee49-481f-b0e5-95d4321b9beb",
+     "url": "https://awslabs.github.io/generative-ai-atlas/topics/2_0_technical_foundations_and_patterns/2_3_core_archtectural_concepts/2_3_4_fine-tuning/2_3_4-2_PEFT%28parameter%20efficient%20fine-tuning%29/2_3_4_2_1LoRA/lora.html",
+     "title": "LoRA - Generative AI Atlas",
+     "quote": "Benchmark testing demonstrates that the performance difference between full fine-tuning and LoRA typically remains minimal, often within a few percentage points.",
+     "context": "When compared to full fine-tuning, LoRA shows comparable performance across various tasks. Benchmark testing demonstrates that the performance difference between full fine-tuning and LoRA typically remains minimal, often within a few percentage points. This slight performance trade-off balances against substantial computational savings.",
+     "point": "The performance trade-off of LoRA compared to full fine-tuning is minimal and typically within a few percentage points."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim regarding the minimal performance difference observed in benchmark testing.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 10
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 41.2,
+ "tokens": 14871,
+ "cost_usd": 0.010838
+}

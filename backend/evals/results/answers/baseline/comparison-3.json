@@ -1,0 +1,156 @@
+{
+ "question_id": "comparison-3",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "CrewAI models agents as role‑based entities with a role, goal, and backstory that are organized into a crew and run tasks sequentially or hierarchically.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d244a2cb-1efa-48cf-88a5-c8a58988890e",
+     "url": "https://tinyagents.dev/vs/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph — Agent Framework Comparison — A Tour of Agents",
+     "quote": "CrewAI thinks in people: an `Agent` carries a `role`, `goal`, and `backstory`, and a `Crew` runs a list of `Task` objects sequentially or hierarchically.",
+     "context": "# CrewAI vs LangGraph: Which Agent Framework to Use?\n## CrewAI vs LangGraph, head to head\nCrewAI thinks in people: an `Agent` carries a `role`, `goal`, and `backstory`, and a `Crew` runs a list of `Task` objects sequentially or hierarchically. LangGraph thinks in graphs: a `StateGraph` of node functions wired by edges, with a typed `State` channel and reducers like `Annotated[list, add_messages]` controlling how updates merge. CrewAI hides the agent loop inside `Agent` execution; LangGraph forces you to draw it as `add_conditional_edges` from a node back to itself until `END`.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LangGraph models workflows as explicit state graphs where nodes are functions, edges control flow, and a typed shared state is passed between nodes.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "1306846c-0702-4ac0-8393-b049a6d5df53",
+     "url": "https://tinyagents.dev/vs/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph — Agent Framework Comparison — A Tour of Agents",
+     "quote": "LangGraph thinks in graphs: a `StateGraph` of node functions wired by edges, with a typed `State` channel and reducers like `Annotated[list, add_messages]` controlling how updates merge.",
+     "context": "# CrewAI vs LangGraph: Which Agent Framework to Use?\n## CrewAI vs LangGraph, head to head\nCrewAI thinks in people: an `Agent` carries a `role`, `goal`, and `backstory`, and a `Crew` runs a list of `Task` objects sequentially or hierarchically. LangGraph thinks in graphs: a `StateGraph` of node functions wired by edges, with a typed `State` channel and reducers like `Annotated[list, add_messages]` controlling how updates merge. CrewAI hides the agent loop inside `Agent` execution; LangGraph forces you to draw it as `add_conditional_edges` from a node back to itself until `END`.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "CrewAI hides the agent loop inside the Agent execution, making it faster to get a prototype running.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "39228120-9828-4a1b-82be-f5571adea4c0",
+     "url": "https://tinyagents.dev/vs/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph — Agent Framework Comparison — A Tour of Agents",
+     "quote": "CrewAI hides the agent loop inside `Agent` execution; LangGraph forces you to draw it as `add_conditional_edges` from a node back to itself until `END`.",
+     "context": "# CrewAI vs LangGraph: Which Agent Framework to Use?\n## CrewAI vs LangGraph, head to head\nCrewAI thinks in people: an `Agent` carries a `role`, `goal`, and `backstory`, and a `Crew` runs a list of `Task` objects sequentially or hierarchically. LangGraph thinks in graphs: a `StateGraph` of node functions wired by edges, with a typed `State` channel and reducers like `Annotated[list, add_messages]` controlling how updates merge. CrewAI hides the agent loop inside `Agent` execution; LangGraph forces you to draw it as `add_conditional_edges` from a node back to itself until `END`.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LangGraph provides deterministic control over every workflow transition, including loops, branches, and checkpointing.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a56afa60-53d2-46c4-afea-506d857e1d62",
+     "url": "https://www.layer3labs.io/comparisons/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: Role-Based Crews vs State Graphs",
+     "quote": "LangGraph wins when you need strict, deterministic control over every workflow transition.",
+     "context": "# CrewAI vs LangGraph\nCrewAI wins when you want role-based agent teams up and running in an afternoon, while LangGraph wins when you need strict, deterministic control over every workflow transition. CrewAI assigns roles, goals, and tasks to agents and manages handoffs automatically, whereas LangGraph models workflows as explicit nodes, edges, and shared state. Both core Python frameworks are free and open source, with optional managed free tiers on CrewAI AMP and LangGraph Platform. [...] CrewAI organizes work around roles. You define a researcher, a writer, and a reviewer, give each one a goal, and CrewAI handles how they hand off tasks to each other.\n\nLangGraph organizes work around a graph. You define nodes, edges, and shared state, and you control exactly which path the agent takes at every step.\n\nBoth frameworks are open source and free to run yourself. The difference is how much structure you want to write versus how much you want the framework to assume for you. [...] \n## How Do CrewAI and LangGraph Handle the Same Task?\nThe LangGraph version takes more setup, usually 60-100 lines including state typing, but it is the only one of the two that natively supports the reviewer sending work back for a second pass.\n- CrewAI: 3 agents, sequential process, ~20-30 lines, no native retry loop\n- LangGraph: 3 nodes, shared state, conditional edge, ~60-100 lines, native retry loop\n- CrewAI wins on time-to-first-working-version\n- LangGraph wins when the workflow needs to loop, bran",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "CrewAI is optimized for speed to a working prototype and role‑based team collaboration.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "fb3a368b-dd5e-4404-b0b4-aca4f39d1466",
+     "url": "https://www.scaler.com/topics/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph | Role-Play Teams vs State Machines, Two Philosophies of Agents",
+     "quote": "CrewAI gets you to a working prototype faster. LangGraph gives you deterministic control, checkpointing, and runs you can actually resume.",
+     "context": "# CrewAI vs LangGraph: Key Differences Explained\n## CrewAI vs LangGraph: The Short Answer\nCrewAI models an agent system as a crew: you define agents by role, goal and backstory, hand them tasks, and let them collaborate. LangGraph models it as a state machine: you define nodes, edges and one shared state object, and control flow is explicit, nothing happens that you didn't draw. CrewAI gets you to a working prototype faster. LangGraph gives you deterministic control, checkpointing, and runs you can actually resume. [...] \n| CrewAI | LangGraph |  |\n|---|---|---|\n| Question it answers | Who does what, and in what order? | What state are we in, and what happens next? |\n| Core abstraction | A crew of role-playing agents | A graph of nodes and edges over shared state |\n| Optimised for | Speed to a working prototype | Deterministic, auditable control flow |\n| Typical first win | A running multi-agent demo in an afternoon | A workflow that survives a restart |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LangGraph makes state a first‑class citizen, with an explicit, typed shared state object that scales better for complex data flow.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a6f44964-073b-4b93-bc2e-c72fc36a1a92",
+     "url": "https://levelop.dev/blog/crewai-vs-langgraph-2026-multi-agent-framework",
+     "title": "CrewAI vs LangGraph 2026: Which to Use? | Levelop",
+     "quote": "LangGraph makes state a first-class citizen. The shared state object is explicit, typed, and passed through every node, which makes complex data flow easy to reason about and debug.",
+     "context": "# CrewAI vs LangGraph 2026: Which Should You Use?\n## CrewAI vs LangGraph at a glance\nBefore we go deep, here is the short version. CrewAI is opinionated and fast to start. You describe agents by role, goal, and backstory, hand them tasks, and let a crew run them in sequence or through a manager agent. LangGraph is unopinionated and explicit. You define a graph of nodes and edges, carry a shared state object between them, and decide exactly when the workflow loops, branches, or stops.\n\nThat difference in abstraction level is the whole story. [...] \n## CrewAI vs LangGraph: the key differences\n### State management and memory\nLangGraph makes state a first-class citizen. The shared state object is explicit, typed, and passed through every node, which makes complex data flow easy to reason about and debug. CrewAI manages context and memory more implicitly, passing task outputs along and offering built-in short-term and long-term memory options. For simple pipelines this is convenient. For workflows where many agents read and write overlapping data, LangGraph's explicit state tends to scale better. [...] \n### Learning curve and developer experience\nCrewAI wins on time-to-first-agent. A developer new to agents can ship something useful in an afternoon because the concepts map to intuition. LangGraph has a steeper curve because you must understand graphs, state schemas, and edges before anything runs. The payoff is that once the mental model clicks, LangGraph scales to complexity with",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "CrewAI is opinionated and fast to start, requiring less code to set up a multi‑agent demo.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "0e6c5fa8-8213-4460-81af-0d8d1cdcac13",
+     "url": "https://levelop.dev/blog/crewai-vs-langgraph-2026-multi-agent-framework",
+     "title": "CrewAI vs LangGraph 2026: Which to Use? | Levelop",
+     "quote": "CrewAI is opinionated and fast to start. You describe agents by role, goal, and backstory, hand them tasks, and let a crew run them in sequence or through a manager agent.",
+     "context": "# CrewAI vs LangGraph 2026: Which Should You Use?\n## CrewAI vs LangGraph at a glance\nBefore we go deep, here is the short version. CrewAI is opinionated and fast to start. You describe agents by role, goal, and backstory, hand them tasks, and let a crew run them in sequence or through a manager agent. LangGraph is unopinionated and explicit. You define a graph of nodes and edges, carry a shared state object between them, and decide exactly when the workflow loops, branches, or stops.\n\nThat difference in abstraction level is the whole story. [...] \n## CrewAI vs LangGraph: the key differences\n### State management and memory\nLangGraph makes state a first-class citizen. The shared state object is explicit, typed, and passed through every node, which makes complex data flow easy to reason about and debug. CrewAI manages context and memory more implicitly, passing task outputs along and offering built-in short-term and long-term memory options. For simple pipelines this is convenient. For workflows where many agents read and write overlapping data, LangGraph's explicit state tends to scale better. [...] \n### Learning curve and developer experience\nCrewAI wins on time-to-first-agent. A developer new to agents can ship something useful in an afternoon because the concepts map to intuition. LangGraph has a steeper curve because you must understand graphs, state schemas, and edges before anything runs. The payoff is that once the mental model clicks, LangGraph scales to complexity with",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LangGraph requires more setup (typically 60‑100 lines) but natively supports features like retry loops and state‑driven branching.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "4ec9e0da-233f-4694-b1fa-047b4ce8a727",
+     "url": "https://www.layer3labs.io/comparisons/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: Role-Based Crews vs State Graphs",
+     "quote": "The LangGraph version takes more setup, usually 60-100 lines including state typing, but it is the only one of the two that natively supports the reviewer sending work back for a second pass.",
+     "context": "# CrewAI vs LangGraph\nCrewAI wins when you want role-based agent teams up and running in an afternoon, while LangGraph wins when you need strict, deterministic control over every workflow transition. CrewAI assigns roles, goals, and tasks to agents and manages handoffs automatically, whereas LangGraph models workflows as explicit nodes, edges, and shared state. Both core Python frameworks are free and open source, with optional managed free tiers on CrewAI AMP and LangGraph Platform. [...] CrewAI organizes work around roles. You define a researcher, a writer, and a reviewer, give each one a goal, and CrewAI handles how they hand off tasks to each other.\n\nLangGraph organizes work around a graph. You define nodes, edges, and shared state, and you control exactly which path the agent takes at every step.\n\nBoth frameworks are open source and free to run yourself. The difference is how much structure you want to write versus how much you want the framework to assume for you. [...] \n## How Do CrewAI and LangGraph Handle the Same Task?\nThe LangGraph version takes more setup, usually 60-100 lines including state typing, but it is the only one of the two that natively supports the reviewer sending work back for a second pass.\n- CrewAI: 3 agents, sequential process, ~20-30 lines, no native retry loop\n- LangGraph: 3 nodes, shared state, conditional edge, ~60-100 lines, native retry loop\n- CrewAI wins on time-to-first-working-version\n- LangGraph wins when the workflow needs to loop, bran",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.7,
+ "tokens": 2199,
+ "cost_usd": 0.00098483
+}

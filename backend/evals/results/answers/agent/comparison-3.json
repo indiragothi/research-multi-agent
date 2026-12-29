@@ -1,0 +1,293 @@
+{
+ "question_id": "comparison-3",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "LangGraph builds agents using directed graph workflows with nodes, edges, and explicit state schemas.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "LangGraph is built around directed graphs. You define a state schema (a Python TypedDict), then add nodes (functions that read and update state) and edges (connections between nodes, which can be conditional).",
+     "context": "LangGraph is built around directed graphs. You define a state schema (a Python TypedDict), then add nodes (functions that read and update state) and edges (connections between nodes, which can be conditional). The graph compiles into a runnable that executes step by step.",
+     "point": "LangGraph organizes multi-step agent architecture around directed graphs with nodes, edges, and explicit state schemas."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that LangGraph uses directed graphs, state schemas, nodes, and edges.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "CrewAI builds agents as teams where each agent has a role, goal, and backstory and tasks are assigned within a crew.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "CrewAI treats multi-agent systems like teams. An Agent has a role, goal, and backstory. A Task has a description, expected output, and an assigned agent. A Crew groups agents and tasks together and runs them in sequence, in parallel, or with a manager agent that delegates work.",
+     "context": "CrewAI treats multi-agent systems like teams. An Agent has a role, goal, and backstory. A Task has a description, expected output, and an assigned agent. A Crew groups agents and tasks together and runs them in sequence, in parallel, or with a manager agent that delegates work.",
+     "point": "CrewAI structures multi-agent systems around teams with roles, tasks, and crews."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists the attributes of agents and the structure of crews as described.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LangGraph inherits over 300 pre‑built tool integrations from LangChain, while CrewAI defines tools natively with auto‑binding.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+     "context": "Tools are bound to LLMs via llm.bind_tools(tools), and a dedicated ToolNode executes the tool calls. This separation lets you handle tool execution as a distinct step in the graph with its own error handling, logging, and retry logic. LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+     "point": "LangGraph leverages LangChain's extensive pre-built tool library."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "eb7dd360-b38d-496c-93e9-b4745997ce0d",
+     "url": "https://theneuralbase.com/compare/langgraph-vs-crewai",
+     "title": "LangGraph vs CrewAI — Agent Orchestration Framework",
+     "quote": "Tool Integration | LangChain tools (any callable) | Native tool definition + auto-binding | CrewAI |",
+     "context": "| Tool Integration | LangChain tools (any callable) | Native tool definition + auto-binding | CrewAI |",
+     "point": "CrewAI uses native tool definition and auto-binding while LangGraph uses LangChain tools."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly supports the claim regarding LangGraph's integration count and the native tool definition for CrewAI.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "LangGraph organizes multi‑step agents around directed graphs with nodes that read and update a typed state schema.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "LangGraph is built around directed graphs. You define a state schema (a Python TypedDict), then add nodes (functions that read and update state) and edges (connections between nodes, which can be conditional).",
+     "context": "LangGraph is built around directed graphs. You define a state schema (a Python TypedDict), then add nodes (functions that read and update state) and edges (connections between nodes, which can be conditional). The graph compiles into a runnable that executes step by step.",
+     "point": "LangGraph organizes multi-step agent architecture around directed graphs with nodes, edges, and explicit state schemas."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that LangGraph uses a state schema and nodes to build directed graphs for agents.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "CrewAI organizes multi‑step agents around crews that group agents and tasks and can run them sequentially, in parallel, or via a manager agent.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "CrewAI treats multi-agent systems like teams. An Agent has a role, goal, and backstory. A Task has a description, expected output, and an assigned agent. A Crew groups agents and tasks together and runs them in sequence, in parallel, or with a manager agent that delegates work.",
+     "context": "CrewAI treats multi-agent systems like teams. An Agent has a role, goal, and backstory. A Task has a description, expected output, and an assigned agent. A Crew groups agents and tasks together and runs them in sequence, in parallel, or with a manager agent that delegates work.",
+     "point": "CrewAI structures multi-agent systems around teams with roles, tasks, and crews."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote details that CrewAI uses crews to group agents and tasks and specifies the execution methods described.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LangGraph's graph architecture improves the efficiency of information transmission.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "b8a118e0-2e95-4bb3-8c38-7db6d21a7d60",
+     "url": "https://arxiv.org/abs/2411.18241",
+     "title": "Exploration of LLM Multi-Agent Application Implementation Based on LangGraph+CrewAI",
+     "quote": "LangGraph improves the efficiency of information transmission through graph architecture, while CrewAI enhances team collaboration capabilities and system performance through intelligent task allocation and resource management.",
+     "context": "With the rapid development of large model technology, the application of agent technology in various fields is becoming increasingly widespread, profoundly changing people’s work and lifestyles. In complex and dynamic systems, multi-agents achieve complex tasks that are difficult for a single agent to complete through division of labor and collaboration among agents. This paper discusses the integrated application of LangGraph and CrewAI. LangGraph improves the efficiency of information transmission through graph architecture, while CrewAI enhances team collaboration capabilities and system performance through intelligent task allocation and resource management. The main research contents of this paper are: (1) designing the architecture of agents based on LangGraph for precise control; (2) enhancing the capabilities of agents based on CrewAI to complete a variety of tasks. This study aims to delve into the application of LangGraph and CrewAI in multi-agent systems, providing new perspectives for the future development of agent technology, and promoting technological progress and application innovation in the field of large model intelligent agents.",
+     "point": "LangGraph utilizes a graph architecture for efficient information flow, whereas CrewAI focuses on intelligent task allocation and resource management to boost team collaboration and system performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that LangGraph improves the efficiency of information transmission through graph architecture.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "CrewAI's intelligent task allocation and resource management enhance team collaboration and system performance.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "b8a118e0-2e95-4bb3-8c38-7db6d21a7d60",
+     "url": "https://arxiv.org/abs/2411.18241",
+     "title": "Exploration of LLM Multi-Agent Application Implementation Based on LangGraph+CrewAI",
+     "quote": "LangGraph improves the efficiency of information transmission through graph architecture, while CrewAI enhances team collaboration capabilities and system performance through intelligent task allocation and resource management.",
+     "context": "With the rapid development of large model technology, the application of agent technology in various fields is becoming increasingly widespread, profoundly changing people’s work and lifestyles. In complex and dynamic systems, multi-agents achieve complex tasks that are difficult for a single agent to complete through division of labor and collaboration among agents. This paper discusses the integrated application of LangGraph and CrewAI. LangGraph improves the efficiency of information transmission through graph architecture, while CrewAI enhances team collaboration capabilities and system performance through intelligent task allocation and resource management. The main research contents of this paper are: (1) designing the architecture of agents based on LangGraph for precise control; (2) enhancing the capabilities of agents based on CrewAI to complete a variety of tasks. This study aims to delve into the application of LangGraph and CrewAI in multi-agent systems, providing new perspectives for the future development of agent technology, and promoting technological progress and application innovation in the field of large model intelligent agents.",
+     "point": "LangGraph utilizes a graph architecture for efficient information flow, whereas CrewAI focuses on intelligent task allocation and resource management to boost team collaboration and system performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that CrewAI enhances team collaboration and system performance through intelligent task allocation and resource management.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LangGraph's explicit state makes resumable workflows easier to implement.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "eb7dd360-b38d-496c-93e9-b4745997ce0d",
+     "url": "https://theneuralbase.com/compare/langgraph-vs-crewai",
+     "title": "LangGraph vs CrewAI — Agent Orchestration Framework",
+     "quote": "LangGraph's explicit state makes resumable workflows easier to implement",
+     "context": "LangGraph's explicit state makes resumable workflows easier to implement",
+     "point": "LangGraph handles execution state explicitly to facilitate resumable workflows."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote is identical to the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "CrewAI's memory patterns reduce token waste by about 15‑20% in multi‑turn scenarios.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "eb7dd360-b38d-496c-93e9-b4745997ce0d",
+     "url": "https://theneuralbase.com/compare/langgraph-vs-crewai",
+     "title": "LangGraph vs CrewAI — Agent Orchestration Framework",
+     "quote": "CrewAI's memory patterns reduce token waste by ~15-20% in multi-turn scenarios",
+     "context": "CrewAI's memory patterns reduce token waste by ~15-20% in multi-turn scenarios",
+     "point": "CrewAI's built-in memory management helps reduce token consumption during multi-turn agent interactions."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote is identical to the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "LangGraph binds tools to LLMs via llm.bind_tools and executes them with a dedicated ToolNode.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "Tools are bound to LLMs via llm.bind_tools(tools), and a dedicated ToolNode executes the tool calls.",
+     "context": "Tools are bound to LLMs via llm.bind_tools(tools), and a dedicated ToolNode executes the tool calls. This separation lets you handle tool execution as a distinct step in the graph with its own error handling, logging, and retry logic. LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+     "point": "LangGraph binds tools to LLMs and utilizes a dedicated ToolNode for execution."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that tools are bound via llm.bind_tools and executed by a dedicated ToolNode.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "LangGraph leverages LangChain's library of over 300 pre‑built tool integrations.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "11b389fa-7859-4dd2-ba30-3fd32fb87416",
+     "url": "https://www.crewship.dev/learn/crewai-vs-langgraph",
+     "title": "CrewAI vs LangGraph: A Technical Comparison | Crewship",
+     "quote": "LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+     "context": "Tools are bound to LLMs via llm.bind_tools(tools), and a dedicated ToolNode executes the tool calls. This separation lets you handle tool execution as a distinct step in the graph with its own error handling, logging, and retry logic. LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+     "point": "LangGraph leverages LangChain's extensive pre-built tool library."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote states that LangGraph inherits LangChain's library of 300+ pre-built tool integrations.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "CrewAI uses native tool definitions with automatic binding.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "eb7dd360-b38d-496c-93e9-b4745997ce0d",
+     "url": "https://theneuralbase.com/compare/langgraph-vs-crewai",
+     "title": "LangGraph vs CrewAI — Agent Orchestration Framework",
+     "quote": "Tool Integration | LangChain tools (any callable) | Native tool definition + auto-binding | CrewAI |",
+     "context": "| Tool Integration | LangChain tools (any callable) | Native tool definition + auto-binding | CrewAI |",
+     "point": "CrewAI uses native tool definition and auto-binding while LangGraph uses LangChain tools."
+    }
+   ],
+   "status": "supported",
+   "reason": "The table data confirms that CrewAI uses native tool definition and auto-binding.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "CrewAI can be rigid when predefined workflows do not match the actual problem or produce unexpected output.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "fc365564-0b9d-4cac-8c9d-25f24d47e1cb",
+     "url": "https://aidailynews.org/article/multi-agent-orchestration-patterns",
+     "title": "Multi-Agent Orchestration: CrewAI, AutoGen, and LangGraph Compared | AI Daily News",
+     "quote": "CrewAI's specific failure mode is rigidity. When the predefined workflow does not match the actual problem — because the problem turned out to be different than expected, or because an agent produces unexpected output — the framework does not adapt gracefully.",
+     "context": "CrewAI's specific failure mode is rigidity. When the predefined workflow does not match the actual problem — because the problem turned out to be different than expected, or because an agent produces unexpected output — the framework does not adapt gracefully. You end up with cascading failures as downstream agents receive malformed input.",
+     "point": "CrewAI fails to adapt gracefully when predefined workflows do not match real-world problems or unexpected outputs occur."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that CrewAI is rigid when workflows do not match the problem or output is unexpected.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "LangGraph can become over‑engineered, resulting in complex graphs that are hard to test, debug, or modify.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "fc365564-0b9d-4cac-8c9d-25f24d47e1cb",
+     "url": "https://aidailynews.org/article/multi-agent-orchestration-patterns",
+     "title": "Multi-Agent Orchestration: CrewAI, AutoGen, and LangGraph Compared | AI Daily News",
+     "quote": "LangGraph's specific failure mode is over-engineering. Because it gives you full control over the state machine, teams tend to build complex graphs with many conditional branches. These become hard to test, hard to debug, and hard to modify.",
+     "context": "LangGraph's specific failure mode is over-engineering. Because it gives you full control over the state machine, teams tend to build complex graphs with many conditional branches. These become hard to test, hard to debug, and hard to modify. The discipline required is to keep graphs simple and let the LLM nodes handle complexity, not the graph structure.",
+     "point": "LangGraph leads to over-engineering due to its state machine control, resulting in complex graphs that are difficult to test and debug."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that LangGraph is prone to over-engineering which makes graphs hard to test, debug, and modify.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "All three frameworks, including LangGraph and CrewAI, can suffer from agent chatter explosion, generating excessive intermediate text.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "fc365564-0b9d-4cac-8c9d-25f24d47e1cb",
+     "url": "https://aidailynews.org/article/multi-agent-orchestration-patterns",
+     "title": "Multi-Agent Orchestration: CrewAI, AutoGen, and LangGraph Compared | AI Daily News",
+     "quote": "All three frameworks share a common failure mode: agent chatter explosion. When agents can communicate freely, they tend to generate enormous volumes of intermediate text — agents summarising their work, requesting clarification, acknowledging instructions.",
+     "context": "All three frameworks share a common failure mode: agent chatter explosion. When agents can communicate freely, they tend to generate enormous volumes of intermediate text — agents summarising their work, requesting clarification, acknowledging instructions. This burns tokens without producing value. The mitigation is aggressive communication constraints: limit the number of turns, require structured output formats, and set explicit stop conditions.",
+     "point": "All three frameworks share a common chatter explosion failure mode where free communication generates excessive intermediate text and burns tokens."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that all three frameworks, explicitly mentioning LangGraph and CrewAI, can experience agent chatter explosion.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 15
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 56.5,
+ "tokens": 22334,
+ "cost_usd": 0.014794
+}

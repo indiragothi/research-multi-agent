@@ -1,0 +1,110 @@
+{
+ "question_id": "factual-7",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "A small draft model quickly predicts multiple future tokens, which the larger target model then verifies in parallel, reducing the number of sequential steps the large model must execute.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "4a18a8ea-9beb-47d7-b0e7-ed72a8da051a",
+     "url": "https://www.linkedin.com/posts/daniyal-khan-1389081a5_speculative-decoding-accelerating-llm-inference-activity-7372313068833312769-gdIZ",
+     "title": "Speculative Decoding Boosts LLM Inference Speed | Daniyal Khan posted on the topic | LinkedIn",
+     "quote": "Here’s how it works: 1️⃣ A smaller “draft model” rapidly predicts multiple future tokens. 2️⃣ The larger “target model” then verifies these predictions in parallel. 3️⃣ If verified, the tokens are accepted immediately; if not, the large model corrects and continues.",
+     "context": "# Speculative Decoding Boosts LLM Inference Speed\nHere’s how it works: 1️⃣ A smaller “draft model” rapidly predicts multiple future tokens. 2️⃣ The larger “target model” then verifies these predictions in parallel. 3️⃣ If verified, the tokens are accepted immediately; if not, the large model corrects and continues. This pipeline dramatically reduces the number of sequential steps the large model has to execute, leading to significant speedups while maintaining output quality.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Speculative decoding lets the draft model propose several next tokens at once, and the target model either accepts them all or performs a small correction, resulting in much faster inference without sacrificing quality.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: Instead of generating tokens strictly one at a time, speculative decoding uses a smaller, faster draft model to propose multiple next tokens. The larger, more accurate model then verifies or reject these proposals in parallel. ✅ If the draft is right → multiple tokens are accepted at once. ❌ If the draft is wrong → only a small correction step is needed.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "When the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps, directly reducing inter‑token latency.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "660da4fa-46d2-40d7-9249-63404f5b0b03",
+     "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-decode-heavy-llm-inference-with-speculative-decoding-on-aws-trainium-and-vllm#Comments",
+     "title": "Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM | Artificial Intelligence",
+     "quote": "When the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.",
+     "context": "# Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM\n## What is speculative decoding?\nWhen the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.\n\nThe performance gain comes from two effects. [...] First, speculative decoding reduces the number of target-model decode steps, which lowers the number of KV-cache memory round trips. (The KV cache stores previously computed key and value tensors so the model does not recompute attention for past tokens. Each decode step reads the full cache from memory, making decode memory-bandwidth-bound.) Second, speculative decoding improves hardware utilization during decoding. [...] In standard autoregressive decoding, each decode step produces only a single new token: the accelerator launches expensive matrix-multiply kernels to produce just one token of work, leaving the processing-element engine largely underutilized. During verification, the target model instead processes n tokens at once, amortizing memory access and turning a sequence of small, inefficient single-token computations into a more compute-dense workload.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Speculative decoding lowers the number of KV‑cache memory round trips because fewer target‑model decode steps are needed, alleviating memory‑bandwidth bottlenecks.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "5c0f8d9c-5a18-42f4-bfd6-0b9192e2a8d5",
+     "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-decode-heavy-llm-inference-with-speculative-decoding-on-aws-trainium-and-vllm#Comments",
+     "title": "Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM | Artificial Intelligence",
+     "quote": "First, speculative decoding reduces the number of target-model decode steps, which lowers the number of KV-cache memory round trips. (The KV cache stores previously computed key and value tensors so the model does not recompute attention for past tokens. Each decode step reads the full cache from memory, making decode memory-bandwidth-bound.)",
+     "context": "# Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM\n## What is speculative decoding?\nWhen the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.\n\nThe performance gain comes from two effects. [...] First, speculative decoding reduces the number of target-model decode steps, which lowers the number of KV-cache memory round trips. (The KV cache stores previously computed key and value tensors so the model does not recompute attention for past tokens. Each decode step reads the full cache from memory, making decode memory-bandwidth-bound.) Second, speculative decoding improves hardware utilization during decoding. [...] In standard autoregressive decoding, each decode step produces only a single new token: the accelerator launches expensive matrix-multiply kernels to produce just one token of work, leaving the processing-element engine largely underutilized. During verification, the target model instead processes n tokens at once, amortizing memory access and turning a sequence of small, inefficient single-token computations into a more compute-dense workload.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "By processing multiple tokens in a single verification pass, speculative decoding improves hardware utilization, turning many small, inefficient single‑token computations into a more compute‑dense workload.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d77d5719-7749-4560-9115-c8bb28680b74",
+     "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-decode-heavy-llm-inference-with-speculative-decoding-on-aws-trainium-and-vllm#Comments",
+     "title": "Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM | Artificial Intelligence",
+     "quote": "In standard autoregressive decoding, each decode step produces only a single new token: the accelerator launches expensive matrix-multiply kernels to produce just one token of work, leaving the processing-element engine largely underutilized. During verification, the target model instead processes n tokens at once, amortizing memory access and turning a sequence of small, inefficient single-token computations into a more compute-dense workload.",
+     "context": "# Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM\n## What is speculative decoding?\nWhen the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.\n\nThe performance gain comes from two effects. [...] First, speculative decoding reduces the number of target-model decode steps, which lowers the number of KV-cache memory round trips. (The KV cache stores previously computed key and value tensors so the model does not recompute attention for past tokens. Each decode step reads the full cache from memory, making decode memory-bandwidth-bound.) Second, speculative decoding improves hardware utilization during decoding. [...] In standard autoregressive decoding, each decode step produces only a single new token: the accelerator launches expensive matrix-multiply kernels to produce just one token of work, leaving the processing-element engine largely underutilized. During verification, the target model instead processes n tokens at once, amortizing memory access and turning a sequence of small, inefficient single-token computations into a more compute-dense workload.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "If the draft model’s predictions are mostly correct, speculative decoding can make LLMs up to three times faster because verifying several tokens costs roughly the same as generating one.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "bef6d000-a976-43c9-bc6e-998563c66168",
+     "url": "https://www.linkedin.com/top-content/technology/llm-system-optimization/improve-llm-inference-with-speculative-decoding",
+     "title": "Improve LLM Inference with Speculative Decoding",
+     "quote": "Speculative Decoding can make LLMs 3x faster. ... Smaller draft model generates K tokens quickly → Larger target model verifies in one pass → If the draft is mostly correct, get multiple tokens \"for free.\" This works because large models are memory-bound - verifying 5 tokens often costs nearly the same as generating 1.",
+     "context": "# Improve LLM Inference with Speculative Decoding\nSpeculative Decoding can make LLMs 3x faster. Or it can make them slower while burning 2x the compute. The difference? One metric: acceptance rate (α). On paper, speculative decoding is elegant. → Smaller draft model generates K tokens quickly → Larger target model verifies in one pass → If the draft is mostly correct, get multiple tokens \"for free.\" This works because large models are memory-bound - verifying 5 tokens often costs nearly the same as generating 1.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 6.3,
+ "tokens": 1923,
+ "cost_usd": 0.00093403
+}

@@ -1,0 +1,120 @@
+{
+ "question_id": "comparison-1",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Start with RAG because it is faster to prototype, cheaper to operate, and handles dynamic data natively.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d19ffd58-abd7-45a8-9767-b5132c636653",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-vs-fine-tuning.html",
+     "title": "RAG vs Fine-Tuning: When to Use Which | Neel Mishra",
+     "quote": "The short answer: start with RAG. It is faster to prototype, cheaper to operate at most scales, and handles dynamic data natively.",
+     "context": "# RAG vs Fine-Tuning: When to Use Which\n## The Debate\nThe short answer: start with RAG. It is faster to prototype, cheaper to operate at most scales, and handles dynamic data natively. Fine-tuning is the right choice when you need to change the model's behavior (tone, format, reasoning style) rather than its knowledge. The most powerful systems combine both.\n\nRule of thumb: If the problem is \"the model doesn't know X,\" use RAG. If the problem is \"the model doesn't behave like X,\" use fine-tuning. If both, use both.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Use RAG when the problem is that the model lacks specific knowledge (the model doesn't know X).",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "c4b11756-7964-4f4b-a98f-dbdb10ebf2f2",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-vs-fine-tuning.html",
+     "title": "RAG vs Fine-Tuning: When to Use Which | Neel Mishra",
+     "quote": "Rule of thumb: If the problem is \"the model doesn't know X,\" use RAG.",
+     "context": "# RAG vs Fine-Tuning: When to Use Which\n## The Debate\nThe short answer: start with RAG. It is faster to prototype, cheaper to operate at most scales, and handles dynamic data natively. Fine-tuning is the right choice when you need to change the model's behavior (tone, format, reasoning style) rather than its knowledge. The most powerful systems combine both.\n\nRule of thumb: If the problem is \"the model doesn't know X,\" use RAG. If the problem is \"the model doesn't behave like X,\" use fine-tuning. If both, use both.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "RAG is preferred when knowledge changes quickly, you need source attribution, or want to avoid retraining costs.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "6b273686-d55d-463f-a6d2-2473825cdf8e",
+     "url": "https://www.improving.com/thoughts/rag-vs-fine-tuning-enterprise-ai-systems",
+     "title": "RAG vs Fine Tuning for Enterprise AI Systems | Improving",
+     "quote": "Use RAG when knowledge changes fast",
+     "context": "# When to Use RAG vs Fine Tuning\n## Use RAG when knowledge changes fast\nRAG can also return the source passage behind an answer, which a fine-tuned model alone cannot. A RAG system can point at the specific passage that grounded an answer, and that pointer is auditable.\n\n### Use fine-tuning when behavior must hold\n\nFine-tuning earns its keep on a different axis: how the model behaves. Format compliance, tone, domain-specific reasoning patterns, and a team's chosen way of structuring a response are hard to achieve reliably through prompting or retrieval alone.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fine‑tuning is appropriate when you need to control the model's behavior, such as tone, format, or domain‑specific reasoning patterns.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "fdc0ba24-e09a-47a3-a6f0-a76b7b4905bf",
+     "url": "https://www.improving.com/thoughts/rag-vs-fine-tuning-enterprise-ai-systems",
+     "title": "RAG vs Fine Tuning for Enterprise AI Systems | Improving",
+     "quote": "Fine-tuning earns its keep on a different axis: how the model behaves. Format compliance, tone, domain-specific reasoning patterns, and a team's chosen way of structuring a response are hard to achieve reliably through prompting or retrieval alone.",
+     "context": "# When to Use RAG vs Fine Tuning\n## Use RAG when knowledge changes fast\nRAG can also return the source passage behind an answer, which a fine-tuned model alone cannot. A RAG system can point at the specific passage that grounded an answer, and that pointer is auditable.\n\n### Use fine-tuning when behavior must hold\n\nFine-tuning earns its keep on a different axis: how the model behaves. Format compliance, tone, domain-specific reasoning patterns, and a team's chosen way of structuring a response are hard to achieve reliably through prompting or retrieval alone.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "If the issue is that the model doesn't behave like the desired style, fine‑tuning should be used.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "02c9aa80-7a8b-4855-a004-8ccb11b309d4",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-vs-fine-tuning.html",
+     "title": "RAG vs Fine-Tuning: When to Use Which | Neel Mishra",
+     "quote": "If the problem is \"the model doesn't behave like X,\" use fine-tuning.",
+     "context": "# RAG vs Fine-Tuning: When to Use Which\n## The Debate\nThe short answer: start with RAG. It is faster to prototype, cheaper to operate at most scales, and handles dynamic data natively. Fine-tuning is the right choice when you need to change the model's behavior (tone, format, reasoning style) rather than its knowledge. The most powerful systems combine both.\n\nRule of thumb: If the problem is \"the model doesn't know X,\" use RAG. If the problem is \"the model doesn't behave like X,\" use fine-tuning. If both, use both.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Combining both approaches gives the best of both worlds: fine‑tune for style and domain expertise, then layer RAG for up‑to‑date context and citations.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "1c4e6a15-fdfb-4941-acd0-5e879068aa15",
+     "url": "https://medium.com/@alam97hira/rag-vs-llm-fine-tuning-choosing-the-right-approach-for-real-world-ai-problems-738b1d8a371b",
+     "title": "Medium",
+     "quote": "Fine-tune the model for tone and structure — then layer RAG on top for up-to-date context.",
+     "context": "# RAG vs LLM Fine-Tuning: Choosing the Right Approach for Real-World AI Problems\n## TL;DR — Choose Based on the Problem, Not the Hype\n— Use RAG if your knowledge changes often or comes from large, unstructured files.  \n— Use fine-tuning if you need behavioral control, tone matching, or deeper task performance.  \n— Or better yet, combine both.\n\n## Why Not Both? RAG + Fine-Tuning = The Real Power Move\n\nFine-tune the model for tone and structure — then layer RAG on top for up-to-date context.\n\nThis hybrid approach gives you the best of both worlds.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.6,
+ "tokens": 1508,
+ "cost_usd": 0.00067396
+}

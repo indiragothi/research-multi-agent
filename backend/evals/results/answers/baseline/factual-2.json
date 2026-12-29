@@ -1,0 +1,102 @@
+{
+ "question_id": "factual-2",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "LoRA freezes the entire base model and only trains a small pair of low‑rank matrices that sit alongside it.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "7d4e2a76-cd17-4b64-839d-2af2470380af",
+     "url": "https://www.linkedin.com/posts/thesaurabhsrivastava_why-does-lora-make-fine-tuning-so-much-cheaper-activity-7508515868272795648-wSX-",
+     "title": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive… | Saurabh Srivastava",
+     "quote": "LoRA takes a different approach: freeze the entire base model, and only train a small pair of low-rank matrices that sit alongside it.",
+     "context": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive — in compute, memory, and storage. LoRA takes a different approach: freeze the entire base model, and only train a small pair of low-rank matrices that sit alongside it. [...] Here's what that looks like in practice, for a single 4,096 × 4,096 weight matrix: 🔹 Full fine-tuning → ~16.8M trainable parameters 🔹 LoRA (rank 8) → ~65,536 trainable parameters That's a 256x reduction — for just one layer. [...] The payoff: ✅ Lower training memory ✅ Tiny adapter files instead of full model copies ✅ Multiple task-specific adapters on one shared base model The catch: ⚠️ You still need to load the full base model ⚠️ LoRA makes adaptation cheap — it doesn't shrink the model itself Practical tip: don't start high. Pick a small rank, test it on real tasks, and only bump it up if you see clear underfitting.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "For a single 4,096 × 4,096 weight matrix, full fine‑tuning uses about 16.8 M trainable parameters while LoRA with rank 8 uses only 65,536 trainable parameters, a 256× reduction.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "e904979b-e506-4cc7-92b5-f7f099a459b0",
+     "url": "https://www.linkedin.com/posts/thesaurabhsrivastava_why-does-lora-make-fine-tuning-so-much-cheaper-activity-7508515868272795648-wSX-",
+     "title": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive… | Saurabh Srivastava",
+     "quote": "Here’s what that looks like in practice, for a single 4,096 × 4,096 weight matrix: 🔹 Full fine‑tuning → ~16.8M trainable parameters 🔹 LoRA (rank 8) → ~65,536 trainable parameters That’s a 256x reduction — for just one layer.",
+     "context": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive — in compute, memory, and storage. LoRA takes a different approach: freeze the entire base model, and only train a small pair of low-rank matrices that sit alongside it. [...] Here's what that looks like in practice, for a single 4,096 × 4,096 weight matrix: 🔹 Full fine-tuning → ~16.8M trainable parameters 🔹 LoRA (rank 8) → ~65,536 trainable parameters That's a 256x reduction — for just one layer. [...] The payoff: ✅ Lower training memory ✅ Tiny adapter files instead of full model copies ✅ Multiple task-specific adapters on one shared base model The catch: ⚠️ You still need to load the full base model ⚠️ LoRA makes adaptation cheap — it doesn't shrink the model itself Practical tip: don't start high. Pick a small rank, test it on real tasks, and only bump it up if you see clear underfitting.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The reduction yields lower training memory, tiny adapter files, and the ability to keep multiple task‑specific adapters on one shared base model.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "390f2a6f-2427-48ef-8f52-8b8415db9dbb",
+     "url": "https://www.linkedin.com/posts/thesaurabhsrivastava_why-does-lora-make-fine-tuning-so-much-cheaper-activity-7508515868272795648-wSX-",
+     "title": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive… | Saurabh Srivastava",
+     "quote": "The payoff: ✅ Lower training memory ✅ Tiny adapter files instead of full model copies ✅ Multiple task‑specific adapters on one shared base model",
+     "context": "Why does LoRA make fine-tuning so much cheaper? Here's the math behind it 🧵 When you fine-tune an LLM the traditional way, you update every single weight in the model. That works, but it's expensive — in compute, memory, and storage. LoRA takes a different approach: freeze the entire base model, and only train a small pair of low-rank matrices that sit alongside it. [...] Here's what that looks like in practice, for a single 4,096 × 4,096 weight matrix: 🔹 Full fine-tuning → ~16.8M trainable parameters 🔹 LoRA (rank 8) → ~65,536 trainable parameters That's a 256x reduction — for just one layer. [...] The payoff: ✅ Lower training memory ✅ Tiny adapter files instead of full model copies ✅ Multiple task-specific adapters on one shared base model The catch: ⚠️ You still need to load the full base model ⚠️ LoRA makes adaptation cheap — it doesn't shrink the model itself Practical tip: don't start high. Pick a small rank, test it on real tasks, and only bump it up if you see clear underfitting.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LoRA replaces a dense update of size d × k with two thin matrices of size r × d and r × k, reducing trainable parameters from d k to r (d + k).",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "ab451b57-cdaf-4238-a3c2-12d8e354fa9b",
+     "url": "https://www.indamutsa.com/blog/lora-parameter-efficient-fine-tuning",
+     "title": "LoRA and the art of cheap fine-tuning — Arsene Indamutsa",
+     "quote": "A dense update has d×k entries; the factored one has only r×(d+k). With r in the single or low double digits against dimensions in the thousands, that is often well under 1% of the weights left trainable.",
+     "context": "# LoRA and the art of cheap fine-tuning\nLoRA freezes the base model and learns a tiny low-rank delta — orders of magnitude fewer trainable parameters for most of the quality.\n\n## The idea: a frozen base plus a low-rank delta\n\nTake a pretrained weight matrix W∈Rd×k. Full fine-tuning would replace it with W+ΔW, where ΔW is a dense update of the same shape. LoRA keeps W frozen and constrains the update to be low rank, factoring it as a product of two thin matrices:\n\nW′=W+ΔW=W+BA [...] The parameter saving is the whole point. A dense update has d×k entries; the factored one has only r×(d+k). With r in the single or low double digits against dimensions in the thousands, that is often well under 1% of the weights left trainable.\n\nWhy two matrices and not one [...] \n## The takeaway\nLoRA works because adapting a large pretrained model is usually a low-rank change, not a wholesale rewrite. Freeze the base, learn a thin BA delta on the right matrices, and trainable parameters and optimizer memory collapse together while quality largely survives. Merge the adapter for zero-latency serving or keep it separate to host many tasks on one base, and lean on QLoRA when the base would not otherwise fit.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Because only the adapter weights are saved, LoRA checkpoints are much smaller—about six times smaller than full‑fine‑tuning checkpoints on the toy model and even larger ratios at LLM scale.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "42c418f8-1c65-4982-8f33-65978bc44ea3",
+     "url": "https://sesen.ai/blog/lora-qlora-parameter-efficient-fine-tuning",
+     "title": "LoRA from Scratch: Why LLM Fine-Tuning Got 1000x Cheaper",
+     "quote": "LoRA stores only the adapter, 6x smaller than the full‑FT checkpoint on this toy model, and far higher ratios at LLM scale",
+     "context": "You have a trained model and want to adapt it to a new task, but updating every weight needs more training memory than you can spare. Much of the original model may already be useful for the job. LoRA keeps those weights fixed and learns a smaller adjustment alongside them, giving you a way to adapt the model with fewer trainable parameters. [...] \n# The low-rank intuition\nThe forward pass through a LoRA-injected layer becomes:\n\nW0​ is frozen at the pretrained value. Only B and A are trainable. The trainable parameter count drops from dk (for the original matrix) to r(d+k) (for the two LoRA factors). When d=k=4096 and r=8, that's 16M parameters → 65k, a 246x reduction per layer.\n\nThere's one detail worth flagging. LoRA initialises A randomly (Kaiming uniform) and B to zero. [...] \n# The checkpoint-size dividend\nBeyond memory at training time, LoRA produces a much smaller checkpoint than full fine-tuning. You only have to save the adapter weights, not the entire model:\n\nLoRA stores only the adapter, 6x smaller than the full-FT checkpoint on this toy model, and far higher ratios at LLM scale\n\nAt LLM scale this matters operationally. A team running",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.7,
+ "tokens": 2257,
+ "cost_usd": 0.00100587
+}

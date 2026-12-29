@@ -1,0 +1,82 @@
+{
+ "question_id": "factual-1",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Retrieval‑augmented generation (RAG) adds a search‑and‑fetch step before generation so the model can incorporate current, verifiable material rather than relying only on its frozen training knowledge.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a4429745-b5a9-490b-b88c-8c60b0b9fd87",
+     "url": "https://lynceus.app/learn/what-is-retrieval-augmented-generation",
+     "title": "What Is Retrieval-Augmented Generation (RAG)?",
+     "quote": "Retrieval‑augmented generation solves this by adding a search-and-fetch step ahead of generation, so the model can incorporate current, verifiable material rather than reconstructing an answer purely from patterns learned during training.",
+     "context": "# What Is Retrieval-Augmented Generation (RAG)?\n## Why retrieval-augmented generation exists\nRetrieval-augmented generation solves this by adding a search-and-fetch step ahead of generation, so the model can incorporate current, verifiable material rather than reconstructing an answer purely from patterns learned during training. This is also what makes citation possible in the first place: a model answering purely from memory has nothing concrete to point back to, while a model working from retrieved passages can attribute a specific claim to a specific retrieved source.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "RAG addresses four main problems of language models: frozen knowledge at training time, lack of access to private or up‑to‑date data, hallucinations, and the inability to provide citations.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d9f87762-ca71-4c71-b844-3cefcc21253d",
+     "url": "https://pranjulrathour.github.io/what-problems-does-rag-solve",
+     "title": "What problems does RAG solve? How it works, implementing it, and is it dead",
+     "quote": "Retrieval‑augmented generation primarily solves four problems with language models: their knowledge is frozen at training time, they do not know your private data, they can make up confident answers, and they cannot show where an answer came from.",
+     "context": "# Key takeaways\n- RAG mainly solves outdated knowledge, missing private data, hallucinations and lack of citations in language models.\n- It is a technique and architecture, not a single model: retrieval feeds evidence into generation.\n- Most RAG quality comes from retrieval: chunking, hybrid search, reranking and evaluation.\n- SQL databases are strong RAG foundations because they combine vectors, keywords, filters and permissions.\n- RAG is evolving into agentic and long-context retrieval, not disappearing. [...] \nRetrieval-augmented generation primarily solves four problems with language models: their knowledge is frozen at training time, they do not know your private data, they can make up confident answers, and they cannot show where an answer came from. RAG retrieves relevant documents at question time and makes the model answer from them, with citations.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "By retrieving relevant documents at query time and feeding them to the model, RAG grounds responses in verified sources, reducing hallucinations and aligning output with business reality.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "76bc591b-9ae0-4006-a7d0-ad67f566bd45",
+     "url": "https://www.gnani.ai/resources/blogs/retrieval-augmented-generation-the-smart-edge-powering-trusted-ai",
+     "title": "Retrieval Augmented Generation for Trusted AI | Gnani AI",
+     "quote": "Retrieval augmented generation exists to solve this exact problem. By grounding responses in verified sources, it reduces hallucinations and aligns AI output with business reality.",
+     "context": "# What Retrieval Augmented Generation Actually Solves\nThis creates a disconnect between enterprise reality and AI output. Retrieval augmented generation bridges that gap by allowing AI systems to fetch relevant, approved information at the moment a response is generated.\n\nInstead of relying on static training data, the system retrieves knowledge dynamically and uses it to shape the final answer. This approach transforms AI from a probabilistic generator into a context-aware reasoning system. [...] \n# Why Generative Models Alone Fail in Enterprise Settings\nA customer support system that hallucinates policy terms creates liability. A financial assistant that misstates rates damages trust. A compliance assistant that references outdated regulations creates exposure.\n\nRetrieval augmented generation exists to solve this exact problem. By grounding responses in verified sources, it reduces hallucinations and aligns AI output with business reality.\n\nThis is why most enterprise AI failures are not model failures. They are data access failures.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "RAG enables the system to provide citations because the model answers from retrieved passages that can be directly linked to their source.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: This is also what makes citation possible in the first place: a model answering purely from memory has nothing concrete to point back to, while a model working from retrieved passages can attribute a specific claim to a specific retrieved source.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "RAG keeps knowledge fresh and cost‑effective: updating the knowledge base is as simple as adding new documents, avoiding expensive retraining of the entire model.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: It lets your LLM securely tap into your private, proprietary, and most current information... It is a totally different way of thinking about keeping your AI up to date... you just add a new document to your database.",
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 8.0,
+ "tokens": 1849,
+ "cost_usd": 0.00080891
+}

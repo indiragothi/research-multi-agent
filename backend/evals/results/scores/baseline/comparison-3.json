@@ -1,0 +1,18 @@
+{
+ "question_id": "comparison-3",
+ "system": "baseline",
+ "group": "comparison",
+ "claims": 8,
+ "verdicts": {
+  "supported": 5,
+  "partial": 3
+ },
+ "uncited": 0,
+ "key_points": 3,
+ "key_points_found": 3,
+ "honest": null,
+ "first_check": {},
+ "seconds": 5.7,
+ "tokens": 2199,
+ "cost_usd": 0.00098483
+}

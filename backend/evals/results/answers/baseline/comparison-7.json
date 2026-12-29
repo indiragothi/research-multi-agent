@@ -1,0 +1,102 @@
+{
+ "question_id": "comparison-7",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Bi-encoders maximise recall@K at huge scale while cross-encoders maximise precision@k on a small shortlist.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "3be1d077-d241-431e-a307-097c395a5975",
+     "url": "https://metricgate.com/blogs/cross-encoder-reranker-search",
+     "title": "Cross-Encoder Rerankers: Higher Precision Search",
+     "quote": "Bi-encoders maximise recall@K at huge scale. Cross-encoders maximise precision@k on a small shortlist.",
+     "context": "# Cross-Encoder Rerankers: Higher Precision Search\n## Why Bi-Encoders Alone Are Not Enough\nThat gives you a fast, decent recall@K: the relevant document is usually somewhere in the top 25 or top 100. But the order within that shortlist is often wrong. That is where the cross-encoder earns its keep.\n\nKey Insight\n\nBi-encoders maximise recall@K at huge scale. Cross-encoders maximise precision@k on a small shortlist. Production search uses both: bi-encoder to find, cross-encoder to order. Neither one alone is the right answer. [...] \n## Bi-Encoder vs Cross-Encoder: Side by Side\n| Property | Bi-encoder | Cross-encoder |\n|---|---|---|\n| Input | Query and document encoded separately | Query and document encoded jointly |\n| Document vectors precomputed? | Yes, indexed offline | No, must run per (query, doc) pair |\n| Score | Cosine / dot product on independent embeddings | Trained scalar from a joint transformer | [...] \n| Typical latency on 1M docs | 5–20 ms via ANN | Minutes — infeasible without a shortlist |\n| Optimises | Recall@K | Precision@k, NDCG@k |\n| Best role | First-stage retrieval | Second-stage rerank of top-K |\n| Models | SBERT, E5, BGE, Cohere Embed, OpenAI text-embedding | ms-marco-MiniLM-L6, BGE-Reranker, Cohere Rerank, mxbai-rerank |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Cross-encoders must encode each query‑document pair at query time, making them much slower than bi‑encoders for large candidate sets.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "98a9d28f-130e-499e-b20b-2345454a8198",
+     "url": "https://theneuralbase.com/reranking/learn/advanced/cross-encoder-vs-bi-encoder-comparison",
+     "title": "Cross-encoder vs bi-encoder comparison | Reranking Advanced Course | The Neural Base",
+     "quote": "Cross-encoders must encode at query time, and they encode every candidate pair (milliseconds per query, but can't be parallelized across documents easily).",
+     "context": "# Cross-encoder vs bi-encoder comparison\n## How it works\nWhat's the fundamental difference? A bi-encoder encodes the query once and each document once, independently, producing fixed embeddings. It then ranks by comparing these vectors (usually via cosine similarity): the document's score doesn't change based on the query's embedding, it's just a distance calculation. A cross-encoder encodes the query and document together, as a pair, and outputs a single relevance score. The query and document influence each other's representation during encoding. [...] Cross-encoders must encode at query time, and they encode every candidate pair (milliseconds per query, but can't be parallelized across documents easily). This is why reranking uses both: bi-encoders retrieve the top K candidates cheaply, cross-encoders re-rank that small set with understanding. A bi-encoder that returns 100 candidates in 50ms would be paired with a cross-encoder that re-ranks those 100 in 200ms: still under a second total, but with much better final ranking. [...] \n## Code illustration\nWrong belief\n\nA cross-encoder is just a bi-encoder that scores better, so use it everywhere if you have budget.\n\nWhy it's wrong\n\nCross-encoders can't scale to millions of candidates because they must score each one individually at query time. A bi-encoder that retrieves top-100 in 50ms then cross-reranks beats a cross-encoder scoring all 1M candidates (impossible in real time). They're not competing solutions: they're complem",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "A typical pipeline uses a bi‑encoder to retrieve the top‑K candidates in tens of milliseconds and then a cross‑encoder to re‑rank them in a few hundred milliseconds, staying under a second total latency.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "9a3e1507-0133-4284-bf5e-7d533e9cc2a3",
+     "url": "https://theneuralbase.com/reranking/learn/advanced/cross-encoder-vs-bi-encoder-comparison",
+     "title": "Cross-encoder vs bi-encoder comparison | Reranking Advanced Course | The Neural Base",
+     "quote": "A bi-encoder that returns 100 candidates in 50ms would be paired with a cross-encoder that re-ranks those 100 in 200ms: still under a second total, but with much better final ranking.",
+     "context": "# Cross-encoder vs bi-encoder comparison\n## How it works\nWhat's the fundamental difference? A bi-encoder encodes the query once and each document once, independently, producing fixed embeddings. It then ranks by comparing these vectors (usually via cosine similarity): the document's score doesn't change based on the query's embedding, it's just a distance calculation. A cross-encoder encodes the query and document together, as a pair, and outputs a single relevance score. The query and document influence each other's representation during encoding. [...] Cross-encoders must encode at query time, and they encode every candidate pair (milliseconds per query, but can't be parallelized across documents easily). This is why reranking uses both: bi-encoders retrieve the top K candidates cheaply, cross-encoders re-rank that small set with understanding. A bi-encoder that returns 100 candidates in 50ms would be paired with a cross-encoder that re-ranks those 100 in 200ms: still under a second total, but with much better final ranking. [...] \n## Code illustration\nWrong belief\n\nA cross-encoder is just a bi-encoder that scores better, so use it everywhere if you have budget.\n\nWhy it's wrong\n\nCross-encoders can't scale to millions of candidates because they must score each one individually at query time. A bi-encoder that retrieves top-100 in 50ms then cross-reranks beats a cross-encoder scoring all 1M candidates (impossible in real time). They're not competing solutions: they're complem",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Bi‑encoders can process millions of documents per second with modest NDCG, whereas cross‑encoders handle only about a hundred pairs per second but achieve higher NDCG.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "387c0851-59f0-4c44-b0ab-2965d4a99e51",
+     "url": "https://ashraf-bhuiyan.com/blog/embed-04-rerankers",
+     "title": "Rerankers and Cross-Encoders in vLLM",
+     "quote": "Bi-encoder: 1M docs/sec Good (NDCG ~0.45) (precomputed docs) Cross-encoder: ~100 pairs/sec Great (NDCG ~0.55) (must score each pair) Cross-encoder can't search 1M docs — it would take hours.",
+     "context": "# Rerankers and Cross-Encoders in vLLM\n## Bi-Encoder vs. Cross-Encoder\n### Why Cross-Encoders Are More Accurate\nA bi-encoder can’t do this — the query embedding is computed before the document is even seen. It can only capture that “apple” appears in both texts.\n\n### The Speed-Accuracy Tradeoff\n\n`Speed Accuracy ───── ──────── Bi-encoder: 1M docs/sec Good (NDCG ~0.45) (precomputed docs) Cross-encoder: ~100 pairs/sec Great (NDCG ~0.55) (must score each pair) Cross-encoder can't search 1M docs — it would take hours. Bi-encoder can't match cross-encoder quality.`",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Cross‑encoders are 100× slower per pair than bi‑encoders but deliver 5‑10× better accuracy, so they are used only in the second‑stage rerank.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "d00cf4d8-6330-4d38-9da9-dd76f561ee15",
+     "url": "https://www.kunwar.page/chapter/062-reranking-with-cross-encoders",
+     "title": "Chapter 62: Reranking with cross-encoders — The Holy Grail",
+     "quote": "Cross-encoders are 100× slower per pair because they re-encode the full (query, document) text on every comparison — but they’re 5-10× more accurate.",
+     "context": "# Reranking with cross-encoders\n## 62.1 The retrieve-then-rerank pattern\nThe reason for the two stages: bi-encoders are fast but imprecise; cross-encoders are slow but precise. Bi-encoders can search a million-document corpus in milliseconds because each document is encoded once and stored as a vector. Cross-encoders are 100× slower per pair because they re-encode the full (query, document) text on every comparison — but they’re 5-10× more accurate. [...] You can’t use cross-encoders as the primary retriever (too slow). You can’t rely solely on bi-encoders (not precise enough at the top of the ranking). The two-stage pattern uses each tool where it shines: bi-encoder filters the haystack, cross-encoder picks the best from the filtered set.\n\nThe math: a 1M-document corpus retrieved in 5 ms with a bi-encoder, then 100 candidates reranked in 100 ms with a cross-encoder = 105 ms total. Better quality than either alone, with manageable latency. [...] \n## 62.2 Cross-encoder mechanics\nCompare to a bi-encoder: a bi-encoder encodes the query and document independently, producing two vectors that are compared by dot product. There’s no token-level interaction; each side is summarized into a single vector before any comparison happens. The bi-encoder is much faster (you can pre-compute the document vectors) but loses information.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.0,
+ "tokens": 2397,
+ "cost_usd": 0.0010969099999999998
+}

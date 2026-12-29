@@ -1,0 +1,22 @@
+{
+ "question_id": "conflict-4",
+ "system": "agent",
+ "group": "conflict",
+ "claims": 11,
+ "verdicts": {
+  "supported": 10,
+  "partial": 1
+ },
+ "uncited": 0,
+ "key_points": 2,
+ "key_points_found": 1,
+ "honest": null,
+ "first_check": {
+  "supported": 9,
+  "not_supported": 1,
+  "partial": 1
+ },
+ "seconds": 95.6,
+ "tokens": 16401,
+ "cost_usd": 0.011485
+}

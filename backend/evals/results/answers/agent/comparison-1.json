@@ -1,0 +1,303 @@
+{
+ "question_id": "comparison-1",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Fine‑tuning is preferred for domain‑specific tasks that need deep specialised knowledge, while Retrieval‑Augmented Generation (RAG) is preferred for open‑domain or real‑time information needs.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "context": "Accuracy and Relevance: Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "point": "Fine-tuning excels at specialized domain tasks, whereas RAG is superior for open-domain or real-time information needs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports both parts of the comparison regarding fine-tuning and RAG.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fine‑tuning incurs high upfront computational costs, whereas RAG has lower initial costs but may require ongoing expenses for data retrieval and processing.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "Fine-tuning requires substantial upfront computational resources for training, while RAG systems have lower initial costs but may incur ongoing expenses for data retrieval and processing.",
+     "context": "Computational Costs: Fine-tuning requires substantial upfront computational resources for training, while RAG systems have lower initial costs but may incur ongoing expenses for data retrieval and processing.",
+     "point": "Fine-tuning has high upfront training costs, while RAG has lower initial costs but ongoing retrieval expenses."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the description of costs for both fine-tuning and RAG.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fine‑tuning can meet inference latency requirements below 200 ms, while RAG is acceptable when latency tolerances are around 500 ms.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "64d93fa1-5ef0-4540-af73-e29612f342fa",
+     "url": "https://future.works/blog/rag-vs-fine-tuning-enterprise-ai-guide",
+     "title": "RAG vs Fine-Tuning: Enterprise AI Guide",
+     "quote": "Select fine-tuning if sub-200ms inference latency is non-negotiable; utilize RAG when a 500ms tolerance is acceptable.",
+     "context": "- Latency Requirements: Select fine-tuning if sub-200ms inference latency is non-negotiable; utilize RAG when a 500ms tolerance is acceptable.",
+     "point": "Latency constraints favor fine-tuning for very fast response times under 200ms, whereas RAG fits a 500ms tolerance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote specifies that fine-tuning is for sub-200ms needs and RAG for 500ms tolerances.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Fine‑tuning typically provides superior performance for domain‑specific tasks where deep understanding of specialised knowledge is required.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "context": "Accuracy and Relevance: Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "point": "Fine-tuning excels at specialized domain tasks, whereas RAG is superior for open-domain or real-time information needs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim is an exact match to the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "context": "Accuracy and Relevance: Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+     "point": "Fine-tuning excels at specialized domain tasks, whereas RAG is superior for open-domain or real-time information needs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim is an exact match to the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Fine‑tuning requires substantial upfront computational resources for training, while RAG systems have lower initial costs but may incur ongoing expenses for data retrieval and processing.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "Fine-tuning requires substantial upfront computational resources for training, while RAG systems have lower initial costs but may incur ongoing expenses for data retrieval and processing.",
+     "context": "Computational Costs: Fine-tuning requires substantial upfront computational resources for training, while RAG systems have lower initial costs but may incur ongoing expenses for data retrieval and processing.",
+     "point": "Fine-tuning has high upfront training costs, while RAG has lower initial costs but ongoing retrieval expenses."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim is an exact match to the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "RAG can quickly adapt to new information without retraining, whereas fine‑tuning needs a complete retrain for new data.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "eccd3221-7015-48f2-b4de-dbf8f8f61a9b",
+     "url": "https://www.swiftorial.com/swiftlessons/retrieval-knowledge-ai/comparison/vs-fine-tuning-tradeoffs",
+     "title": "Vs Fine Tuning Tradeoffs | Comparison - Swiftorial Lessons",
+     "quote": "RAG can quickly adapt to new information without retraining, while Fine-Tuning needs a complete retrain for new data.",
+     "context": "- Adaptability: RAG can quickly adapt to new information without retraining, while Fine-Tuning needs a complete retrain for new data.",
+     "point": "RAG offers greater flexibility and adaptability to new information without requiring model retraining."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that RAG adapts without retraining, while fine-tuning requires it.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "RAG should be chosen when knowledge updates weekly or daily, while fine‑tuning is appropriate for static content updated quarterly or less frequently.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "64d93fa1-5ef0-4540-af73-e29612f342fa",
+     "url": "https://future.works/blog/rag-vs-fine-tuning-enterprise-ai-guide",
+     "title": "RAG vs Fine-Tuning: Enterprise AI Guide",
+     "quote": "Opt for RAG if knowledge updates weekly or daily; choose fine-tuning for static content updated quarterly or less frequently.",
+     "context": "- Data Volatility: Opt for RAG if knowledge updates weekly or daily; choose fine-tuning for static content updated quarterly or less frequently.",
+     "point": "Data volatility dictates the choice between RAG for frequently changing knowledge and fine-tuning for static content."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly suggests choosing between RAG and fine-tuning based on the specified update frequencies.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Fine‑tuning is selected when sub‑200 ms inference latency is non‑negotiable; RAG is suitable when a latency tolerance of about 500 ms is acceptable.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "64d93fa1-5ef0-4540-af73-e29612f342fa",
+     "url": "https://future.works/blog/rag-vs-fine-tuning-enterprise-ai-guide",
+     "title": "RAG vs Fine-Tuning: Enterprise AI Guide",
+     "quote": "Select fine-tuning if sub-200ms inference latency is non-negotiable; utilize RAG when a 500ms tolerance is acceptable.",
+     "context": "- Latency Requirements: Select fine-tuning if sub-200ms inference latency is non-negotiable; utilize RAG when a 500ms tolerance is acceptable.",
+     "point": "Latency constraints favor fine-tuning for very fast response times under 200ms, whereas RAG fits a 500ms tolerance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides the specific latency requirements for selecting fine-tuning versus RAG.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "RAG surpasses fine‑tuning by a large margin for the least popular factual knowledge.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "80c8bb84-e975-4951-aacf-72b6ac13668d",
+     "url": "https://arxiv.org/abs/2403.01432",
+     "title": "Fine Tuning vs. Retrieval Augmented Generation for Less Popular Knowledge",
+     "quote": "Our findings indicate that while FT boosts performance across entities of varying popularity, RAG surpasses FT by a large margin, particularly for least popular factual knowledge.",
+     "context": "s, for example, in domain-specific applications. The two prominent approaches to enhance the performance of LMs on less frequent topics are Retrieval Augmented Generation (RAG) and fine-tuning (FT) over synthetic data. This paper explores and evaluates the impact of RAG and FT on customizing LMs in handling low-frequency entities in question answering tasks. We conduct extensive experiments on twelve LMs of varying size and type and different FT methods, data augmentation, and retrieval models. Our findings indicate that while FT boosts performance across entities of varying popularity, RAG surpasses FT by a large margin, particularly for least popular factual knowledge. Additionally, the success of both RAG and FT approaches is amplified by improving retrieval and data augmentation techniques. Fine-tuning, while beneficial for small LMs, requires extensive resources. To address this issue, we propose the new Stimulus RAG approach that surpasses the effectiveness of fine-tuning based approaches, thereby eliminating the need for the costly data augmentation and fine-tuning steps for enriching LMs with less popular factual knowledge. The code is available at http",
+     "point": "RAG significantly outperforms fine-tuning specifically when dealing with least popular factual knowledge."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that RAG surpasses FT by a large margin for least popular factual knowledge.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Fine‑tuning provides superior results for highly specialised domains requiring deep subject‑matter expertise.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+     "context": "Use Fine-Tuning for Specialised Domains: When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+     "point": "Fine-tuning is superior for highly specialized domains requiring deep subject-matter expertise."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote says fine-tuning *often* provides superior results, whereas the claim states it *does* provide superior results.",
+   "removed": true
+  },
+  {
+   "sub_question": 2,
+   "text": "Fine‑tuning often provides superior results for highly specialised domains requiring deep subject‑matter expertise.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+     "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+     "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+     "quote": "When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+     "context": "Use Fine-Tuning for Specialised Domains: When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+     "point": "Fine-tuning is superior for highly specialized domains requiring deep subject-matter expertise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that fine-tuning often provides superior results for highly specialised domains.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Fine‑tuned facts can become outdated when underlying data changes; this can be mitigated by moving facts to retrieval and keeping model weights for behavior only.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "fd85afd2-e0f0-4d32-9357-1b63d15f04a9",
+     "url": "https://gorkemsari.github.io/ai-systems-architecture/en/model-strategy/lifecycle-and-adaptation/prompting-rag-finetuning",
+     "title": "Prompting vs. RAG vs. Fine-Tuning: A Decision Framework | AI Systems Architecture Handbook",
+     "quote": "Fine-tuned facts go stale | Facts in training data change | Fluent outdated answers | Eval slice of facts changed since training; source-citation rate | Move facts to retrieval; keep weights for behavior only |",
+     "context": "| Fine-tuned facts go stale | Facts in training data change | Fluent outdated answers | Eval slice of facts changed since training; source-citation rate | Move facts to retrieval; keep weights for behavior only |",
+     "point": "Fine-tuned facts can become outdated when underlying data changes, which can be mitigated by moving facts to retrieval and using weights only for behavior."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly supports that fine-tuned facts go stale and suggests moving facts to retrieval while keeping weights for behavior.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Fine‑tuning on new facts can increase hallucinations; mitigation includes filtering training examples to known facts or using retrieval for new ones.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "fd85afd2-e0f0-4d32-9357-1b63d15f04a9",
+     "url": "https://gorkemsari.github.io/ai-systems-architecture/en/model-strategy/lifecycle-and-adaptation/prompting-rag-finetuning",
+     "title": "Prompting vs. RAG vs. Fine-Tuning: A Decision Framework | AI Systems Architecture Handbook",
+     "quote": "Hallucination rise after fine-tuning | Training examples contain facts new to the model | More confident errors outside the training distribution | Abstention rate drop; out-of-distribution eval slice | Filter training examples to known facts; retrieval for new ones |",
+     "context": "| Hallucination rise after fine-tuning | Training examples contain facts new to the model | More confident errors outside the training distribution | Abstention rate drop; out-of-distribution eval slice | Filter training examples to known facts; retrieval for new ones |",
+     "point": "Fine-tuning on new facts can increase hallucinations, which can be mitigated by filtering training examples or using retrieval for new facts."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly connects fine-tuning on new facts to increased hallucinations and lists the specified mitigation techniques.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Fine‑tuning can introduce safety regressions or policy violations, which can be mitigated by gating releases on safety evaluations and mixing safety data into training.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "fd85afd2-e0f0-4d32-9357-1b63d15f04a9",
+     "url": "https://gorkemsari.github.io/ai-systems-architecture/en/model-strategy/lifecycle-and-adaptation/prompting-rag-finetuning",
+     "title": "Prompting vs. RAG vs. Fine-Tuning: A Decision Framework | AI Systems Architecture Handbook",
+     "quote": "Safety regression in a fine-tune | Fine-tuning, even on benign data | Policy violations the base model refused | Safety and red-team suite run on every fine-tune | Gate fine-tune release on safety eval; mix safety data into training |",
+     "context": "| Safety regression in a fine-tune | Fine-tuning, even on benign data | Policy violations the base model refused | Safety and red-team suite run on every fine-tune | Gate fine-tune release on safety eval; mix safety data into training |",
+     "point": "Fine-tuning can introduce safety regressions or policy violations, which can be mitigated by gating releases on safety evaluations and mixing safety data into training."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes explicitly identify safety regressions as an issue with fine-tuning and suggest the specified mitigation strategies.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Fine‑tuned models may suffer catastrophic forgetting, which can be mitigated through multi‑task fine‑tuning.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "05ab719b-20e7-49b0-94c4-f85792c6aebe",
+     "url": "https://arxiv.org/abs/2406.14745",
+     "title": "Fine-Tuning Large Language Models for Relation Extraction within a Retrieval-Augmented Generation Framework",
+     "quote": "Future work will explore multi-task fine-tuning for RE and entity recognition to mitigate catastrophic forgetting (Feng et al., 2024; Liu et al., 2023; Yang et al., 2024).",
+     "context": "ero-shot relation extraction (RE) with general-purpose LLMs by fine-tuning Flan-T5 Large, Mistral-7B-Instruct-v0.2, and Llama2-7B on TACRED, TACREV, and Re-TACRED datasets. Our fine-tuned models outperformed previous methods, including RAG4RE (Efeoglu and Paschke, 2024). Integrating these fine-tuned LLMs into RAG4RE significantly enhanced its performance, especially with Flan-T5 Large. However, Llama2-7B and Mistral-7B showed inconsistent F1 scores, likely due to single-task fine-tuning issues. Future work will explore multi-task fine-tuning for RE and entity recognition to mitigate catastrophic forgetting (Feng et al., 2024; Liu et al., 2023; Yang et al., 2024).",
+     "point": "Catastrophic forgetting in fine-tuned models can be mitigated through multi-task fine-tuning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text identifies catastrophic forgetting as an issue and cites literature suggesting multi-task fine-tuning as a mitigation strategy.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 14,
+  "partial": 1
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 64.0,
+ "tokens": 18363,
+ "cost_usd": 0.013279
+}

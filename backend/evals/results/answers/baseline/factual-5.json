@@ -1,0 +1,82 @@
+{
+ "question_id": "factual-5",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "ReAct is the agent pattern that interleaves chain‑of‑thought reasoning with external tool calls.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "5b2f2068-6a19-4fc4-be57-1a169058773c",
+     "url": "https://www.respan.ai/articles/what-is-react-agents",
+     "title": "What Are ReAct Agents? (2026 Guide) | Respan",
+     "quote": "ReAct (short for Reason + Act) is the agent pattern that interleaves chain-of-thought reasoning with external tool calls. The model writes a thought (\"I need to know who won the 2024 election\"), takes an action (\"search('2024 US election winner')\"), reads the observation, and loops.",
+     "context": "ReAct (short for Reason + Act) is the agent pattern that interleaves chain-of-thought reasoning with external tool calls. The model writes a thought (\"I need to know who won the 2024 election\"), takes an action (\"search('2024 US election winner')\"), reads the observation, and loops. The pattern is simple to describe, hard to get right, and has been the conceptual foundation of basically every LLM agent built since 2023. [...] \n# TL;DR\n- What it is: an agent pattern that interleaves reasoning (\"Thought\") with tool calls (\"Action\") and tool results (\"Observation\"), looping until the model emits a final answer.\n- Origin: Yao et al., \"ReAct: Synergizing Reasoning and Acting in Language Models\" (October 2022, ICLR 2023).\n- Why it works: the model both decides what to do and explains why, so each tool call is contextualized by reasoning and each reasoning step is grounded by real observations.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The ReAct cycle consists of Thought, Action, Observation, and repeats until a final answer is produced.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: The cycle runs: you prompt the LLM to think about what info it needs (Thought), it outputs a structured action like 'search[quantum entanglement]' (Action), your tool runner executes it and returns results (Observation), and the LLM sees those results and loops again.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "ReAct’s loop is Think → Act → Observe → Repeat, grounding reasoning in tool outputs.",
+   "evidence": [],
+   "status": "unverified",
+   "reason": "quote not found: The loop looks like this: 1. Think — the LLM reasons about the current state and decides what action to take next. 2. Act — it calls a tool (a function, an API, a shell command). 3. Observe — the tool's return value is fed back into the LLM's context as a `ToolMessage`. 4. Repeat — the LLM decides whether to call another tool or produce a final answer.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "A ReAct agent is a loop around an LLM that lets it think, act, and observe until the task is done.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "172bcdf6-4022-4e8b-a4b2-20630dfd7d8a",
+     "url": "https://outcomeschool.com/blog/react-agent",
+     "title": "What is a ReAct Agent? How It Thinks and Acts, Explained",
+     "quote": "It is a loop around an LLM, where the LLM is given a list of tools it can recommend. At each step, the LLM reasons about what to do and recommends a tool. The loop runs the tool, appends the result back to the memory, and the LLM reasons over it on the next turn.",
+     "context": "# What is a ReAct Agent? How It Thinks and Acts, Explained\nLet's get started.\n\n## What is a ReAct Agent?\n\nA ReAct Agent is an AI Agent built using the ReAct (Reasoning + Acting) pattern - the most common pattern for building AI Agents. It is not a single LLM call. It is a loop around an LLM, where the LLM is given a list of tools it can recommend. At each step, the LLM reasons about what to do and recommends a tool. The loop runs the tool, appends the result back to the memory, and the LLM reasons over it on the next turn.\n\nLet's decompose the term: [...] ReAct Agent = Reasoning + Acting + Agent\n\nReasoning is the thinking part - the LLM figures out what to do next. Acting is the doing part - the LLM picks a tool, and the loop calls it. Agent is the wrapper around the LLM that runs this loop, executes the tools, and feeds the results back.\n\nIn simple words:\n\nReAct Agent = LLM + Tools + A loop that lets the LLM think, act, and observe until the task is done. [...] \n## ReAct Agent vs AI Agent\nReAct is a pattern for building that loop, where the LLM follows a Thought - Action - Observation cycle. At every step, the LLM first writes its reasoning (the Thought), then picks a tool (the Action), then reads the result (the Observation), then thinks again. The reasoning is explicit, step by step, and visible at every turn. That explicit step-by-step reasoning is Chain-of-Thought (CoT) Prompting surfaced inside the agent loop.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The pattern’s core steps are Thought, Action, Observation, repeated until completion.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "caf71cf9-6b34-49ae-bdf5-2732fc2a5577",
+     "url": "https://blckalpaca.at/en/knowledge-base/ai-agents/agent-architectures-overview/react-pattern-erklaert",
+     "title": "The ReAct Pattern: Thought, Action, Observation | Blck Alpaca",
+     "quote": "The ReAct pattern (Reasoning and Acting) is an agent design pattern in which an LLM alternates between reasoning (Thought), calling a tool (Action) and reading the result back (Observation). This loop repeats until the agent produces a final answer.",
+     "context": "# The ReAct Pattern: Thought, Action, Observation\n## Key Takeaways\nThe ReAct pattern (Reasoning and Acting) is an agent design pattern in which an LLM alternates between reasoning (Thought), calling a tool (Action) and reading the result back (Observation). This loop repeats until the agent produces a final answer. It was introduced by Yao et al. (arXiv:2210.03629, October 2022, ICLR 2023). The reasoning steers the choice of tool, and the tool observations correct the reasoning. [...] \n- What it is: A loop of Thought, Action and Observation in which an LLM interleaves thinking and acting and uses tools within the same context.\n- What it is good for: Tool-supported, factually grounded tasks with a fully traceable history. ReAct is the standard starting point for agent projects.\n- What to watch out for: Infinite loops, reasoning drift and hallucinated tool arguments; mitigated with hard iteration limits and function calling. [...] \n## The loop in detail: Thought, Action, Observation\n| Step | Meaning | Who produces it |\n|---|---|---|\n| Thought | Free-text reasoning: the agent considers what it needs to do next and why. Updates only the internal context, not the environment. | LLM |\n| Action | A concrete tool call with arguments (e.g. search, API call, database query) or `Finish[Answer]` to terminate. | LLM |\n| Observation | The result of the action returned by the environment (search hits, API response, error message). Feeds into the next Thought. | Environment / Tool |",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 5.5,
+ "tokens": 2391,
+ "cost_usd": 0.00098967
+}

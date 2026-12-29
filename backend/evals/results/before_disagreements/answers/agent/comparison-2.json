@@ -1,0 +1,366 @@
+{
+ "question_id": "comparison-2",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Hybrid search can outperform both dense embeddings and BM25 in specialized domains that require both semantic understanding and exact term matching.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "What Is Hybrid Search in RAG Systems?\nHybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches.",
+     "context": "What Is Hybrid Search in RAG Systems?\nHybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches. When a user submits a query, the system runs it through multiple retrieval pathways simultaneously, then intelligently merges the results.",
+     "point": "Hybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "f98f75f6-db4c-42a6-8e77-edb033d84724",
+     "url": "https://redis.io/en/blog/hybrid-search-benefits-rag-systems",
+     "title": "Hybrid search benefits: Why RAG systems need both methods",
+     "quote": "Hybrid search works well for technical docs, legal/medical retrieval requiring exact terminology, and RAG systems where you need both semantic understanding and keyword precision.",
+     "context": "You'll get improved retrieval accuracy, more precise context selection, and reliable performance across query types. Hybrid search works well for technical docs, legal/medical retrieval requiring exact terminology, and RAG systems where you need both semantic understanding and keyword precision.",
+     "point": "It performs well for technical, legal, and medical documents requiring exact terminology along with semantic understanding."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "Technical documentation, legal contracts, medical records—specialized domains contain unique terminology that general-purpose embedding models may not understand well.",
+     "context": "Technical documentation, legal contracts, medical records—specialized domains contain unique terminology that general-purpose embedding models may not understand well.",
+     "point": "Specialized domains with unique terminology are better handled when combining lexical and vector search."
+    },
+    {
+     "sub_question": 4,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents",
+     "context": "r heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "A comprehensive benchmark on financial text-and-table documents demonstrates that hybrid retrieval with reranking outperforms single-stage methods and BM25 outperforms dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states hybrid search works well in domains requiring both semantic and keyword precision and notes it outperforms single-stage methods.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "BM25 achieves the best overall retrieval quality and the lowest latency among the three methods in the benchmark cited.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4cb83192-ae20-43b7-bce3-2921d50194c5",
+     "url": "https://www.linkedin.com/posts/ali-sher-aamir_opensource-rag-informationretrieval-activity-7513336569823535118-e_3U",
+     "title": "RAG Retrieval Benchmark: Comparing BM25, Dense, and Hybrid Search | Ali Sher posted on the topic | LinkedIn",
+     "quote": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "context": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "point": "BM25 can achieve the best overall retrieval quality and lowest latency compared to dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly attributes the best overall retrieval quality and lowest latency to BM25.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Dense embeddings provide compact vectors that encode meaning, enabling semantic similarity matching.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c1f1c179-500e-48ff-9834-99549c1d5d7b",
+     "url": "https://en.wikipedia.org/?curid=75229858",
+     "title": "Retrieval-augmented generation",
+     "quote": "Dense vectors, which encode meaning, are more compact and contain fewer zeros.",
+     "context": "These methods focus on the encoding of text as either dense or sparse vectors. Sparse vectors, which encode the identity of a word, are typically dictionary-length and contain mostly zeros. Dense vectors, which encode meaning, are more compact and contain fewer zeros. Various enhancements can improve the way similarities are calculated in the vector stores (databases).[9]",
+     "point": "Dense vectors are compact and encode meaning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states dense vectors encode meaning and are compact, and the implication of dense vectors in this context is semantic similarity matching.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense vectors are compact and contain fewer zeros while encoding meaning.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c1f1c179-500e-48ff-9834-99549c1d5d7b",
+     "url": "https://en.wikipedia.org/?curid=75229858",
+     "title": "Retrieval-augmented generation",
+     "quote": "Dense vectors, which encode meaning, are more compact and contain fewer zeros.",
+     "context": "These methods focus on the encoding of text as either dense or sparse vectors. Sparse vectors, which encode the identity of a word, are typically dictionary-length and contain mostly zeros. Dense vectors, which encode meaning, are more compact and contain fewer zeros. Various enhancements can improve the way similarities are calculated in the vector stores (databases).[9]",
+     "point": "Dense vectors are compact and encode meaning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote verbatim confirms dense vectors are compact, contain fewer zeros, and encode meaning.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Semantic (vector) search understands meaning and context and can capture synonyms and related concepts.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "Semantic (Vector) Search\n- Understands meaning and context\n- Catches synonyms and related concepts\n- Can miss specific terms and entities\n- Sometimes retrieves \"similar but wrong\" content",
+     "context": "Semantic (Vector) Search\n- Understands meaning and context\n- Catches synonyms and related concepts\n- Can miss specific terms and entities\n- Sometimes retrieves \"similar but wrong\" content",
+     "point": "Dense vector search understands context and synonyms, but can miss specific terms and retrieve similar but incorrect content."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly confirms semantic search understands meaning, context, and catches synonyms and related concepts.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Dense vector search can miss specific terms and entities and may retrieve similar but incorrect content.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "Semantic (Vector) Search\n- Understands meaning and context\n- Catches synonyms and related concepts\n- Can miss specific terms and entities\n- Sometimes retrieves \"similar but wrong\" content",
+     "context": "Semantic (Vector) Search\n- Understands meaning and context\n- Catches synonyms and related concepts\n- Can miss specific terms and entities\n- Sometimes retrieves \"similar but wrong\" content",
+     "point": "Dense vector search understands context and synonyms, but can miss specific terms and retrieve similar but incorrect content."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote identifies that semantic (vector) search can miss specific terms and retrieve similar but wrong content.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 can achieve the best overall retrieval quality with nDCG@10 of 0.6519.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4cb83192-ae20-43b7-bce3-2921d50194c5",
+     "url": "https://www.linkedin.com/posts/ali-sher-aamir_opensource-rag-informationretrieval-activity-7513336569823535118-e_3U",
+     "title": "RAG Retrieval Benchmark: Comparing BM25, Dense, and Hybrid Search | Ali Sher posted on the topic | LinkedIn",
+     "quote": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "context": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "point": "BM25 can achieve the best overall retrieval quality and lowest latency compared to dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly confirms the nDCG@10 value and the status of BM25 as the best overall retrieval quality.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 has the lowest latency at 40.1 ms per query.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4cb83192-ae20-43b7-bce3-2921d50194c5",
+     "url": "https://www.linkedin.com/posts/ali-sher-aamir_opensource-rag-informationretrieval-activity-7513336569823535118-e_3U",
+     "title": "RAG Retrieval Benchmark: Comparing BM25, Dense, and Hybrid Search | Ali Sher posted on the topic | LinkedIn",
+     "quote": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "context": "BM25\n- Best overall retrieval quality\n- nDCG@10: 0.6519\n- Lowest latency: 40.1 ms/query",
+     "point": "BM25 can achieve the best overall retrieval quality and lowest latency compared to dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms both the latency value and the claim that it is the lowest.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 outperforms state-of-the-art dense retrieval on financial documents.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates",
+     "context": "nd adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "BM25 can outperform dense retrieval on specific document types like financial documents."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that BM25 outperforms state-of-the-art dense retrieval on financial documents.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 relies on exact word matches and fails when users use synonyms.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e2698923-a609-4700-80ae-21f2388602a3",
+     "url": "https://rajivshah.com/blog/rag-agentic-world.html",
+     "title": "RAG Retrieval Deep Dive: BM25, Embeddings, and the Power of Agentic Search – Rajiv Shah - rajistics blog",
+     "quote": "Because it relies on exact word matches, it fails when users use synonyms. If a user searches for “Physician” but the documents only contain “Doctor,” BM25 will return zero results.",
+     "context": "The limitations of BM25 are exposed. Because it relies on exact word matches, it fails when users use synonyms. If a user searches for “Physician” but the documents only contain “Doctor,” BM25 will return zero results.",
+     "point": "BM25 is limited by its reliance on exact word matches, causing it to fail when synonyms are used."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text directly states that BM25 relies on exact word matches and fails when synonyms are used.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "BM25 also struggles with acronyms such as \"IBM\" versus \"International Business Machines\".",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e2698923-a609-4700-80ae-21f2388602a3",
+     "url": "https://rajivshah.com/blog/rag-agentic-world.html",
+     "title": "RAG Retrieval Deep Dive: BM25, Embeddings, and the Power of Agentic Search – Rajiv Shah - rajistics blog",
+     "quote": "Similarly, it struggles with acronyms like “IBM” vs “International Business Machines.”",
+     "context": "Similarly, it struggles with acronyms like “IBM” vs “International Business Machines.” Despite this, Shah argues BM25 is a “very strong baseline” that often beats complex neural models on specific keyword-heavy datasets.",
+     "point": "BM25 also struggles with acronym handling compared to semantic approaches."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text confirms that BM25 struggles with acronyms like IBM versus International Business Machines.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Hybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "What Is Hybrid Search in RAG Systems?\nHybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches.",
+     "context": "What Is Hybrid Search in RAG Systems?\nHybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches. When a user submits a query, the system runs it through multiple retrieval pathways simultaneously, then intelligently merges the results.",
+     "point": "Hybrid search combines lexical and semantic retrieval methods to leverage the strengths of both approaches."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote matches the claim about hybrid search combining lexical and semantic retrieval methods.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Hybrid search works well for technical documentation, legal contracts, and medical records that require exact terminology.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "f98f75f6-db4c-42a6-8e77-edb033d84724",
+     "url": "https://redis.io/en/blog/hybrid-search-benefits-rag-systems",
+     "title": "Hybrid search benefits: Why RAG systems need both methods",
+     "quote": "Hybrid search works well for technical docs, legal/medical retrieval requiring exact terminology, and RAG systems where you need both semantic understanding and keyword precision.",
+     "context": "You'll get improved retrieval accuracy, more precise context selection, and reliable performance across query types. Hybrid search works well for technical docs, legal/medical retrieval requiring exact terminology, and RAG systems where you need both semantic understanding and keyword precision.",
+     "point": "It performs well for technical, legal, and medical documents requiring exact terminology along with semantic understanding."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly supports that hybrid search is effective for technical documentation and legal/medical retrieval requiring exact terminology.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Specialized domains contain unique terminology that general-purpose embedding models may not understand well, benefiting from hybrid search.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "59dd1949-a721-4e00-bd86-08d958052bff",
+     "url": "https://www.chatrag.ai/blog/2026-02-23-5-reasons-hybrid-search-transforms-rag-systems-and-why-single-method-retrieval-falls-short",
+     "title": "5 Reasons Hybrid Search Transforms RAG Systems (And Why Single-Method Retrieval Falls Short) | ChatRAG Blog",
+     "quote": "Technical documentation, legal contracts, medical records—specialized domains contain unique terminology that general-purpose embedding models may not understand well.",
+     "context": "Technical documentation, legal contracts, medical records—specialized domains contain unique terminology that general-purpose embedding models may not understand well.",
+     "point": "Specialized domains with unique terminology are better handled when combining lexical and vector search."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that specialized domains like these contain unique terminology that general-purpose models may not grasp well.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "A two‑stage pipeline combining hybrid retrieval with neural reranking outperforms all single‑stage methods in recall and MRR.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents",
+     "context": "r heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "A comprehensive benchmark on financial text-and-table documents demonstrates that hybrid retrieval with reranking outperforms single-stage methods and BM25 outperforms dense retrieval."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote confirms the performance metrics for this specific financial benchmark, but does not state it outperforms all possible single-stage methods globally.",
+   "removed": true
+  },
+  {
+   "sub_question": 3,
+   "text": "On the evaluated benchmark, a two‑stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single‑stage methods by a large margin.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents",
+     "context": "r heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "A comprehensive benchmark on financial text-and-table documents demonstrates that hybrid retrieval with reranking outperforms single-stage methods and BM25 outperforms dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states these exact metrics and performance comparison for the two-stage pipeline on the evaluated benchmark.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Benchmark results show that hybrid retrieval with reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, surpassing single‑stage methods.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents",
+     "context": "r heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "A comprehensive benchmark on financial text-and-table documents demonstrates that hybrid retrieval with reranking outperforms single-stage methods and BM25 outperforms dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the specific benchmark results and the conclusion that it outperformed the single-stage methods tested.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "The same benchmark indicates that BM25 outperforms dense retrieval on financial documents.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "2224db47-f598-41a8-804f-72a57b5c5f69",
+     "url": "https://arxiv.org/abs/2604.01733v1",
+     "title": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+     "quote": "Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents",
+     "context": "r heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@\\(k\\), MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing. Our results show that (1) a two-stage pipeline combining hybrid retrieval with neural reranking achieves Recall@5 of 0.816 and MRR@3 of 0.605, outperforming all single-stage methods by a large margin; (2) BM25 outperforms state-of-the-art dense retrieval on financial documents, challenging the common assumption that semantic search universally dominates; and (3) query expansion methods (HyDE, multi-query) and adaptive retrieval provide limited benefit for precise numerical queries, while contextual retrieval yields consistent gains. We provide ablation studies on fusion methods and reranker depth, actionable cost-accuracy recommendations, and release our full benchmark code.",
+     "point": "A comprehensive benchmark on financial text-and-table documents demonstrates that hybrid retrieval with reranking outperforms single-stage methods and BM25 outperforms dense retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that BM25 outperforms state-of-the-art dense retrieval on financial documents within that benchmark.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 16,
+  "partial": 1
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 51.2,
+ "tokens": 21469,
+ "cost_usd": 0.014073
+}

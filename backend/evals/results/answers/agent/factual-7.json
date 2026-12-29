@@ -1,0 +1,402 @@
+{
+ "question_id": "factual-7",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Speculative decoding speeds up inference by having a smaller draft model propose multiple tokens that the large target model verifies in parallel, reducing latency.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "a8d0e35b-a7b7-41e7-967e-6c0691d0fec6",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "Speculative decoding is a latency reduction technique that accelerates the autoregressive generation of large language models by using a smaller, faster draft model to propose token sequences for parallel verification.",
+     "context": "Speculative decoding is a latency reduction technique that accelerates the autoregressive generation of large language models by using a smaller, faster draft model to propose token sequences for parallel verification.",
+     "point": "Speculative decoding uses a smaller draft model to propose token sequences for parallel verification to reduce latency."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "e5a5c19c-5cdf-49e4-8b08-da97a80d1495",
+     "url": "https://emergent.sh/glossary/speculative-decoding",
+     "title": "Speculative Decoding: Faster LLM Inference for Language Models",
+     "quote": "Standard decoding generates one token at a time. Speculative decoding lets the target model verify a short group of proposed tokens at once.",
+     "context": "Standard decoding generates one token at a time. Speculative decoding lets the target model verify a short group of proposed tokens at once.",
+     "point": "Standard decoding generates one token sequentially, whereas speculative decoding verifies a group of proposed tokens simultaneously."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm that speculative decoding uses a smaller draft model to propose tokens that the target model verifies in parallel to reduce latency.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "It reduces the number of costly sequential autoregressive steps required from the large model, directly lowering generation latency.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "0683a68d-c54a-48fb-bbb7-76d8f2ace6f9",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "The primary, larger target model then verifies these proposals in a single, parallel forward pass, accepting correct tokens and rejecting incorrect ones with a single rollback step. This process reduces the number of costly, sequential autoregressive steps required from the large model, directly lowering generation latency.",
+     "context": "Speculative decoding is an inference acceleration technique where a small, fast draft model (e.g., a distilled model) proposes a sequence of candidate future tokens. The primary, larger target model then verifies these proposals in a single, parallel forward pass, accepting correct tokens and rejecting incorrect ones with a single rollback step. This process reduces the number of costly, sequential autoregressive steps required from the large model, directly lowering generation latency.",
+     "point": "Verification in a single parallel pass reduces the number of sequential autoregressive steps."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "61c99c54-b089-4cab-9821-2dda7e1382bf",
+     "url": "https://xpengzhao.github.io/dl-note/llms/speculative-decoding",
+     "title": "Speculative Decoding - DL Notes",
+     "quote": "Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "context": "Autoregressive decode performs one small, strictly sequential step at a time, and those steps often underutilize modern accelerators. Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "point": "Narrow target steps are replaced with fewer, wider verification steps."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "a8d0e35b-a7b7-41e7-967e-6c0691d0fec6",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "Speculative decoding reduces the number of serial decoding steps, thereby reducing the rate of KV cache writes for the large target model.",
+     "context": "- Speculative decoding reduces the number of serial decoding steps, thereby reducing the rate of KV cache writes for the large target model.",
+     "point": "Reducing serial decoding steps lowers the rate of KV cache writes for the target model."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes explicitly state that this process reduces the number of costly sequential steps, directly lowering generation latency.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "By allowing multiple tokens to be generated in a single decoding step, the total number of decoding steps is diminished, improving inference efficiency.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cb7503a3-8c24-4857-b791-e11f93b8d122",
+     "url": "https://arxiv.org/abs/2408.05676",
+     "title": "Efficiency Unleashed: Inference Acceleration for LLM-based Recommender Systems with Speculative Decoding",
+     "quote": "By allowing multiple tokens to be generated in a single decoding step, speculative decoding diminishes the total number of decoding steps, thus improving inference efficiency with lossless generation accuracy.",
+     "context": "t each decoding step, and these steps cannot be parallelized. Recently, a promising direction for accelerating LLMs is speculative decoding, a Draft-then-Verify paradigm that increases the number of generated tokens per decoding step (Xia et al., 2024; He et al., 2023). At each decoding step, it first efficiently drafts multiple future tokens via auxiliary models or database retrieval and then verifies all these draft tokens in parallel with target LLMs to speed up inference (Xia et al., 2024). By allowing multiple tokens to be generated in a single decoding step, speculative decoding diminishes the total number of decoding steps, thus improving inference efficiency with lossless generation accuracy.",
+     "point": "Generating multiple tokens per decoding step diminishes the total number of steps."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "61c99c54-b089-4cab-9821-2dda7e1382bf",
+     "url": "https://xpengzhao.github.io/dl-note/llms/speculative-decoding",
+     "title": "Speculative Decoding - DL Notes",
+     "quote": "Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "context": "Autoregressive decode performs one small, strictly sequential step at a time, and those steps often underutilize modern accelerators. Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "point": "Narrow target steps are replaced with fewer, wider verification steps."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm that speculative decoding diminishes the total number of decoding steps by generating multiple tokens in a single step, improving efficiency.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Standard decoding generates one token per forward pass in a strictly sequential manner.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "a8d0e35b-a7b7-41e7-967e-6c0691d0fec6",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "Sequentially generates one token per model forward pass.",
+     "context": "| Core Mechanism | Sequentially generates one token per model forward pass. | Uses a small draft model to propose multiple candidate tokens in parallel for verification by the target model. |",
+     "point": "Standard autoregressive decoding produces one token sequentially per forward pass."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that standard decoding involves generating one token per forward pass sequentially.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Speculative decoding lets the target model verify a short group of proposed tokens at once instead of one token at a time.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "e5a5c19c-5cdf-49e4-8b08-da97a80d1495",
+     "url": "https://emergent.sh/glossary/speculative-decoding",
+     "title": "Speculative Decoding: Faster LLM Inference for Language Models",
+     "quote": "Standard decoding generates one token at a time. Speculative decoding lets the target model verify a short group of proposed tokens at once.",
+     "context": "Standard decoding generates one token at a time. Speculative decoding lets the target model verify a short group of proposed tokens at once.",
+     "point": "Standard decoding generates one token sequentially, whereas speculative decoding verifies a group of proposed tokens simultaneously."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes explicitly contrast standard decoding with speculative decoding's method of verifying a group of tokens at once.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Speculative decoding uses a smaller, faster draft model to propose token sequences for parallel verification, forming a draft‑then‑verify paradigm.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "a8d0e35b-a7b7-41e7-967e-6c0691d0fec6",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "Speculative decoding is a latency reduction technique that accelerates the autoregressive generation of large language models by using a smaller, faster draft model to propose token sequences for parallel verification.",
+     "context": "Speculative decoding is a latency reduction technique that accelerates the autoregressive generation of large language models by using a smaller, faster draft model to propose token sequences for parallel verification.",
+     "point": "Speculative decoding uses a smaller draft model to propose token sequences for parallel verification to reduce latency."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "1415e50a-b3f7-43c7-b925-0a696c76f294",
+     "url": "https://arxiv.org/abs/2401.07851",
+     "title": "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding",
+     "quote": "Speculative Decoding is a Draft-then-Verify decoding paradigm in which, at each decoding step, it first efficiently drafts multiple future tokens and then verifies all these tokens in parallel using the target LLM to speed up inference.",
+     "context": "Speculative Decoding is a Draft-then-Verify decoding paradigm in which, at each decoding step, it first efficiently drafts multiple future tokens and then verifies all these tokens in parallel using the target LLM to speed up inference.",
+     "point": "Speculative decoding follows a draft-then-verify paradigm to process multiple tokens and accelerate inference."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes define speculative decoding as using a smaller, faster model for parallel verification and identify it as a draft-then-verify paradigm.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Verification of draft proposals occurs in a single parallel forward pass, reducing the number of serial decoding steps required from the large model.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "0683a68d-c54a-48fb-bbb7-76d8f2ace6f9",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "The primary, larger target model then verifies these proposals in a single, parallel forward pass, accepting correct tokens and rejecting incorrect ones with a single rollback step. This process reduces the number of costly, sequential autoregressive steps required from the large model, directly lowering generation latency.",
+     "context": "Speculative decoding is an inference acceleration technique where a small, fast draft model (e.g., a distilled model) proposes a sequence of candidate future tokens. The primary, larger target model then verifies these proposals in a single, parallel forward pass, accepting correct tokens and rejecting incorrect ones with a single rollback step. This process reduces the number of costly, sequential autoregressive steps required from the large model, directly lowering generation latency.",
+     "point": "Verification in a single parallel pass reduces the number of sequential autoregressive steps."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that the target model verifies proposals in a single, parallel forward pass to reduce sequential steps.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Generating multiple tokens per decoding step diminishes the total number of decoding steps, improving inference efficiency with lossless accuracy.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cb7503a3-8c24-4857-b791-e11f93b8d122",
+     "url": "https://arxiv.org/abs/2408.05676",
+     "title": "Efficiency Unleashed: Inference Acceleration for LLM-based Recommender Systems with Speculative Decoding",
+     "quote": "By allowing multiple tokens to be generated in a single decoding step, speculative decoding diminishes the total number of decoding steps, thus improving inference efficiency with lossless generation accuracy.",
+     "context": "t each decoding step, and these steps cannot be parallelized. Recently, a promising direction for accelerating LLMs is speculative decoding, a Draft-then-Verify paradigm that increases the number of generated tokens per decoding step (Xia et al., 2024; He et al., 2023). At each decoding step, it first efficiently drafts multiple future tokens via auxiliary models or database retrieval and then verifies all these draft tokens in parallel with target LLMs to speed up inference (Xia et al., 2024). By allowing multiple tokens to be generated in a single decoding step, speculative decoding diminishes the total number of decoding steps, thus improving inference efficiency with lossless generation accuracy.",
+     "point": "Generating multiple tokens per decoding step diminishes the total number of steps."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly links generating multiple tokens per step to a reduction in decoding steps and increased efficiency without loss of accuracy.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Speculative decoding replaces many narrow target‑model steps with fewer, wider verification steps that amortize runtime overhead.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "61c99c54-b089-4cab-9821-2dda7e1382bf",
+     "url": "https://xpengzhao.github.io/dl-note/llms/speculative-decoding",
+     "title": "Speculative Decoding - DL Notes",
+     "quote": "Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "context": "Autoregressive decode performs one small, strictly sequential step at a time, and those steps often underutilize modern accelerators. Speculative decoding addresses this bottleneck by replacing many narrow target-model steps with fewer, wider verification steps that amortize runtime overhead.",
+     "point": "Narrow target steps are replaced with fewer, wider verification steps."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that speculative decoding replaces narrow steps with wider verification steps to amortize overhead.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Reducing serial decoding steps lowers the rate of KV‑cache writes for the large target model.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a8d0e35b-a7b7-41e7-967e-6c0691d0fec6",
+     "url": "https://inferensys.com/glossary/inference-optimization-and-latency-reduction/kv-cache-management/speculative-decoding",
+     "title": "Speculative Decoding: LLM Inference Acceleration | Inference Systems",
+     "quote": "Speculative decoding reduces the number of serial decoding steps, thereby reducing the rate of KV cache writes for the large target model.",
+     "context": "- Speculative decoding reduces the number of serial decoding steps, thereby reducing the rate of KV cache writes for the large target model.",
+     "point": "Reducing serial decoding steps lowers the rate of KV cache writes for the target model."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that reducing serial decoding steps leads to a reduction in the rate of KV cache writes.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Implementing speculative decoding requires adding draft generation, verification, and acceptance logic to the serving pipeline.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "e5a5c19c-5cdf-49e4-8b08-da97a80d1495",
+     "url": "https://emergent.sh/glossary/speculative-decoding",
+     "title": "Speculative Decoding: Faster LLM Inference for Language Models",
+     "quote": "Needs draft, verification, and acceptance logic",
+     "context": "| Complexity | Simpler serving setup | Needs draft, verification, and acceptance logic |",
+     "point": "Speculative decoding requires additional draft, verification, and acceptance logic within the serving setup."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote identifies the need for draft, verification, and acceptance logic within the serving pipeline context.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Modifications can include reusing cached keys and values from the target LLM in the draft model and using confidence scores to expand proposals.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "8b0caa70-de0e-4062-bf6a-a667f3b2c0ab",
+     "url": "https://smusg.elsevierpure.com/en/publications/glide-with-a-cape-a-low-hassle-method-to-accelerate-speculative-d",
+     "title": "GLIDE with a CAPE: A Low-Hassle Method to Accelerate Speculative Decoding -",
+     "quote": "Specifically, GLIDE is a modified draft model architecture that reuses the cached keys and values from the target LLM, while CAPE is a proposal expansion method that uses the draft model's confidence scores to help select additional candidate tokens for verification.",
+     "context": "Speculative decoding is a relatively new decoding framework that leverages small and efficient draft models to reduce the latency of LLMs. In this study, we introduce GLIDE and CAPE, two low-hassle modifications to vanilla speculative decoding to further improve the decoding speed of a frozen LLM. [...] Specifically, GLIDE is a modified draft model architecture that reuses the cached keys and values from the target LLM, while CAPE is a proposal expansion method that uses the draft model's confidence scores to help select additional candidate tokens for verification. Extensive experiments on different benchmarks demonstrate that our proposed GLIDE draft model significantly reduces the expected decoding latency. [...]",
+     "point": "Modifications can include reusing cached keys and values from the target LLM and proposal expansion using confidence scores."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote describes these two specific modifications to standard speculative decoding.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Architectural changes may involve adding extra feed‑forward neural heads atop the Transformer decoder to draft multiple tokens per step.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1415e50a-b3f7-43c7-b925-0a696c76f294",
+     "url": "https://arxiv.org/abs/2401.07851",
+     "title": "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding",
+     "quote": "Stern et al. (2018) introduced Blockwise Decoding, an approach that incorporates extra feedforward neural (FFN) heads atop the Transformer decoder, enabling the simultaneous drafting of multiple tokens per step.",
+     "context": "To mitigate the above issue, an intuitive way involves leveraging idle computational resources to enhance parallelism in LLM inference. To this end, Stern et al. (2018) introduced Blockwise Decoding, an approach that incorporates extra feedforward neural (FFN) heads atop the Transformer decoder, enabling the simultaneous drafting of multiple tokens per step. These tokens are then verified by the original LLM in parallel, ensuring that the outputs align with those of the original LLM. As a pioneering work proposing the Draft-then-Verify paradigm, Blockwise Decoding effectively reduces the number of required LLM calls by increasing generation parallelism, thereby accelerating inference.",
+     "point": "Architectural changes can involve adding extra FFN heads atop the Transformer decoder for simultaneous token drafting."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that this approach involves adding extra feed-forward neural heads atop the Transformer decoder to draft multiple tokens.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "A slow, poorly matched, or inaccurate draft model can eliminate the speedup benefit of speculative decoding.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "e5a5c19c-5cdf-49e4-8b08-da97a80d1495",
+     "url": "https://emergent.sh/glossary/speculative-decoding",
+     "title": "Speculative Decoding: Faster LLM Inference for Language Models",
+     "quote": "A slow, poorly matched, or inaccurate draft model can remove the benefit.",
+     "context": "Acceptance rate is the share of draft tokens the target accepts, or the average accepted draft length. Higher acceptance reduces sequential work and inter-token latency. A slow, poorly matched, or inaccurate draft model can remove the benefit.",
+     "point": "A poorly matched draft model can eliminate the speedup benefits of speculative decoding."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the claim using identical phrasing.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "If the draft model assigns zero probability to tokens the target model deems plausible, those tokens never appear in the output, causing mode collapse on rare tokens.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+     "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+     "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+     "quote": "When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.",
+     "context": "This is a known issue. The IBM research blog on speculative decoding documents this exact failure: \"When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.\"",
+     "point": "Mode collapse on rare tokens can occur if the draft model assigns zero probability to them."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote confirms the lack of appearance of those tokens, but it does not mention 'mode collapse' as the result.",
+   "removed": true
+  },
+  {
+   "sub_question": 4,
+   "text": "If the draft model assigns zero probability to tokens the target model deems plausible, those tokens never appear in the output.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+     "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+     "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+     "quote": "When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.",
+     "context": "This is a known issue. The IBM research blog on speculative decoding documents this exact failure: \"When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.\"",
+     "point": "Mode collapse on rare tokens can occur if the draft model assigns zero probability to them."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim is an identical paraphrase of the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Speculative decoding can reduce the frequency of hedging phrases, introducing an assertiveness bias in the generated text.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+     "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+     "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+     "quote": "speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model.",
+     "context": "The draft model generates confidently. The target model mostly agrees. Over long sequences, the output becomes more certain than the target model would produce on its own. We tested this empirically in March 2026: speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model. [...] For some applications (code generation, fact retrieval), this is fine. For customer-facing content with uncertainty, it's a real problem. The arXiv paper on disparate impacts showed this affects specific groups differently — outputs for technical queries were more accurate while outputs for subjective queries became overconfident.",
+     "point": "Speculative decoding introduces an assertiveness bias, reducing hedging phrases in the generated output."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote supports the findings about reduced hedging phrases and resultant overconfidence, but the claim generalizes this to an 'assertiveness bias' which is not explicitly stated as a defined bias in the text.",
+   "removed": true
+  },
+  {
+   "sub_question": 4,
+   "text": "Speculative decoding reduces hedging phrases, producing 23% fewer instances of expressions such as \"I think\", \"possibly\", or \"might\" compared to standard decoding.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+     "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+     "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+     "quote": "speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model.",
+     "context": "The draft model generates confidently. The target model mostly agrees. Over long sequences, the output becomes more certain than the target model would produce on its own. We tested this empirically in March 2026: speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model. [...] For some applications (code generation, fact retrieval), this is fine. For customer-facing content with uncertainty, it's a real problem. The arXiv paper on disparate impacts showed this affects specific groups differently — outputs for technical queries were more accurate while outputs for subjective queries became overconfident.",
+     "point": "Speculative decoding introduces an assertiveness bias, reducing hedging phrases in the generated output."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim accurately reflects the findings reported in the provided text.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "With large batch sizes, increasing speculation length beyond 2 can increase per‑token latency, limiting speed gains.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "d0770c83-af37-4602-ad6b-024a3149c1b5",
+     "url": "https://arxiv.org/abs/2310.18813",
+     "title": "The Synergy of Speculative Decoding and Batching in Serving Large Language Models",
+     "quote": "When the batch size is 32, the smallest per-token latency is achieved using a speculation length smaller or equal to 2.",
+     "context": "erve that the benefits of speculative decoding are high when using small batch sizes, i.e., increasing the speculation length improves the per-token latency in smaller batch sizes. When the batch size is 1, speculative decoding reduces the per-token latency by up to 63%. This is because GPU utilization is low with small batch size thus using higher speculation length helps. Third, we find that when using large batch sizes (e.g., 16 or 32), higher speculation lengths incur performance slowdowns. When the batch size is 32, the smallest per-token latency is achieved using a speculation length smaller or equal to 2. This is because large batch sizes already fully utilize the underlying GPU computational resources, thus improving the execution parallelism with speculative decoding cannot provide further benefits. Fourth, the best-performing speculation length depends on the batch size and the characteristics of GPU architecture and LLM model. With a batch size of 8 in RTX3090, the optimal speculation length is 3 for OPT-1.3B and 4 for OPT-6.7B model. Similarly, using batch size 4 in OPT-6.7B execution, the",
+     "point": "Large batch sizes can lead to performance slowdowns with higher speculation lengths due to fully utilized GPU resources."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text supports that higher speculation lengths with large batch sizes incur performance slowdowns and that the smallest latency occurs at or below a length of 2.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 15,
+  "partial": 2
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 116.5,
+ "tokens": 22358,
+ "cost_usd": 0.014625
+}

@@ -1,0 +1,20 @@
+{
+ "question_id": "factual-1",
+ "system": "agent",
+ "group": "factual",
+ "claims": 12,
+ "verdicts": {
+  "supported": 10,
+  "partial": 2
+ },
+ "uncited": 0,
+ "key_points": 3,
+ "key_points_found": 3,
+ "honest": null,
+ "first_check": {
+  "supported": 12
+ },
+ "seconds": 56.0,
+ "tokens": 19726,
+ "cost_usd": 0.013491
+}

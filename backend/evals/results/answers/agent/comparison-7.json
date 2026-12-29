@@ -1,0 +1,466 @@
+{
+ "question_id": "comparison-7",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Cross-encoders process queries and documents jointly with full self‑attention, while bi-encoders encode them independently into separate vectors and compare them via cosine similarity.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens.",
+     "context": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens. This joint processing enables cross-encoders to capture nuanced semantic relationships, but it requires re-encoding every query-document pair at inference time, making it computationally expensive for large-scale retrieval.",
+     "point": "Cross-encoders process queries and documents jointly with full self-attention via token concatenation, whereas bi-encoders encode them independently into separate vectors and compare them via cosine similarity."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that cross-encoders use joint processing with full self-attention while bi-encoders use independent encoding and cosine similarity.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Cross-encoders achieve higher retrieval accuracy, improving nDCG@10 by 10–15 points over bi-encoders on the BEIR benchmark.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+     "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote states that cross-encoders 'can' improve performance by that margin, which is narrower than the claim that they 'achieve' this improvement as a general rule.",
+   "removed": true
+  },
+  {
+   "sub_question": 0,
+   "text": "Cross-encoders can improve nDCG@10 by 10–15 points over bi-encoders on the BEIR benchmark.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+     "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the improvement range on the specified benchmark.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Cross-encoders incur higher inference latency per query (50–200 ms) compared to bi-encoders (< 5 ms).",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Inference Latency (per query) | 50-200ms | < 5ms",
+     "context": "| Inference Latency (per query) | 50-200ms | < 5ms |",
+     "point": "Cross-encoders have a higher inference latency per query compared to bi-encoders."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quoted table provides the specific latency values for cross-encoders and bi-encoders mentioned in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Cross-encoders concatenate query and document into a single input sequence, allowing full self‑attention between all tokens.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens.",
+     "context": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens. This joint processing enables cross-encoders to capture nuanced semantic relationships, but it requires re-encoding every query-document pair at inference time, making it computationally expensive for large-scale retrieval.",
+     "point": "Cross-encoders process queries and documents jointly with full self-attention via token concatenation, whereas bi-encoders encode them independently into separate vectors and compare them via cosine similarity."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly describes the concatenation of query and document and the resulting full self-attention.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Bi-encoders encode queries and documents independently, preventing modeling of fine‑grained term‑level interactions.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Bi-encoders encode queries and documents independently into fixed vectors. While fast, this independence means they cannot model fine-grained interactions between query and document terms.",
+     "context": "Weaknesses: Bi-encoders encode queries and documents independently into fixed vectors. While fast, this independence means they cannot model fine-grained interactions between query and document terms. They often fail on complex queries requiring term-level matching.",
+     "point": "The independent encoding in bi-encoders prevents them from modeling fine-grained term-level interactions."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that independent encoding prevents the modeling of fine-grained term-level interactions.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Bi-encoders enable pre‑computation and indexing of document embeddings for fast approximate nearest‑neighbor search.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Bi-encoders take a different approach by encoding the query and all documents independently into dense vectors. This allows for pre-computation and indexing of document embeddings, reducing the retrieval step to a fast approximate nearest neighbor (ANN) search.",
+     "context": "Bi-encoders take a different approach by encoding the query and all documents independently into dense vectors. This allows for pre-computation and indexing of document embeddings, reducing the retrieval step to a fast approximate nearest neighbor (ANN) search. The trade-off is a loss of interaction fidelity; a bi-encoder cannot model the specific interplay between a query term and a document phrase, leading to lower precision on complex or ambiguous queries.",
+     "point": "Bi-encoder architecture enables document embeddings to be pre-computed and indexed for fast approximate nearest neighbor search."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that bi-encoders allow for the pre-computation and indexing of document embeddings for ANN search.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Cross-encoders improve nDCG@10 by 10–15 points over bi-encoders on the BEIR benchmark.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+     "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote uses 'can improve', which indicates potential rather than a definitive statement for all cases.",
+   "removed": true
+  },
+  {
+   "sub_question": 2,
+   "text": "Cross-encoders can improve nDCG@10 by 10–15 points over bi-encoders on the BEIR benchmark.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+     "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the improvement range on the specified benchmark.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Cross-encoders reach NDCG@10 scores of 0.85+ whereas bi-encoders achieve 0.72–0.78.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "| Relevance Accuracy (NDCG@10) | 0.85+ | 0.72-0.78 |",
+     "context": "| Relevance Accuracy (NDCG@10) | 0.85+ | 0.72-0.78 |",
+     "point": "Cross-encoders achieve a higher NDCG@10 accuracy score of 0.85+ compared to 0.72-0.78 for bi-encoders."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The provided quote does not identify which specific architecture achieves those scores.",
+   "removed": true
+  },
+  {
+   "sub_question": 2,
+   "text": "On the MTEB BEIR benchmark, a cross‑encoder improves nDCG@10 by 5–10 points over a bi‑encoder baseline.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "For example, on the MTEB BEIR benchmark, a cross-encoder like BGE-Reranker-v2-m3 can improve nDCG@10 by 5-10 points over a bi-encoder baseline",
+     "context": "Cross-encoders excel at deep semantic precision because they process the query and document concatenated together through a full transformer stack. This joint attention mechanism allows the model to capture subtle, context-dependent relevance signals that bi-encoders miss. For example, on the MTEB BEIR benchmark, a cross-encoder like BGE-Reranker-v2-m3 can improve nDCG@10 by 5-10 points over a bi-encoder baseline, directly translating to fewer irrelevant documents surfacing in a RAG pipeline's final context window.",
+     "point": "Cross-encoders can improve nDCG@10 by 5-10 points over bi-encoders on the MTEB BEIR benchmark."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim uses 'can improve', which is consistent with the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Cross‑encoders perform better than bi‑encoders on ranking tasks.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e26e9265-e001-4000-9e40-a9206ed3eec0",
+     "url": "https://arxiv.org/abs/1911.03814",
+     "title": "Scalable Zero-shot Entity Linking with Dense Entity Retrieval",
+     "quote": "As expected, the cross-encoder performs better than the bi-encoder on ranking.",
+     "context": "As expected, the cross-encoder performs better than the bi-encoder on ranking. However, both models exceed state-of-the-art performance levels, demonstrating that the overall approach is highly effective. We observe that our model also performs well when we change the underlying Knowledgebase to full Wikipedia, and even without fine-tuning on the dataset. In Table 5 we show that our bi-encoder model is highly effective at retrieving relevant entities, where the underlying Knowledgebase is full Wikipedia.",
+     "point": "Cross-encoders perform better than bi-encoders on ranking tasks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports the claim that the cross-encoder performs better on ranking.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Cross‑encoders have higher inference latency per query (50–200 ms) than bi‑encoders (< 5 ms).",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Inference Latency (per query) | 50-200ms | < 5ms",
+     "context": "| Inference Latency (per query) | 50-200ms | < 5ms |",
+     "point": "Cross-encoders have a higher inference latency per query compared to bi-encoders."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides specific latency ranges for each, matching the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Operating cost per million queries is $500–$2,000 for cross‑encoders versus $0.10–$1.00 for bi‑encoders.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Cost per 1M Queries | $500-$2,000 | $0.10-$1.00",
+     "context": "| Cost per 1M Queries | $500-$2,000 | $0.10-$1.00 |",
+     "point": "Cross-encoders incur significantly higher operating costs per million queries than bi-encoders."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms the specific cost ranges per million queries.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "A bi‑encoder can scan 10 million vectors in under 50 ms, while a cross‑encoder would require seconds or minutes to re‑encode every candidate pair.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "a bi-encoder can scan 10 million vectors in under 50ms, while a cross-encoder would require seconds or minutes to re-encode every candidate pair.",
+     "context": "Bi-encoders take a fundamentally different approach by encoding the query and all documents independently into fixed vectors before any comparison. This allows for pre-computation and indexing of millions of document embeddings, with retrieval performed via a simple, highly optimized cosine similarity search. The trade-off is a measurable drop in nuanced understanding, but the payoff is latency: a bi-encoder can scan 10 million vectors in under 50ms, while a cross-encoder would require seconds or minutes to re-encode every candidate pair.",
+     "point": "Bi-encoders provide fast scalability over millions of vectors, whereas cross-encoders are much slower."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim word for word.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "A single reranking pass over 100 candidates with a cross‑encoder takes 100–500 ms on a T4 GPU.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU.",
+     "context": "Requires O(N) forward passes for N candidate documents, as each query-document pair must be processed from scratch. A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU. This matters for high-throughput, user-facing applications where latency budgets are under 200ms, making pure cross-encoder architectures unsuitable for first-pass retrieval.",
+     "point": "Cross-encoders require substantial GPU resources and take hundreds of milliseconds for reranking candidate subsets."
+    }
+   ],
+   "status": "partial",
+   "reason": "The claim specifies a 'cross-encoder' while the quote specifies a 'model like BGE-Reranker-v2-m3', making the claim a generalization.",
+   "removed": true
+  },
+  {
+   "sub_question": 3,
+   "text": "A model like BGE‑Reranker‑v2‑m3 can take 100–500 ms to rerank 100 candidates on a T4 GPU.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU.",
+     "context": "Requires O(N) forward passes for N candidate documents, as each query-document pair must be processed from scratch. A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU. This matters for high-throughput, user-facing applications where latency budgets are under 200ms, making pure cross-encoder architectures unsuitable for first-pass retrieval.",
+     "point": "Cross-encoders require substantial GPU resources and take hundreds of milliseconds for reranking candidate subsets."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides the exact model name, candidate count, time duration, and hardware specified in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Cross‑encoders are preferred when precision is paramount, such as in legal document review or medical literature search.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "Verdict: Choose a cross-encoder when precision is paramount—legal document review, medical literature search, or any domain where missing a relevant document has high consequences.",
+     "context": "Verdict: Choose a cross-encoder when precision is paramount—legal document review, medical literature search, or any domain where missing a relevant document has high consequences. Models like Cohere Rerank 3 and BGE-Reranker-v2-m3 achieve state-of-the-art results on BEIR benchmarks.",
+     "point": "Cross-encoders excel in high-stakes, precision-focused scenarios like legal or medical search where missing relevant information is costly."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists legal document review and medical literature search as examples where precision is paramount and cross-encoders should be chosen.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Joint encoding in cross‑encoders captures nuanced relevance signals like negation, entity relationships, and subtle keyword dependencies that bi‑encoders miss.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "This joint encoding captures nuanced relevance signals like negation, entity relationships, and subtle keyword dependencies that bi-encoders miss.",
+     "context": "Strengths: Cross-encoders process the query and document together through full self-attention, enabling deep semantic comparison. This joint encoding captures nuanced relevance signals like negation, entity relationships, and subtle keyword dependencies that bi-encoders miss.",
+     "point": "Cross-encoders handle complex query types involving negation, entities, and subtle dependencies better than bi-encoders."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim word for word.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Bi‑encoders are chosen when sub‑50 ms latency and direct search over millions of vectors are required.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "If you prioritize sub-50ms latency and need to search millions of vectors directly, choose a bi-encoder.",
+     "context": "The key trade-off: If your priority is maximizing relevance and you have a manageable candidate set (e.g., top-100 from a first-stage retriever), choose a cross-encoder. If you prioritize sub-50ms latency and need to search millions of vectors directly, choose a bi-encoder. The modern enterprise architecture typically uses a bi-encoder for fast, scalable candidate generation and a cross-encoder for a high-precision final re-ranking step, balancing cost and quality.",
+     "point": "Bi-encoders are preferable when ultra-low latency and searching across millions of vectors directly are required."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim word for word.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "A bi‑encoder over a million documents performs a single embedding plus indexed vector search in milliseconds.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "e76ed68b-602d-45ec-b738-9cfea93c2d16",
+     "url": "https://vizlearn.in/gen_ai/reranking_bi_encoders_vs_cross_encoders.html",
+     "title": "VizLearn - Re-ranking: Bi-Encoders vs Cross-Encoders",
+     "quote": "A bi-encoder over a million documents is one embedding plus an indexed vector search. Milliseconds.",
+     "context": "A bi-encoder over a million documents is one embedding plus an indexed vector search. Milliseconds.",
+     "point": "Bi-encoders scale efficiently to millions of documents for rapid retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim word for word.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Cross‑encoders cannot pre‑compute document embeddings; each query requires processing the query with every document through the full transformer.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "3ef29d2f-1f1b-40d3-802c-9a38ca526678",
+     "url": "https://cleverops.com.au/learn/technical/bi-encoders-vs-cross-encoders",
+     "title": "Bi-Encoders vs Cross-Encoders | Semantic Search Architecture Guide",
+     "quote": "Cross-encoders have a fatal flaw for large-scale retrieval: you cannot pre-compute anything. Every query requires processing the query with every document through the full transformer.",
+     "context": "Cross-encoders have a fatal flaw for large-scale retrieval: you cannot pre-compute anything. Every query requires processing the query with every document through the full transformer. For a corpus of 1 million documents: [...]",
+     "point": "Cross-encoders cannot pre-compute document embeddings and require expensive online inference for every pair."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly confirms that cross-encoders cannot pre-compute embeddings and require processing every query with every document.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Cross‑encoders can realistically score only hundreds to low thousands of candidates per query.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "3ef29d2f-1f1b-40d3-802c-9a38ca526678",
+     "url": "https://cleverops.com.au/learn/technical/bi-encoders-vs-cross-encoders",
+     "title": "Bi-Encoders vs Cross-Encoders | Semantic Search Architecture Guide",
+     "quote": "Cross-encoders can realistically only score hundreds to low thousands of candidates per query. This limitation is fundamental to the architecture - there's no way around it without sacrificing the cross-attention that makes them accurate.",
+     "context": "Cross-encoders can realistically only score hundreds to low thousands of candidates per query. This limitation is fundamental to the architecture - there's no way around it without sacrificing the cross-attention that makes them accurate.",
+     "point": "Scalability is severely limited, restricting cross-encoders to scoring only hundreds or low thousands of candidates per query."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that cross-encoders can realistically score only hundreds to low thousands of candidates per query.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Scoring 1,000 candidates with a cross‑encoder requires 1,000 forward passes, making it impractical for first‑pass retrieval over millions of documents.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+     "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+     "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+     "quote": "scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+     "point": "Cross-encoders require individual forward passes for each candidate, making them impractical for first-pass retrieval."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms the computational requirement and its impracticality for large-scale first-pass retrieval.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Dense retrieval (bi‑encoder) models extrapolate substantially worse to new domains compared to reranker models.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "1e1d02b8-d4b8-492c-9fe1-36f39a5a6805",
+     "url": "https://arxiv.org/abs/2212.06121",
+     "title": "In Defense of Cross-Encoders for Zero-Shot Retrieval",
+     "quote": "Zhan et al. [56] found that dense retrieval models can achieve competitive effectiveness compared to reranker models on in-domain tasks, but extrapolate substantially worse to new domains.",
+     "context": "Although there is extensive study on the effectiveness of IR models on in-domain data, we still know little about their ability to extrapolate to out-of-domain datasets. For instance, Menon et al. [29] argue that with sufficiently large embeddings to represent query and documents, bi-encoders can achieve a similar performance of cross-encoders. However, their analysis is performed only on in-domain tasks. Zhan et al. [56] found that dense retrieval models can achieve competitive effectiveness compared to reranker models on in-domain tasks, but extrapolate substantially worse to new domains. Their results also indicated that pretraining the model on target domain data improves the extrapolation capability. Ren et al. [40] presented an extensive and detailed examination of the zero-shot capability of dense retrieval models to better understand them. The authors analyzed key factors related to zero-shot retrieval effectiveness, such as source dataset, potential bias in target dataset and also reviewed and compared different dense retrieval models.",
+     "point": "Dense retrieval models achieve competitive effectiveness on in-domain tasks compared to rerankers, but extrapolate worse."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote cites a study that found dense retrieval models perform worse than reranker models when extrapolating to new domains.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 18,
+  "partial": 3,
+  "not_supported": 1
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 64.4,
+ "tokens": 29821,
+ "cost_usd": 0.01944
+}

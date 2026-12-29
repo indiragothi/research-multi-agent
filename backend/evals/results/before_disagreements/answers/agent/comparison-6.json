@@ -1,0 +1,311 @@
+{
+ "question_id": "comparison-6",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Multi-agent LLM systems can achieve lower p99 latency than single-agent systems.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms.",
+     "context": "In our testing, we deployed both architectures in a simulated environment over 30 days. The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms. Additionally, multi-agent setups could handle 150 requests per second, compared to 80 for single-agent systems.",
+     "point": "Multi-agent systems can achieve lower p99 latency than single-agent systems in certain test environments."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text indicates the multi-agent system had a lower p99 latency in a specific test, supporting the claim that it can achieve this.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi-agent LLM systems consume more resources per task than single-agent systems.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "context": "* Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "point": "Multi-agent setups consume significantly more resources and budget due to multiple calls and coordination overhead."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that multi-agent systems cost 2 to 5 times more per task due to multiple LLM calls, redundant context, and coordination overhead.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Multi-agent LLM systems have higher risk of error propagation due to multiple failure points.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "context": "* Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "point": "Error propagation increases in multi-agent systems as more agents introduce additional failure points."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "2e8e09ff-d0c2-4592-bdc1-38c4b52b4aa9",
+     "url": "https://pratikdhanave.com/blog/posts/agent-07-multi-agent-patterns.html",
+     "title": "Multi-Agent Patterns — Pratik Dhanave",
+     "quote": "coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates)",
+     "context": "- But multi-agent adds major cost and complexity. The downsides are significant: more LLM calls (each agent, plus coordination = more cost/latency), coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates). Multi-agent multiplies the challenges of single agents. It’s a big step up in complexity and cost.",
+     "point": "Multi-agent systems suffer from coordination overhead, difficult debugging, and error propagation."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly discusses how reliability compounds downward and how mistakes propagate due to multiple interacting agents.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "The multi-agent system processed requests with an average latency of 30 ms at p99, while the single-agent system averaged 43 ms.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms.",
+     "context": "In our testing, we deployed both architectures in a simulated environment over 30 days. The multi-agent system processed requests with an average latency of 30ms at p99, while the single-agent system averaged 43ms. Additionally, multi-agent setups could handle 150 requests per second, compared to 80 for single-agent systems.",
+     "point": "Multi-agent systems can achieve lower p99 latency than single-agent systems in certain test environments."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim verbatim matches the provided quote from the text.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Single-agent setups are more cost‑efficient per token ($0.002 per token) than multi-agent alternatives ($0.01+ per token).",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "Cost Efficiency | $0.002 per token | $0.01+ per token | Single-Agent |",
+     "context": "| Feature | Single-Agent LLM | Multi-Agent LLM | Winner | |--------------------|-------------------------------|-------------------------------|-------------------| | Cost Efficiency | $0.002 per token | $0.01+ per token | Single-Agent | | Scalability | Limited | High | Multi-Agent | | Performance | 43ms p99 latency | 30ms p99 latency | Multi-Agent | | Flexibility | Low | High | Multi-Agent | | Complexity | Low | High | Single-Agent |",
+     "point": "Single-agent setups are more cost-efficient per token compared to multi-agent alternatives."
+    }
+   ],
+   "status": "supported",
+   "reason": "The table provided lists these specific cost figures and identifies the single-agent setup as the winner for cost efficiency.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Multi-agent setups cost 2 to 5 times more per task because of multiple LLM calls, redundant context, and coordination overhead.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "context": "* Multi-agent costs 2 to 5x more per task. Multiple LLM calls, redundant context, and coordination overhead add up fast.",
+     "point": "Multi-agent setups consume significantly more resources and budget due to multiple calls and coordination overhead."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim is an exact restatement of the provided quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Single-agent LLMs struggle with complex queries that require multi‑step reasoning.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "492d7e66-b207-4816-983f-b36adc433c57",
+     "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+     "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+     "quote": "Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+     "context": "- Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+     "point": "Single-agent LLMs struggle with complex queries requiring multi-step reasoning."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that single-agent LLMs struggle with complex queries requiring multi-step reasoning.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Multi-agent systems can handle complex legal processes more effectively through task decomposition.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "In essence, MAS have several advantages that can be leveraged for legal reasoning. For example, their capability for task decomposition allows them to handle complex legal processes more effectively",
+     "context": "The continuous development of MAS methods, coupled with their success in other domains, opens up new possibilities for legal tasks. In essence, MAS have several advantages that can be leveraged for legal reasoning. For example, their capability for task decomposition allows them to handle complex legal processes more effectively, which is often required in real-world scenarios. Additionally, MAS with role-based agents enable a structured division of labor that mirrors human collaboration in legal case handling. Unfortunately, few studies have explored the potential of MAS in legal tasks, and the absence of suitable evaluation methods constrains the successful transfer of MAS capabilities to the legal domain.",
+     "point": "Multi-agent systems utilize task decomposition to handle complex processes more effectively."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports the claim that MAS capability for task decomposition allows them to handle complex legal processes more effectively.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "A Meta‑LLM in a multi‑agent architecture performs macro‑level coordination, decomposing tasks for sub‑agents and providing feedback on their outputs.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs",
+     "context": "LLM agents have demonstrated strong capabilities across numerous tasks (Anthropic, 2024; Yan et al., 2024), their performance can be limited when addressing complex problems. To overcome these limitations, multi-agent systems (MAS) composed of multiple LLM agents have attracted increasing attention from researchers (Ke et al., 2025a). MAS extends beyond simple agent-environment interactions by facilitating communication among agents. MAS typically consists of a Meta-LLM and multiple sub-agents. The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs (Ke et al., 2025b). Each agent assumes a distinct role (Shinn et al., 2023) and exchanges messages with others. MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "point": "A Meta-LLM in a multi-agent system manages task decomposition and provides output feedback for sub-agents."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that the Meta-LLM handles macro-level coordination, task decomposition, and feedback.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Reliability decreases as more agents are added, with five agents at 95 % individual reliability yielding 77 % system reliability.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4aec0bb9-9446-4b7b-a7ef-c654e3bcd577",
+     "url": "https://www.crazehq.com/ai-agent/single-agent-vs-multi-agent",
+     "title": "Single-Agent vs Multi-Agent AI: How to Decide",
+     "quote": "Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "context": "* Reliability compounds downward. Five agents at 95% individual reliability = 77% system reliability. More agents, more failure points.",
+     "point": "Error propagation increases in multi-agent systems as more agents introduce additional failure points."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides the specific metrics for reliability degradation when five agents with 95% individual reliability are used.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Managing token budgets per agent and controlling associated inference costs becomes a significant operational challenge as interactions increase.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "6c081984-43f7-42bf-981e-f6a7f61d117b",
+     "url": "https://apxml.com/courses/agentic-llm-memory-architectures/chapter-5-multi-agent-systems/challenges-scaling-mas",
+     "title": "Challenges in Scaling Multi-Agent LLM Systems",
+     "quote": "As the number of interactions increases, managing token budgets per agent and controlling the associated inference costs becomes a significant operational challenge.",
+     "context": "- Token Limits and Cost: Inter-agent messages, often formatted as natural language or structured data passed through LLMs, consume context window tokens. As the number of interactions increases, managing token budgets per agent and controlling the associated inference costs becomes a significant operational challenge. The cost doesn't just scale with the number of agents but also with the frequency and complexity of their interactions.",
+     "point": "Token limits and inference costs present major operational challenges in multi-agent communication."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports the assertion that managing token budgets and inference costs becomes a significant operational challenge as interactions increase.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Multi-agent systems incur coordination overhead, harder debugging, and compounding errors due to complex inter‑agent communication.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "2e8e09ff-d0c2-4592-bdc1-38c4b52b4aa9",
+     "url": "https://pratikdhanave.com/blog/posts/agent-07-multi-agent-patterns.html",
+     "title": "Multi-Agent Patterns — Pratik Dhanave",
+     "quote": "coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates)",
+     "context": "- But multi-agent adds major cost and complexity. The downsides are significant: more LLM calls (each agent, plus coordination = more cost/latency), coordination overhead (agents must communicate/coordinate, which is itself complex and error-prone), harder debugging (many interacting agents = complex, non-deterministic behavior), and compounding errors (one agent’s mistake propagates). Multi-agent multiplies the challenges of single agents. It’s a big step up in complexity and cost.",
+     "point": "Multi-agent systems suffer from coordination overhead, difficult debugging, and error propagation."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly identifies coordination overhead, harder debugging, and compounding errors as significant downsides of multi-agent systems.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Multi-agent LLMs provide significant advantages for multi‑dimensional problems that require varied expertise.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "While powerful, single LLMs often struggle with multi-dimensional problems requiring varied expertise.\nBy combining multiple agents, each with specialized knowledge, MA-LLMs can tackle complex tasks more effectively.",
+     "context": "While powerful, single LLMs often struggle with multi-dimensional problems requiring varied expertise.\nBy combining multiple agents, each with specialized knowledge, MA-LLMs can tackle complex tasks more effectively.",
+     "point": "Multi-agent systems provide significant advantages over single-agent approaches when tackling complex, multi-dimensional problems that require specialized knowledge and varied expertise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that MA-LLMs effectively handle complex tasks requiring varied expertise where single LLMs struggle.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "In healthcare diagnostics, multi‑agent LLMs can analyze patient data from multiple perspectives, leading to more accurate diagnoses and treatment plans.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "These experts can provide multi-dimensional solutions, reducing human error and increasing efficiency. For example, MA-LLMs can analyze patient data from multiple perspectives in healthcare diagnostics, leading to more accurate diagnoses and treatment plans.",
+     "context": "These experts can provide multi-dimensional solutions, reducing human error and increasing efficiency. For example, MA-LLMs can analyze patient data from multiple perspectives in healthcare diagnostics, leading to more accurate diagnoses and treatment plans.",
+     "point": "Healthcare diagnostics benefit from MA-LLMs analyzing patient data from multiple perspectives to increase accuracy and efficiency."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly confirms this capability and its outcomes in the context of healthcare diagnostics.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Multi‑agent systems have achieved notable successes in medicine, scientific research, and social simulations.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "19b2f972-227d-4f36-b64b-02c3296295fe",
+     "url": "https://arxiv.org/abs/2509.24922v2",
+     "title": "MASLegalBench: Benchmarking Multi-Agent Systems in Deductive Legal Reasoning",
+     "quote": "MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "context": "of multiple LLM agents have attracted increasing attention from researchers (Ke et al., 2025a). MAS extends beyond simple agent-environment interactions by facilitating communication among agents. MAS typically consists of a Meta-LLM and multiple sub-agents. The Meta-LLM performs macro-level coordination, such as decomposing tasks for sub-agents and providing feedback on their outputs (Ke et al., 2025b). Each agent assumes a distinct role (Shinn et al., 2023) and exchanges messages with others. MAS have already achieved notable successes across multiple domains, including medicine (Li et al., 2025; Gawade et al., 2025), scientific research (Zhang et al., 2025), and social simulations (Yang et al., 2025; Kong et al., 2025).",
+     "point": "Application domains where multi-agent systems excel include medicine, scientific research, and social simulations."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists medicine, scientific research, and social simulations as domains where multi-agent systems have succeeded.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Multi‑agent LLMs face challenges such as complex inter‑agent communication, higher risk of compounded errors, and significant computational overheads.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "4f0f209c-d661-48f0-8211-02a50f69f0da",
+     "url": "https://telnyx.com/learn-ai/multi-agent-language-models",
+     "title": "Multi-agent LLMs—Solving problems",
+     "quote": "Despite their potential, MA-LLMs face several challenges. Inter-agent communication can be complex, and the risk of compounded errors is higher when multiple agents are involved. Additionally, computational overheads can be significant, requiring efficient algorithms and architectures.",
+     "context": "Despite their potential, MA-LLMs face several challenges. Inter-agent communication can be complex, and the risk of compounded errors is higher when multiple agents are involved. Additionally, computational overheads can be significant, requiring efficient algorithms and architectures.",
+     "point": "Added complexities and challenges include complex inter-agent communication, higher risk of compounded errors, and significant computational overheads."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly identifies these three specific challenges as being faced by MA-LLMs.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 16
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 87.7,
+ "tokens": 19776,
+ "cost_usd": 0.013752
+}

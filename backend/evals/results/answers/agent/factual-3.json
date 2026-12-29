@@ -4,137 +4,237 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "The lost-in-the-middle problem is a failure mode in which intermediate tokens receive diluted relevance scores when processing long sequences.",
+   "text": "The Lost-in-the-Middle (LITM) problem is a performance failure mode where information placed in the center of a long context window is significantly less likely to be retrieved or utilized than information at the beginning or end.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "26d710be-69c6-4b80-bb7a-14b791bbaede",
+     "source_id": "65a1882b-56e9-42ae-91ba-af789d1abb29",
      "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
      "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
-     "quote": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences.",
-     "context": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences. Mitigation strategies include strategic re-ranking to place critical documents at the extremes, semantic chunking to isolate key facts, and query-aware contextual compression to reduce the total token count, thereby shrinking the vulnerable middle region.",
-     "point": "The lost-in-the-middle problem is caused by the attention mechanism diluting relevance scores for intermediate tokens in long sequences."
+     "quote": "The Lost-in-the-Middle problem is a documented performance failure mode of large language models (LLMs) where information placed in the center of a long context window is significantly less likely to be retrieved or utilized compared to information at the beginning (primacy bias) or end (recency bias).",
+     "context": "The Lost-in-the-Middle problem is a documented performance failure mode of large language models (LLMs) where information placed in the center of a long context window is significantly less likely to be retrieved or utilized compared to information at the beginning (primacy bias) or end (recency bias). This results in a U-shaped performance curve when model accuracy is plotted against the position of relevant information within the input prompt. The phenomenon was empirically identified and named in a 2023 research paper by Liu et al., which demonstrated that even state-of-the-art models exhibit a sharp degradation in multi-document question answering and key-value retrieval tasks when the critical data resides in the middle of the context. This is not a bug in a specific model architecture b",
+     "point": "Defines the lost-in-the-middle problem as a failure mode where information in the center of a long context window is less likely to be retrieved or utilized than information at the beginning or end."
     }
    ],
    "status": "supported",
-   "reason": "The provided quote directly defines the lost-in-the-middle problem as a failure mode involving diluted relevance scores for intermediate tokens.",
+   "reason": "The quote explicitly defines the LITM problem as a performance failure mode where middle-placed information is less likely to be retrieved or utilized than information at the beginning or end.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Models exhibit markedly lower accuracy and coherence when required to access relevant information located in the middle of long contexts.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4e23cf1f-4699-4975-ad34-1b1f4d3b1dcf",
+     "url": "https://arxiv.org/abs/2307.03172",
+     "title": "Lost in the Middle: How Language Models Use Long Contexts",
+     "quote": "we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models.",
+     "context": "ng contexts as input, relatively little is known about how well they use longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.",
+     "point": "Model performance drops significantly when necessary information is positioned in the middle of a long context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that performance is highest at the beginning or end and degrades when models must access information in the middle, implying lower accuracy.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "The problem is caused by the attention mechanism’s architecture, which dilutes relevance scores for intermediate tokens in long sequences.",
+   "text": "LITM is defined as a bias that makes middle‑positioned information in long contexts far less likely to be used compared to primacy (beginning) or recency (end) positions.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "26d710be-69c6-4b80-bb7a-14b791bbaede",
+     "source_id": "65a1882b-56e9-42ae-91ba-af789d1abb29",
      "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
      "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
-     "quote": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences.",
-     "context": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences. Mitigation strategies include strategic re-ranking to place critical documents at the extremes, semantic chunking to isolate key facts, and query-aware contextual compression to reduce the total token count, thereby shrinking the vulnerable middle region.",
-     "point": "The lost-in-the-middle problem is caused by the attention mechanism diluting relevance scores for intermediate tokens in long sequences."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly identifies the attention mechanism's architecture as the cause of this effect.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "The effect arises from how attention reads positional information, not from the absence of positional encodings.",
-   "evidence": [
+     "quote": "The Lost-in-the-Middle problem is a documented performance failure mode of large language models (LLMs) where information placed in the center of a long context window is significantly less likely to be retrieved or utilized compared to information at the beginning (primacy bias) or end (recency bias).",
+     "context": "The Lost-in-the-Middle problem is a documented performance failure mode of large language models (LLMs) where information placed in the center of a long context window is significantly less likely to be retrieved or utilized compared to information at the beginning (primacy bias) or end (recency bias). This results in a U-shaped performance curve when model accuracy is plotted against the position of relevant information within the input prompt. The phenomenon was empirically identified and named in a 2023 research paper by Liu et al., which demonstrated that even state-of-the-art models exhibit a sharp degradation in multi-document question answering and key-value retrieval tasks when the critical data resides in the middle of the context. This is not a bug in a specific model architecture b",
+     "point": "Defines the lost-in-the-middle problem as a failure mode where information in the center of a long context window is less likely to be retrieved or utilized than information at the beginning or end."
+    },
     {
-     "sub_question": 2,
-     "source_id": "bf67a53a-8b07-4138-b0d2-e3583384943c",
-     "url": "https://www.llms.blog/posts/what-is-positional-encoding-how-language-models-know-word-order",
-     "title": "What Is Positional Encoding? How Language Models Know Word Order | LLMs Blog",
-     "quote": "Position information is injected, but not equally used: the lost-in-the-middle effect is a property of how attention reads positions, not whether the model has them.",
-     "context": "- Position information is injected, but not equally used: the lost-in-the-middle effect is a property of how attention reads positions, not whether the model has them.",
-     "point": "The effect stems from how attention reads positions rather than a lack of position information."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly states that the effect is a property of how attention reads positions rather than the presence of position information.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "It is an architectural artifact of the interaction between attention and positional embeddings combined with training distributions.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "a71080fd-ba5b-4a95-9dad-2a7b0fed645d",
-     "url": "https://engineersofai.com/docs/llms/state-space-models/limitations-of-attention",
-     "title": "Limitations of Attention at Scale | EngineersOfAI - Technical Education for AI Engineers",
-     "quote": "This is not a simple capacity limit - it is an architectural artifact of how attention interacts with positional embeddings and training distributions.",
-     "context": "This is not a simple capacity limit - it is an architectural artifact of how attention interacts with positional embeddings and training distributions. Most training documents are much shorter than the model's context window, so the model has limited experience with information retrieval from the middle of very long contexts.",
-     "point": "It is an architectural artifact of how attention interacts with positional embeddings and training distributions."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly characterizes the effect as an architectural artifact of the interaction between attention, positional embeddings, and training distributions.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "Despite self‑attention being theoretically able to retrieve any token equally, a serial‑position‑like effect still occurs in practice.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "99a24943-e3a3-495a-a9eb-7b9d2cbcb91b",
+     "sub_question": 1,
+     "source_id": "4e23cf1f-4699-4975-ad34-1b1f4d3b1dcf",
      "url": "https://arxiv.org/abs/2307.03172",
      "title": "Lost in the Middle: How Language Models Use Long Contexts",
-     "quote": "Observing a serial-position-like effect in language models is perhaps surprising, since the self-attention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.",
-     "context": "The U-shaped curve we observe in this work has a connection in psychology known as the serial-position effect Ebbinghaus (1913); Murdock Jr (1962), that states that in free-association recall of elements from a list, humans tend to best remember the first and last elements of the list. The serial-position effect plays a role in understanding how humans develop short- and long-term memory. Observing a serial-position-like effect in language models is perhaps surprising, since the self-attention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.",
-     "point": "Despite self-attention being technically capable of retrieving any token equally, a serial-position effect still occurs."
+     "quote": "In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models.",
+     "context": "lity to take long contexts as input, relatively little is known about how well they use longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.",
+     "point": "Explains that performance peaks when relevant information is at the ends and significantly degrades in the middle of long contexts."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms it is surprising to observe this effect given that self-attention is theoretically capable of retrieving any token equally.",
+   "reason": "The quote defines LITM as a performance failure mode characterized by higher retrieval of beginning and end info relative to the middle, confirming the bias definition.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Performance is often highest when relevant information occurs at the beginning or end of the input, and degrades significantly when the same information is in the middle of long contexts.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4e23cf1f-4699-4975-ad34-1b1f4d3b1dcf",
+     "url": "https://arxiv.org/abs/2307.03172",
+     "title": "Lost in the Middle: How Language Models Use Long Contexts",
+     "quote": "we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models.",
+     "context": "ng contexts as input, relatively little is known about how well they use longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.",
+     "point": "Model performance drops significantly when necessary information is positioned in the middle of a long context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote mirrors the claim regarding performance being highest at the beginning or end and degrading in the middle.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Inserting contradictory information into the middle of a literature review prompt can corrupt the entire generated summary.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "65a1882b-56e9-42ae-91ba-af789d1abb29",
+     "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
+     "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
+     "quote": "Research synthesis: inserting one contradictory paper into a literature review prompt can corrupt the entire summary",
+     "context": "| Real-World Impact Example | Legal document review: clauses in the middle of a 50-page contract are 2-3x less likely to be cited in analysis | Customer support: model overweights the first troubleshooting step and the last message in a long chat history | Research synthesis: inserting one contradictory paper into a literature review prompt can corrupt the entire summary |",
+     "point": "In real-world tasks like research synthesis, misplaced information can compromise the coherence and quality of the generated summary."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that inserting one contradictory paper into a literature review prompt can corrupt the entire summary.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "StreamingLLM keeps only the first few “attention sink” tokens and a sliding window of recent tokens, enabling infinite context but causing significant recall limitations because middle context is evicted.",
+   "text": "Re‑ranking retrieved documents before insertion into the context window is a primary architectural defense that places critical information toward the beginning or end of the prompt.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "a71080fd-ba5b-4a95-9dad-2a7b0fed645d",
-     "url": "https://engineersofai.com/docs/llms/state-space-models/limitations-of-attention",
-     "title": "Limitations of Attention at Scale | EngineersOfAI - Technical Education for AI Engineers",
-     "quote": "StreamingLLM (Xiao et al., 2023): Keep only the first few \"attention sink\" tokens (which receive disproportionate attention weight) plus a sliding window of recent tokens. Enables infinite context but with significant recall limitations - information in the evicted middle of the context is lost.",
-     "context": "StreamingLLM (Xiao et al., 2023): Keep only the first few \"attention sink\" tokens (which receive disproportionate attention weight) plus a sliding window of recent tokens. Enables infinite context but with significant recall limitations - information in the evicted middle of the context is lost.",
-     "point": "StreamingLLM strategy enables infinite context via attention sinks and sliding windows, but suffers from significant recall limitations due to evicted middle context."
+     "source_id": "65a1882b-56e9-42ae-91ba-af789d1abb29",
+     "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
+     "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
+     "quote": "The primary architectural defense is re-ranking retrieved documents before insertion into the context window.",
+     "context": "The primary architectural defense is re-ranking retrieved documents before insertion into the context window. A high-precision cross-encoder re-scores candidate chunks, and the most semantically relevant documents are deliberately placed at the beginning or end of the prompt. This transforms the problem from \"avoid the middle\" to \"ensure critical information occupies high-attention positions.\" Hybrid strategies combining semantic chunking with position-aware assembly further reduce information loss.",
+     "point": "Re-ranking retrieved documents to place critical information at the beginning or end of the prompt is an architectural defense."
     }
    ],
    "status": "supported",
-   "reason": "The quote describes the StreamingLLM mechanism and its resulting recall limitations due to the eviction of the middle context.",
+   "reason": "The quote identifies re-ranking as the primary architectural defense and describes it as a method for placing critical information at the beginning or end.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "Sparse and linear attention mechanisms aim to mitigate the lost‑in‑the‑middle issue, but they involve a trade‑off between memory efficiency and overall model performance.",
+   "text": "Multi‑Scale Positional Encoding (Ms‑PoE) is a plug‑and‑play white‑box approach that modifies positional encodings to address long‑context limitations without fine‑tuning.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "cfdd4810-52e0-4172-a140-1fed1013f274",
-     "url": "https://arxiv.org/abs/2602.11761",
-     "title": "MiniCPM-SALA: Hybridizing Sparse and Linear Attention for Efficient Long-Context Modeling",
-     "quote": "While existing sparse and linear attention mechanisms attempt to mitigate these issues, they typically involve a trade-off between memory efficiency and model performance.",
-     "context": "The evolution of large language models (LLMs) towards applications with ultra-long contexts faces challenges posed by the high computational and memory costs of the Transformer architecture. While existing sparse and linear attention mechanisms attempt to mitigate these issues, they typically involve a trade-off between memory efficiency and model performance. This paper introduces MiniCPM-SALA11 1 SALA stands for Sparse Attention and Linear Attention., a 9B-parameter hybrid architecture that integrates the high-fidelity long-context modeling of sparse attention (InfLLM-V2) with the global efficiency of linear attention (Lightning Attention). By employing a layer selection algorithm to integrate these mechanisms in a 1:3 ratio and utilizing a hybrid positional encoding (HyPE), the model maintains efficiency and performance for long-context tasks. Fur",
-     "point": "Existing sparse and linear attention mitigations typically face a trade-off between memory efficiency and overall model performance."
+     "source_id": "b03ec1dd-f9cd-4a38-b077-764dfcd5b860",
+     "url": "https://arxiv.org/abs/2511.13900",
+     "title": "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations",
+     "quote": "Multi-Scale Positional Encoding (Ms-PoE)[18] is a plug-and-play white-box approach designed to address the long-context limitations of pre-trained Large Language Models without requiring fine-tuning.",
+     "context": "Multi-Scale Positional Encoding (Ms-PoE)[18] is a plug-and-play white-box approach designed to address the long-context limitations of pre-trained Large Language Models without requiring fine-tuning. The method focuses on modifying how a model’s positional embeddings, particularly Rotary Positional Embeddings (RoPE)[16], encode token positions. RoPE, while effective, has a known limitation: the attention score between two tokens decays as the distance between their positions, \\(|a-b|\\), increases. This long-term decay property is a key contributor to the \"lost-in-the-middle\" problem, as models struggle to attend to tokens far from their current position.",
+     "point": "Multi-Scale Positional Encoding is a white-box approach that modifies positional encoding to address long-context limits."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly confirms that sparse and linear attention mechanisms attempt to mitigate issues and involve a trade-off between memory efficiency and performance.",
+   "reason": "The quote confirms Ms-PoE is a plug-and-play white-box approach that addresses long-context limitations without fine-tuning, and the text mentions it modifies positional embeddings.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Attention calibration methods that modify a model's internal attention mechanism (e.g., via LoRA or QLoRA) aim to flatten the positional bias curve and reduce LITM effects.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "62115f55-e3eb-4987-9a4f-7d811e4945a8",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+     "context": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+     "point": "Attention calibration via fine-tuning using LoRA or QLoRA modifies attention mechanisms to reduce positional bias."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The provided quote does not mention LoRA or QLoRA as examples of the described attention calibration methods.",
+   "removed": true
+  },
+  {
+   "sub_question": 3,
+   "text": "Attention calibration methods that modify a model's internal attention mechanism aim to flatten the positional bias curve.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "62115f55-e3eb-4987-9a4f-7d811e4945a8",
+     "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+     "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+     "quote": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+     "context": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+     "point": "Attention calibration via fine-tuning using LoRA or QLoRA modifies attention mechanisms to reduce positional bias."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote explicitly states that the approach modifies the internal attention mechanism to flatten the positional bias curve.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Mitigation methods often perform significantly worse than the baseline for non‑instruct models across most scenarios.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "b03ec1dd-f9cd-4a38-b077-764dfcd5b860",
+     "url": "https://arxiv.org/abs/2511.13900",
+     "title": "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations",
+     "quote": "For the non-instruct model, mitigation methods often perform significantly worse than the baseline in almost all scenarios.",
+     "context": "For the non-instruct model, mitigation methods often perform significantly worse than the baseline in almost all scenarios. The only exception is the Document Metric in the QA task, where intermittent performance gains are observed. We hypothesize that the mitigation techniques introduce a formatting bias that negatively interacts with the base model’s unaligned training, which we correlate with perplexity in Section V-A.",
+     "point": "Mitigation techniques can lead to performance degradation when applied to non-instruct models compared to baselines."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that for the non-instruct model, mitigation methods often perform significantly worse than the baseline in almost all scenarios.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "The maximum performance increase achieved by all mitigation methods is modest, ranging from 7‑12% for document metrics to 12‑15% for variable extraction metrics.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "b03ec1dd-f9cd-4a38-b077-764dfcd5b860",
+     "url": "https://arxiv.org/abs/2511.13900",
+     "title": "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations",
+     "quote": "The maximum performance increase achieved by all mitigation methods is modest (7-12% for Document Metric and 12-15% for Variable Extraction Metric).",
+     "context": "The maximum performance increase achieved by all mitigation methods is modest (7-12% for Document Metric and 12-15% for Variable Extraction Metric). This suggests that even the best methods only alleviate the \"lost-in-the-middle\" problem, indicating that this limitation is deeply fundamental to how attention is distributed within transformer-based architectures.",
+     "point": "The performance gains from mitigation methods are modest, pointing to a fundamental limitation in transformer attention."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly provides these specific performance increase ranges for the mentioned metrics.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Mitigation techniques can introduce a formatting bias that negatively interacts with the base model’s unaligned training.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "b03ec1dd-f9cd-4a38-b077-764dfcd5b860",
+     "url": "https://arxiv.org/abs/2511.13900",
+     "title": "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations",
+     "quote": "We hypothesize that the mitigation techniques introduce a formatting bias that negatively interacts with the base model’s unaligned training",
+     "context": "For the non-instruct model, mitigation methods often perform significantly worse than the baseline in almost all scenarios. The only exception is the Document Metric in the QA task, where intermittent performance gains are observed. We hypothesize that the mitigation techniques introduce a formatting bias that negatively interacts with the base model’s unaligned training, which we correlate with perplexity in Section V-A.",
+     "point": "Mitigation techniques can introduce a formatting bias that hurts base model performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text states the hypothesis that mitigation techniques introduce a formatting bias that negatively interacts with the base model's unaligned training.",
    "removed": false
   }
  ],
  "first_check": {
-  "supported": 7
+  "supported": 10,
+  "not_supported": 1
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 53.9,
- "tokens": 18762,
- "cost_usd": 0.013582
+ "seconds": 72.0,
+ "tokens": 19678,
+ "cost_usd": 0.013293
 }

@@ -1,0 +1,158 @@
+{
+ "question_id": "factual-8",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The RAGAS framework measures four core metrics: faithfulness, answer relevancy, context precision, and context recall.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "fda84b47-9032-4868-a820-c7521b89fa5b",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-evaluation.html",
+     "title": "RAG Evaluation: Faithfulness, Relevance, RAGAS | Neel Mishra",
+     "quote": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "context": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "point": "The RAGAS framework computes four core metrics: faithfulness, answer relevancy, context precision, and context recall."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly lists the four core metrics computed by RAGAS.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Faithfulness is a metric ranging from 0 to 1 that verifies claim-level grounding against context.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "fda84b47-9032-4868-a820-c7521b89fa5b",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-evaluation.html",
+     "title": "RAG Evaluation: Faithfulness, Relevance, RAGAS | Neel Mishra",
+     "quote": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "context": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "point": "The RAGAS framework computes four core metrics: faithfulness, answer relevancy, context precision, and context recall."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the definition and range provided for faithfulness.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Answer Relevancy is a metric ranging from 0 to 1 that scores synthetic question similarity.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "fda84b47-9032-4868-a820-c7521b89fa5b",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-evaluation.html",
+     "title": "RAG Evaluation: Faithfulness, Relevance, RAGAS | Neel Mishra",
+     "quote": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "context": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "point": "The RAGAS framework computes four core metrics: faithfulness, answer relevancy, context precision, and context recall."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the definition and range provided for answer relevancy.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Context Precision is a metric ranging from 0 to 1 that evaluates the ranked relevance of retrieved passages.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "fda84b47-9032-4868-a820-c7521b89fa5b",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-evaluation.html",
+     "title": "RAG Evaluation: Faithfulness, Relevance, RAGAS | Neel Mishra",
+     "quote": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "context": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "point": "The RAGAS framework computes four core metrics: faithfulness, answer relevancy, context precision, and context recall."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the definition and range provided for context precision.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Context Recall is a metric ranging from 0 to 1 that measures coverage of ground‑truth information, requiring a reference answer.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "fda84b47-9032-4868-a820-c7521b89fa5b",
+     "url": "https://neelmishra.github.io/blog/mlops/rag/rag-evaluation.html",
+     "title": "RAG Evaluation: Faithfulness, Relevance, RAGAS | Neel Mishra",
+     "quote": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "context": "RAGAS computes four core metrics out of the box:\n- Faithfulness (0–1): Claim-level grounding verification against context\n- Answer Relevancy (0–1): Synthetic question similarity scoring\n- Context Precision (0–1): Ranked relevance of retrieved passages\n- Context Recall (0–1): Coverage of ground-truth information (requires reference answer)",
+     "point": "The RAGAS framework computes four core metrics: faithfulness, answer relevancy, context precision, and context recall."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the definition, range, and dependency provided for context recall.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Context Precision quantifies retrieval quality by measuring the proportion of retrieved context chunks that are relevant to answering the query.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "63cdfe99-82e8-4a40-86ad-87a2ee354cc1",
+     "url": "https://inferensys.com/glossary/retrieval-augmented-generation-architectures/retrieval-evaluation-metrics/ragas",
+     "title": "RAGAS: Framework for Evaluating RAG Pipelines | Inference Systems",
+     "quote": "Context Precision: The proportion of retrieved context chunks that are relevant to answering the query. High precision means less noise.",
+     "context": "- Context Precision: The proportion of retrieved context chunks that are relevant to answering the query. High precision means less noise.",
+     "point": "Context precision measures the proportion of relevant retrieved chunks to quantify retrieval quality."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly defines context precision as the proportion of retrieved chunks relevant to the query.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Context Recall quantifies retrieval quality by measuring the proportion of information from the ideal answer that is present in the retrieved context.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "63cdfe99-82e8-4a40-86ad-87a2ee354cc1",
+     "url": "https://inferensys.com/glossary/retrieval-augmented-generation-architectures/retrieval-evaluation-metrics/ragas",
+     "title": "RAGAS: Framework for Evaluating RAG Pipelines | Inference Systems",
+     "quote": "Context Recall: The proportion of information from the ideal/ground truth answer that is present in the retrieved context. High recall means critical evidence wasn't missed.",
+     "context": "- Context Recall: The proportion of information from the ideal/ground truth answer that is present in the retrieved context. High recall means critical evidence wasn't missed.",
+     "point": "Context recall evaluates if the retrieved context contains all necessary information from the ideal answer."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly defines Context Recall using the exact phrasing provided in the claim.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Faithfulness quantifies generation quality by measuring the factual consistency between the generated answer and the provided source context.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "4eee9578-659e-4f62-9105-8e485ebb1ba0",
+     "url": "https://inferensys.com/glossary/retrieval-augmented-generation-architectures/retrieval-evaluation-metrics/ragas",
+     "title": "RAGAS: Framework for Evaluating RAG Pipelines | Inference Systems",
+     "quote": "Faithfulness measures the factual consistency between the generated answer and the provided source context. It quantifies how well the answer is grounded in the retrieved information, directly targeting the problem of hallucinations.",
+     "context": "Faithfulness measures the factual consistency between the generated answer and the provided source context. It quantifies how well the answer is grounded in the retrieved information, directly targeting the problem of hallucinations.",
+     "point": "Faithfulness assesses generation quality by measuring if the answer is grounded in the source context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote defines Faithfulness using the exact measurement criteria and definitions provided in the claim.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 8
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 66.7,
+ "tokens": 14848,
+ "cost_usd": 0.011488
+}

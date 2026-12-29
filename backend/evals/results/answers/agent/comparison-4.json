@@ -4,372 +4,318 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "pgvector typically shows lower query latency than Pinecone and Weaviate but higher latency than Qdrant and Milvus in benchmarked similarity searches.",
+   "text": "pgvector can achieve higher query throughput than a dedicated vector database at 99% recall.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "| pgvector (HNSW) | ~5ms | ~12ms | \n| Qdrant | ~3ms | ~8ms | \n| Weaviate | ~8ms | ~22ms | \n| Pinecone Serverless | ~12ms | ~48ms | \n| Milvus | ~4ms | ~11ms |",
-     "context": "| pgvector (HNSW) | ~5ms | ~12ms | \n| Qdrant | ~3ms | ~8ms | \n| Weaviate | ~8ms | ~22ms | \n| Pinecone Serverless | ~12ms | ~48ms | \n| Milvus | ~4ms | ~11ms |",
-     "point": "Comparison table showing p50 and p95 query latencies for pgvector and dedicated vector databases like Qdrant, Weaviate, Pinecone, and Milvus."
+     "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher)",
+     "context": "| Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher) |",
+     "point": "PostgreSQL with pgvector achieved significantly higher query throughput at 99% recall compared to a dedicated vector database."
     }
    ],
-   "status": "supported",
-   "reason": "The quoted benchmark data supports the latency rankings relative to the other listed databases.",
-   "removed": false
-  },
-  {
-   "sub_question": 0,
-   "text": "pgvector’s performance degrades noticeably above 5–10 million vectors because its HNSW index must fit in memory, whereas dedicated vector databases are recommended for hundreds of millions to billions of vectors.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "f2ec4421-674f-4798-9e99-60898ebb7e36",
-     "url": "https://arxiv.org/abs/2608.15994",
-     "title": "Building An Integrated Vector Database System in PostgreSQL",
-     "quote": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search.",
-     "context": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search. PostgreSQL is a representative case: its vector search extensions (e.g., pgvector (29) and PASE (Yang et al., 2020)) must express vector indexes in a page-oriented format, which introduces significant overhead relative to native vector index libraries (Zhang et al., 2024) and forecloses optimizations that specialized vector databases readily adopt.",
-     "point": "Integrated systems like pgvector historically lag behind specialized vector databases in search performance due to storage engine constraints."
-    },
-    {
-     "sub_question": 2,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "context": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "point": "Standard pgvector struggles with scalability beyond 5-10M vectors because the HNSW index must fit in memory."
-    }
-   ],
-   "status": "partial",
-   "reason": "The provided text confirms the performance degradation point and memory constraints for pgvector but does not explicitly state that dedicated databases are recommended for billions of vectors.",
+   "status": "not_supported",
+   "reason": "The quote shows the opposite result, where StreamingDiskANN has higher throughput than PostgreSQL.",
    "removed": true
   },
   {
    "sub_question": 0,
-   "text": "Standard pgvector HNSW performance slows noticeably above 5–10 million vectors because the HNSW index must fit in memory.",
+   "text": "StreamingDiskANN achieves 11.4× higher query throughput than PostgreSQL at 99% recall (471.57 QPS vs. 41.47 QPS).",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "f2ec4421-674f-4798-9e99-60898ebb7e36",
-     "url": "https://arxiv.org/abs/2608.15994",
-     "title": "Building An Integrated Vector Database System in PostgreSQL",
-     "quote": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search.",
-     "context": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search. PostgreSQL is a representative case: its vector search extensions (e.g., pgvector (29) and PASE (Yang et al., 2020)) must express vector indexes in a page-oriented format, which introduces significant overhead relative to native vector index libraries (Zhang et al., 2024) and forecloses optimizations that specialized vector databases readily adopt.",
-     "point": "Integrated systems like pgvector historically lag behind specialized vector databases in search performance due to storage engine constraints."
-    },
-    {
-     "sub_question": 2,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "context": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "point": "Standard pgvector struggles with scalability beyond 5-10M vectors because the HNSW index must fit in memory."
+     "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher)",
+     "context": "| Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher) |",
+     "point": "PostgreSQL with pgvector achieved significantly higher query throughput at 99% recall compared to a dedicated vector database."
     }
    ],
    "status": "supported",
-   "reason": "The provided text directly states that standard pgvector HNSW starts to slow down noticeably above 5-10 million vectors due to the index needing to fit in memory.",
+   "reason": "The provided quote explicitly confirms the throughput figures and the 11.4x higher performance comparison.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "pgvector adds no extra licensing or service cost beyond the existing PostgreSQL instance and avoids the operational overhead of managing a separate data store.",
+   "text": "Dedicated vector databases provide lower single‑query p99 tail latency than PostgreSQL with pgvector.",
    "evidence": [
     {
-     "sub_question": 5,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables.",
-     "context": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables. Pinecone charges separately: a free tier covers up to 100K vectors, the Standard tier starts around $50/month, and moderate workloads of 1-5M vectors typically run $100-500/month. Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "point": "pgvector incurs no additional cost past the current Postgres instance because it uses regular table columns."
-    },
-    {
-     "sub_question": 4,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "context": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables. Pinecone charges separately: a free tier covers up to 100K vectors, the Standard tier starts around $50/month, and moderate workloads of 1-5M vectors typically run $100-500/month. Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "point": "Dedicated vector databases incur extra operational overhead for maintaining and syncing two separate data stores."
-    },
-    {
-     "sub_question": 5,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "Timescale showed pgvector at 75% less cost than Pinecone. Their pgvectorscale benchmarks on 50M vectors: self-hosted Postgres cost ~$835/month on EC2 compared to Pinecone's $3,241/month (s1 tier) or $3,889/month (p2 tier).",
-     "context": "Timescale showed pgvector at 75% less cost than Pinecone. Their pgvectorscale benchmarks on 50M vectors: self-hosted Postgres cost ~$835/month on EC2 compared to Pinecone's $3,241/month (s1 tier) or $3,889/month (p2 tier). That's 75-79% savings. At 50M vectors the cost gap becomes massive.",
-     "point": "pgvector can be significantly cheaper than Pinecone at a scale of 50M vectors."
+     "sub_question": 1,
+     "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Single-Query p99 Tail Latency | 74.60 ms | 38.71 ms | Dedicated Vector DB",
+     "context": "| Single-Query p99 Tail Latency | 74.60 ms | 38.71 ms | Dedicated Vector DB |",
+     "point": "The dedicated vector database achieved lower single-query p99 tail latency compared to PostgreSQL."
     }
    ],
-   "status": "partial",
-   "reason": "The text confirms pgvector avoids the overhead of managing a separate data store and implies it adds no extra licensing cost, though 'service cost' is ambiguous regarding cloud-hosted PostgreSQL instances.",
+   "status": "supported",
+   "reason": "The quote shows that the dedicated vector database has a lower p99 latency than PostgreSQL.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Dedicated vector databases scale to billions of vectors while pgvector is generally limited to millions.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "fbf04d92-9c93-42b4-bcf4-9261c4a69726",
+     "url": "https://www.velodb.io/glossary/what-is-pgvector",
+     "title": "What Is pgvector? PostgreSQL Vector Search Extension Explained",
+     "quote": "dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture.",
+     "context": "pgvector excels at integrating vector search with relational data using familiar SQL. However, dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture. Choose pgvector for unified data management at moderate scale; choose dedicated solutions for vector-centric, high-scale workloads.",
+     "point": "Dedicated vector databases provide superior scalability to billions of vectors compared to pgvector."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "d736532a-7f9c-465d-bbea-28e02f51f086",
+     "url": "https://www.kunalganglani.com/blog/pgvector-vs-pinecone",
+     "title": "pgvector vs Pinecone: Cost, Scale, Ops (2026)",
+     "quote": "Scalability | Vertical + read replicas; harder at 100M+ | Horizontal, serverless, billions of vectors",
+     "context": "| Scalability | Vertical + read replicas; harder at 100M+ | Horizontal, serverless, billions of vectors |",
+     "point": "pgvector relies on vertical scaling and read replicas making it harder past 100M, whereas dedicated options scale horizontally to billions of vectors."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "fbf04d92-9c93-42b4-bcf4-9261c4a69726",
+     "url": "https://www.velodb.io/glossary/what-is-pgvector",
+     "title": "What Is pgvector? PostgreSQL Vector Search Extension Explained",
+     "quote": "pgvector excels at integrating vector search with relational data using familiar SQL. However, dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture.",
+     "context": "pgvector excels at integrating vector search with relational data using familiar SQL. However, dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture. Choose pgvector for unified data management at moderate scale; choose dedicated solutions for vector-centric, high-scale workloads.",
+     "point": "pgvector integrates well with relational data using SQL, whereas dedicated vector databases offer more indexing options and better scalability."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote states that dedicated vector databases offer better scalability to billions of vectors compared to the millions for pgvector.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "PostgreSQL with pgvector delivered 471.57 QPS at 99% recall, outperforming the dedicated vector database benchmark of 41.47 QPS.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher)",
+     "context": "| Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher) |",
+     "point": "PostgreSQL with pgvector achieved significantly higher query throughput at 99% recall compared to a dedicated vector database."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The quote attributes the 471.57 QPS result to StreamingDiskANN, not PostgreSQL.",
    "removed": true
   },
   {
    "sub_question": 1,
-   "text": "In a latency comparison, pgvector (HNSW) reported ~5 ms p50 and ~12 ms p95 query times, which is faster than Pinecone Serverless (~12 ms / ~48 ms) and Weaviate (~8 ms / ~22 ms) but slower than Qdrant (~3 ms / ~8 ms) and Milvus (~4 ms / ~11 ms).",
+   "text": "The dedicated vector database recorded a p99 tail latency of 38.71 ms compared with 74.60 ms for PostgreSQL with pgvector.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "| pgvector (HNSW) | ~5ms | ~12ms | \n| Qdrant | ~3ms | ~8ms | \n| Weaviate | ~8ms | ~22ms | \n| Pinecone Serverless | ~12ms | ~48ms | \n| Milvus | ~4ms | ~11ms |",
-     "context": "| pgvector (HNSW) | ~5ms | ~12ms | \n| Qdrant | ~3ms | ~8ms | \n| Weaviate | ~8ms | ~22ms | \n| Pinecone Serverless | ~12ms | ~48ms | \n| Milvus | ~4ms | ~11ms |",
-     "point": "Comparison table showing p50 and p95 query latencies for pgvector and dedicated vector databases like Qdrant, Weaviate, Pinecone, and Milvus."
+     "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Single-Query p99 Tail Latency | 74.60 ms | 38.71 ms | Dedicated Vector DB",
+     "context": "| Single-Query p99 Tail Latency | 74.60 ms | 38.71 ms | Dedicated Vector DB |",
+     "point": "The dedicated vector database achieved lower single-query p99 tail latency compared to PostgreSQL."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly provides the p50 and p95 latency values for each database mentioned, matching the claim.",
-   "removed": false
-  },
-  {
-   "sub_question": 1,
-   "text": "Integrated vector search systems like pgvector have historically lagged behind specialized databases in search performance because they inherit storage‑engine constraints that are a poor fit for vector workloads.",
-   "evidence": [
-    {
-     "sub_question": 1,
-     "source_id": "f2ec4421-674f-4798-9e99-60898ebb7e36",
-     "url": "https://arxiv.org/abs/2608.15994",
-     "title": "Building An Integrated Vector Database System in PostgreSQL",
-     "quote": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search.",
-     "context": "Integrated systems, however, have struggled to match the search performance of specialized ones. The dominant reason is architectural: existing implementations embed vector indexes into the host’s storage engine, inheriting constraints that are a poor fit for vector search. PostgreSQL is a representative case: its vector search extensions (e.g., pgvector (29) and PASE (Yang et al., 2020)) must express vector indexes in a page-oriented format, which introduces significant overhead relative to native vector index libraries (Zhang et al., 2024) and forecloses optimizations that specialized vector databases readily adopt.",
-     "point": "Integrated systems like pgvector historically lag behind specialized vector databases in search performance due to storage engine constraints."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly supports the claim that integrated systems lag due to architectural storage engine constraints.",
+   "reason": "The quote confirms the specific latency values mentioned for the dedicated vector database and PostgreSQL.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Dedicated vector databases such as Pinecone are advised when deployments reach hundreds of millions or billions of vectors and require automatic horizontal scaling without extensive tuning.",
+   "text": "Dedicated vector databases are described as offering better scalability to billions of vectors versus pgvector’s scalability to millions.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "Move to a dedicated vector database like Pinecone when you reach hundreds of millions or billions of vectors, need automatic horizontal scaling without tuning, or run large multi-tenant search where per-namespace isolation simplifies the architecture.",
-     "context": "Move to a dedicated vector database like Pinecone when you reach hundreds of millions or billions of vectors, need automatic horizontal scaling without tuning, or run large multi-tenant search where per-namespace isolation simplifies the architecture. Below roughly 5 million vectors, pgvector on a properly sized instance usually handles the workload comfortably, so it is reasonable to start there and migrate only if you outgrow it.",
-     "point": "Dedicated vector databases are recommended over pgvector for automatic horizontal scaling at the scale of hundreds of millions or billions of vectors."
+     "source_id": "fbf04d92-9c93-42b4-bcf4-9261c4a69726",
+     "url": "https://www.velodb.io/glossary/what-is-pgvector",
+     "title": "What Is pgvector? PostgreSQL Vector Search Extension Explained",
+     "quote": "dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture.",
+     "context": "pgvector excels at integrating vector search with relational data using familiar SQL. However, dedicated vector databases offer better scalability (billions vs. millions of vectors), more indexing options, optimized query processing, and features like distributed architecture. Choose pgvector for unified data management at moderate scale; choose dedicated solutions for vector-centric, high-scale workloads.",
+     "point": "Dedicated vector databases provide superior scalability to billions of vectors compared to pgvector."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly advises moving to a dedicated vector database for these specific scale and architectural requirements.",
+   "reason": "The text directly states that dedicated vector databases offer better scalability to billions of vectors than pgvector's millions.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "pgvector’s HNSW index needs to reside in RAM, leading to noticeable slowdown and high memory usage (≈150 GB for 50 M vectors of 768 dimensions).",
+   "text": "pgvector relies on vertical scaling and read replicas, making scaling beyond 100 million vectors harder, whereas dedicated solutions scale horizontally to billions.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "context": "Standard pgvector HNSW starts to slow down noticeably above 5-10M vectors. The HNSW index needs to fit in memory for good performance, and at 50M vectors with 768 dimensions you're looking at roughly 150GB+ of RAM.",
-     "point": "Standard pgvector struggles with scalability beyond 5-10M vectors because the HNSW index must fit in memory."
+     "source_id": "d736532a-7f9c-465d-bbea-28e02f51f086",
+     "url": "https://www.kunalganglani.com/blog/pgvector-vs-pinecone",
+     "title": "pgvector vs Pinecone: Cost, Scale, Ops (2026)",
+     "quote": "Scalability | Vertical + read replicas; harder at 100M+ | Horizontal, serverless, billions of vectors",
+     "context": "| Scalability | Vertical + read replicas; harder at 100M+ | Horizontal, serverless, billions of vectors |",
+     "point": "pgvector relies on vertical scaling and read replicas making it harder past 100M, whereas dedicated options scale horizontally to billions of vectors."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms the HNSW index needs to fit in memory for performance and matches the 150GB estimate for the specified vector count and dimensions.",
+   "reason": "The quote directly aligns with the claim regarding scaling limitations and horizontal scaling capabilities.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "pgvector provides exact search, HNSW, and IVFFlat indexing, while dedicated vector databases offer provider‑specific ANN algorithms.",
+   "text": "Dedicated vector databases provide optimized HNSW indexing and additional advanced indexing options not available in pgvector.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "cfa92e58-4730-438d-8299-6409693364dc",
-     "url": "https://www.navicosoft.pk/articles/postgresql-pgvector-vs-dedicated-vector-dbs",
-     "title": "PostgreSQL pgvector vs. Dedicated Vector DBs for Laravel RAG Pipelines",
-     "quote": "Vector Search | Exact, HNSW, IVFFlat | Purpose-built ANN options vary by provider",
-     "context": "| Vector Search | Exact, HNSW, IVFFlat | Purpose-built ANN options vary by provider |",
-     "point": "pgvector supports exact search, HNSW, and IVFFlat, whereas dedicated vector databases use various purpose-built ANN options depending on the provider."
-    },
-    {
-     "sub_question": 3,
-     "source_id": "cfa92e58-4730-438d-8299-6409693364dc",
-     "url": "https://www.navicosoft.pk/articles/postgresql-pgvector-vs-dedicated-vector-dbs",
-     "title": "PostgreSQL pgvector vs. Dedicated Vector DBs for Laravel RAG Pipelines",
-     "quote": "Indexing | HNSW and IVFFlat | Provider-specific indexing",
-     "context": "| Indexing | HNSW and IVFFlat | Provider-specific indexing |",
-     "point": "Indexing strategies differ as pgvector offers HNSW and IVFFlat while dedicated vector databases employ provider-specific indexing."
+     "source_id": "bd80eb1d-9f59-4cf4-a00c-cf2fbfaafe5f",
+     "url": "https://cloud.net.sa/en/blog/vector-embeddings-storage-guide",
+     "title": "Storing Vector Embeddings: pgvector or a Dedicated Vector Database | CLOUD",
+     "quote": "Indexes | IVFFlat and HNSW | Optimized HNSW plus advanced options |",
+     "context": "| Indexes | IVFFlat and HNSW | Optimized HNSW plus advanced options |",
+     "point": "Dedicated databases offer optimized HNSW and advanced indexing options compared to pgvector."
     }
    ],
    "status": "supported",
-   "reason": "The provided quotes directly list exact, HNSW, and IVFFlat for pgvector and note that ANN options for dedicated databases vary by provider.",
+   "reason": "The quote confirms that dedicated databases offer optimized HNSW and additional advanced options compared to pgvector.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "Filtering in pgvector uses standard PostgreSQL SQL syntax and indexes, whereas dedicated databases rely on proprietary metadata filter mechanisms.",
+   "text": "pgvector enables direct hybrid search with relational data in SQL, while dedicated databases require external joins.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "cfa92e58-4730-438d-8299-6409693364dc",
-     "url": "https://www.navicosoft.pk/articles/postgresql-pgvector-vs-dedicated-vector-dbs",
-     "title": "PostgreSQL pgvector vs. Dedicated Vector DBs for Laravel RAG Pipelines",
-     "quote": "Filtering | PostgreSQL SQL and indexes | Provider-specific metadata filters",
-     "context": "| Filtering | PostgreSQL SQL and indexes | Provider-specific metadata filters |",
-     "point": "pgvector utilizes PostgreSQL SQL and indexes for filtering, while dedicated vector databases rely on provider-specific metadata filters."
+     "source_id": "bd80eb1d-9f59-4cf4-a00c-cf2fbfaafe5f",
+     "url": "https://cloud.net.sa/en/blog/vector-embeddings-storage-guide",
+     "title": "Storing Vector Embeddings: pgvector or a Dedicated Vector Database | CLOUD",
+     "quote": "Hybrid search with relational data | Direct in SQL | Requires external joining |",
+     "context": "| Hybrid search with relational data | Direct in SQL | Requires external joining |",
+     "point": "pgvector allows direct hybrid search with relational data in SQL, while dedicated databases require external joining."
     }
    ],
    "status": "supported",
-   "reason": "The text explicitly contrasts pgvector's use of PostgreSQL SQL and indexes with the provider-specific metadata filters of other databases.",
-   "removed": false
-  },
-  {
-   "sub_question": 3,
-   "text": "Because pgvector runs inside PostgreSQL, queries can employ full SQL features such as joins, subqueries, CTEs, and date range predicates.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "Because pgvector runs inside PostgreSQL, you filter with standard SQL WHERE clauses and can use joins, subqueries, CTEs, and date ranges against any column.",
-     "context": "Yes. Because pgvector runs inside PostgreSQL, you filter with standard SQL WHERE clauses and can use joins, subqueries, CTEs, and date ranges against any column. The query planner combines the relational filters with the vector similarity search, which gives more flexibility than Pinecone's proprietary metadata filter syntax for complex conditions.",
-     "point": "pgvector supports rich query language features via standard SQL, unlike proprietary filter syntaxes found in some dedicated vector databases."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that because pgvector runs in PostgreSQL, it supports the specified SQL features and filtering capabilities.",
+   "reason": "The quote explicitly contrasts the direct SQL integration of pgvector with the requirement for external joins in dedicated databases.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Using pgvector means maintaining only a single primary data platform, while dedicated vector databases introduce an additional system to operate and manage.",
+   "text": "Using a standalone vector database alongside PostgreSQL introduces a dual‑write architecture that loses strict ACID transactional guarantees between core data and embeddings.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "cfa92e58-4730-438d-8299-6409693364dc",
-     "url": "https://www.navicosoft.pk/articles/postgresql-pgvector-vs-dedicated-vector-dbs",
-     "title": "PostgreSQL pgvector vs. Dedicated Vector DBs for Laravel RAG Pipelines",
-     "quote": "Maintenance | One primary data platform | Additional system to operate or manage",
-     "context": "| Maintenance | One primary data platform | Additional system to operate or manage |",
-     "point": "pgvector requires maintaining only one primary platform, whereas dedicated vector databases add another system to operate."
+     "source_id": "36a3866a-ad40-4d89-b920-6d1a1e5b4c28",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "Adding a standalone vector database (like Pinecone, Qdrant, or Milvus) alongside your primary relational database means managing two sources of truth, syncing state across network boundaries, and losing strict ACID transactional guarantees between your core application data and your embeddings.",
+     "context": "Adding a standalone vector database (like Pinecone, Qdrant, or Milvus) alongside your primary relational database means managing two sources of truth, syncing state across network boundaries, and losing strict ACID transactional guarantees between your core application data and your embeddings.",
+     "point": "Using a standalone vector database creates a dual-write architecture that sacrifices strict ACID guarantees and introduces state synchronization challenges across network boundaries."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly supports the comparison between maintaining a single primary platform versus managing an additional system.",
+   "reason": "The provided text explicitly states that using a standalone vector database leads to a loss of strict ACID transactional guarantees.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Data synchronization is simpler with pgvector because vectors share the same relational tables, whereas dedicated databases require coordination between separate systems.",
+   "text": "Asynchronous updates to a separate vector store can cause stale or missing context in real‑time pipelines if network hops or worker queues fail.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "cfa92e58-4730-438d-8299-6409693364dc",
-     "url": "https://www.navicosoft.pk/articles/postgresql-pgvector-vs-dedicated-vector-dbs",
-     "title": "PostgreSQL pgvector vs. Dedicated Vector DBs for Laravel RAG Pipelines",
-     "quote": "Data Synchronisation | Often simpler with shared records | Requires coordination between systems",
-     "context": "| Data Synchronisation | Often simpler with shared records | Requires coordination between systems |",
-     "point": "Data synchronization is simpler with pgvector due to shared records, while dedicated vector databases require cross-system coordination."
+     "source_id": "36a3866a-ad40-4d89-b920-6d1a1e5b4c28",
+     "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+     "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+     "quote": "When a user updates or deletes a document, your backend must update Postgres and asynchronously mutate the vector index. If the network hop or worker queue fails, your RAG pipeline serves stale or deleted context.",
+     "context": "- Dual-Write & Sync Drift: When a user updates or deletes a document, your backend must update Postgres and asynchronously mutate the vector index. If the network hop or worker queue fails, your RAG pipeline serves stale or deleted context.",
+     "point": "For real-time applications, managing separate stores leads to sync drift and stale data retrieval if asynchronous mutations or network queues fail."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly supports that data synchronization is often simpler with shared records in pgvector compared to the coordination required by separate systems.",
-   "removed": false
-  },
-  {
-   "sub_question": 4,
-   "text": "Dedicated vector databases incur extra operational cost for keeping two data stores in sync, unlike the unified transaction model of pgvector.",
-   "evidence": [
-    {
-     "sub_question": 4,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "context": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables. Pinecone charges separately: a free tier covers up to 100K vectors, the Standard tier starts around $50/month, and moderate workloads of 1-5M vectors typically run $100-500/month. Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "point": "Dedicated vector databases incur extra operational overhead for maintaining and syncing two separate data stores."
-    },
-    {
-     "sub_question": 4,
-     "source_id": "f2ec4421-674f-4798-9e99-60898ebb7e36",
-     "url": "https://arxiv.org/abs/2608.15994",
-     "title": "Building An Integrated Vector Database System in PostgreSQL",
-     "quote": "Integrated systems (e.g., pgvector (29), PASE (Yang et al., 2020), AlloyDB AI (1), GaussDB-Vector (Sun et al., 2025), and PostgreSQL-V 1.0 (Liu et al., 2026)) add vector search capabilities to an existing database engine and are attractive in practice because vector data can be stored and queried alongside relational attributes in a single system, under a unified transaction and consistency model, without data migration or introducing a separate operational tier.",
-     "context": "Two architectural approaches for vector databases have emerged. Specialized vector databases (e.g., Faiss (11), Milvus (Wang et al., 2021), Pinecone (31)) are purpose-built for vector workloads and deliver high search performance by designing their storage and execution engine around vector search from the ground up. Integrated systems (e.g., pgvector (29), PASE (Yang et al., 2020), AlloyDB AI (1), GaussDB-Vector (Sun et al., 2025), and PostgreSQL-V 1.0 (Liu et al., 2026)) add vector search capabilities to an existing database engine and are attractive in practice because vector data can be stored and queried alongside relational attributes in a single system, under a unified transaction and consistency model, without data migration or introducing a separate operational tier.",
-     "point": "pgvector allows storing vectors and relational data in a single system with a unified transaction model, avoiding a separate operational tier."
-    }
-   ],
-   "status": "supported",
-   "reason": "The provided text confirms specialized databases require keeping two data stores in sync and identifies pgvector as providing a unified transaction model.",
+   "reason": "The quote confirms that network or queue failures in asynchronous updates lead to stale or deleted context in the RAG pipeline.",
    "removed": false
   },
   {
    "sub_question": 5,
-   "text": "pgvector adds no extra cost beyond the existing PostgreSQL instance, as vectors are stored as regular table columns.",
+   "text": "pgvector requires high maintenance effort such as VACUUM, REINDEX, and upgrades, whereas managed vector databases have near‑zero maintenance overhead.",
    "evidence": [
     {
      "sub_question": 5,
-     "source_id": "3abbbdc0-9c01-41a7-87e3-d4b13b7b8d7a",
-     "url": "https://encore.dev/articles/pgvector-vs-pinecone#cost",
-     "title": "pgvector vs Pinecone: Which Vector Database to Choose in 2026 – Encore",
-     "quote": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables.",
-     "context": "pgvector adds no cost beyond your existing PostgreSQL instance, since vectors are stored as columns in regular tables. Pinecone charges separately: a free tier covers up to 100K vectors, the Standard tier starts around $50/month, and moderate workloads of 1-5M vectors typically run $100-500/month. Pinecone also carries an operational cost from maintaining two data stores and keeping them in sync.",
-     "point": "pgvector incurs no additional cost past the current Postgres instance because it uses regular table columns."
+     "source_id": "022ee6e9-cf9a-4892-bc69-1fc4b81cc8ef",
+     "url": "https://khimananda.com/blog/vector-databases-for-rag-pgvector-vs-pinecone",
+     "title": "Vector Databases for RAG: pgvector vs Pinecone (2026 Guide)",
+     "quote": "Maintenance Overhead | High (VACUUM, REINDEX, upgrades) | Near-zero (fully managed)",
+     "context": "| Maintenance Overhead | High (VACUUM, REINDEX, upgrades) | Near-zero (fully managed) |",
+     "point": "pgvector has high maintenance overhead compared to the near-zero maintenance of managed dedicated vector databases like Pinecone."
     }
    ],
    "status": "supported",
-   "reason": "The text explicitly states that pgvector adds no cost beyond the existing PostgreSQL instance because vectors are stored as columns in regular tables.",
+   "reason": "The quote directly compares the high maintenance requirements of pgvector to the near-zero overhead of managed databases.",
    "removed": false
   },
   {
    "sub_question": 5,
-   "text": "Query costs for pgvector are absorbed by the sized database instance, unlike metered pricing of managed vector services.",
+   "text": "Backup and disaster recovery for pgvector are the user’s responsibility, while dedicated services include these in their platform SLA.",
    "evidence": [
     {
      "sub_question": 5,
-     "source_id": "e6673d56-0c14-4be4-8dd4-988dcc1fb618",
-     "url": "https://c3x.dev/blog/pgvector-vs-managed-vector-database-cost",
-     "title": "pgvector vs a managed vector database | C3X",
-     "quote": "pgvector query cost is absorbed into the database instance you already sized, so 500 searches per second either fits in your headroom or forces a larger instance, with nothing in between.",
-     "context": "A vector store is not only storage, it is query load. pgvector query cost is absorbed into the database instance you already sized, so 500 searches per second either fits in your headroom or forces a larger instance, with nothing in between. Managed services usually meter query units, so cost rises smoothly with traffic, which is better for unpredictable workloads and worse for steady high volume where a fixed instance is cheaper per query. Ingestion is the mirror image: bulk-loading 10 million embeddings into pgvector is a one-off index build costing only the instance hours it occupies, perhaps $10 to $40, while some managed platforms charge per ingested vector or per write unit, which makes large re-embedding runs after a model c",
-     "point": "Query costs with pgvector are absorbed by the existing database instance, unlike metered dedicated services."
+     "source_id": "022ee6e9-cf9a-4892-bc69-1fc4b81cc8ef",
+     "url": "https://khimananda.com/blog/vector-databases-for-rag-pgvector-vs-pinecone",
+     "title": "Vector Databases for RAG: pgvector vs Pinecone (2026 Guide)",
+     "quote": "Backup/DR | Your responsibility (or RDS add-on) | Included in platform SLA",
+     "context": "| Backup/DR | Your responsibility (or RDS add-on) | Included in platform SLA |",
+     "point": "Backup and disaster recovery for pgvector are the user's responsibility, whereas dedicated vector databases include them in the platform SLA."
     }
    ],
    "status": "supported",
-   "reason": "The text confirms that pgvector query costs are absorbed by the sized instance and contrasts this with the metered pricing of managed services.",
+   "reason": "The quote directly confirms that backup and disaster recovery is the user's responsibility for pgvector while it is included in the platform SLA for dedicated services.",
    "removed": false
   },
   {
    "sub_question": 5,
-   "text": "At a scale of 50 M vectors, self‑hosted pgvector on EC2 cost roughly $835 / month, compared with $3,241–$3,889 / month for Pinecone, indicating a substantial cost advantage.",
+   "text": "pgvector follows a fixed instance‑plus‑storage cost model, whereas many managed vector databases use a variable pay‑per‑query plus storage pricing model.",
    "evidence": [
     {
      "sub_question": 5,
-     "source_id": "e201dff8-4951-4d63-8211-7d4a29910dc5",
-     "url": "https://vecstore.hashnode.dev/vector-database-performance-compared-pgvector-vs-pinecone-vs-qdrant-vs-weaviate",
-     "title": "Vector Database Performance Compared: pgvector vs Pinecone vs Qdrant vs Weaviate",
-     "quote": "Timescale showed pgvector at 75% less cost than Pinecone. Their pgvectorscale benchmarks on 50M vectors: self-hosted Postgres cost ~$835/month on EC2 compared to Pinecone's $3,241/month (s1 tier) or $3,889/month (p2 tier).",
-     "context": "Timescale showed pgvector at 75% less cost than Pinecone. Their pgvectorscale benchmarks on 50M vectors: self-hosted Postgres cost ~$835/month on EC2 compared to Pinecone's $3,241/month (s1 tier) or $3,889/month (p2 tier). That's 75-79% savings. At 50M vectors the cost gap becomes massive.",
-     "point": "pgvector can be significantly cheaper than Pinecone at a scale of 50M vectors."
+     "source_id": "022ee6e9-cf9a-4892-bc69-1fc4b81cc8ef",
+     "url": "https://khimananda.com/blog/vector-databases-for-rag-pgvector-vs-pinecone",
+     "title": "Vector Databases for RAG: pgvector vs Pinecone (2026 Guide)",
+     "quote": "Base Cost | Instance + Storage (fixed) | Pay-per-query + Storage (variable)",
+     "context": "| Base Cost | Instance + Storage (fixed) | Pay-per-query + Storage (variable) |",
+     "point": "pgvector uses a fixed instance-plus-storage cost model, whereas serverless dedicated databases often use a variable pay-per-query model."
     }
    ],
    "status": "supported",
-   "reason": "The quotes directly cite the benchmark data comparing the costs of self-hosted pgvector and Pinecone at the specified scale.",
+   "reason": "The quote defines the cost model for pgvector as instance plus storage and compares it to a pay-per-query plus storage model used by other systems.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "pgvector offers operational simplicity through a single backup and transaction that guarantees consistency of relational data and vectors together.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "bd80eb1d-9f59-4cf4-a00c-cf2fbfaafe5f",
+     "url": "https://cloud.net.sa/en/blog/vector-embeddings-storage-guide",
+     "title": "Storing Vector Embeddings: pgvector or a Dedicated Vector Database | CLOUD",
+     "quote": "Add to that the operational simplicity: one backup, one transaction that guarantees the consistency of data and its vectors together, with no synchronization between two systems that may drift apart.",
+     "context": "Add to that the operational simplicity: one backup, one transaction that guarantees the consistency of data and its vectors together, with no synchronization between two systems that may drift apart. If you are building a self-hosted RAG system of moderate size, pgvector on PostgreSQL on a single cloud server is enough and spares you complexity you do not need yet.",
+     "point": "pgvector provides operational simplicity through unified backups and transactional consistency for both relational data and vectors."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that pgvector provides operational simplicity via one backup and one transaction that ensures consistency of data and vectors.",
    "removed": false
   }
  ],
  "first_check": {
-  "supported": 14,
-  "partial": 2
+  "not_supported": 2,
+  "supported": 13
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 61.7,
- "tokens": 27026,
- "cost_usd": 0.017092
+ "seconds": 121.6,
+ "tokens": 30023,
+ "cost_usd": 0.021847
 }

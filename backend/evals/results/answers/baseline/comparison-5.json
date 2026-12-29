@@ -1,0 +1,120 @@
+{
+ "question_id": "comparison-5",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Semantic chunking generally yields higher retrieval accuracy than fixed-size chunking.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "4400385e-1c3e-4253-a536-975c8ae8b62d",
+     "url": "https://gigarag.com/blog/semantic-vs-fixed-size-chunking",
+     "title": "Semantic vs Fixed-Size Chunking: Real RAG Benchmarks · GigaRAG",
+     "quote": "Retrieval accuracy | Semantic often 5-15% higher (verify)",
+     "context": "| At a glance | Details |\n|---|---|\n| Best for | Fixed: speed; Semantic: coherence |\n| Retrieval accuracy | Semantic often 5-15% higher (verify) |\n| Ingestion speed | Fixed much faster; semantic slower |\n| Cost per document | Semantic higher due to embedding calls |\n| Agent memory fit | Semantic for long-term; fixed for short-term |\n| Implementation complexity | Fixed simple; semantic moderate | [...] \n# Semantic vs Fixed-Size Chunking: Head-to-Head\n| Factor | Fixed-Size Chunking | Semantic Chunking |\n|---|---|---|\n| Chunk boundaries | Every N tokens/characters | Detected topic shifts |\n| Typical accuracy gain | Baseline | Often 5–15% higher (verify) |\n| Ingestion latency | Low (single pass) | Higher (embedding + clustering) |\n| Cost per 1k docs | Lower | Higher (extra embedding calls) |\n| Best for agent memory | Short-term, high-volume | Long-term, coherent context | [...] \n# Semantic vs Fixed-Size Chunking: The Numbers That Matter\n## Retrieval accuracy: precision and recall deltas\nSemantic chunking improves retrieval precision by 15-30% on multi-document QA tasks, according to practitioner benchmarks shared across RAG communities. Recall gains are smaller, typically 5-10%, because semantic chunking reduces split entities but doesn't recover information lost at embedding time. Fixed-size chunking with 512 tokens and 10% overlap serves as the baseline. These are consensus figures, not published papers. Treat them as directional.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Semantic chunking improves retrieval precision by 15‑30% on multi‑document QA tasks, while recall gains are smaller.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "ce0844d8-c7c8-45fd-8069-e8472ae672c2",
+     "url": "https://gigarag.com/blog/semantic-vs-fixed-size-chunking",
+     "title": "Semantic vs Fixed-Size Chunking: Real RAG Benchmarks · GigaRAG",
+     "quote": "Semantic chunking improves retrieval precision by 15-30% on multi-document QA tasks, according to practitioner benchmarks shared across RAG communities. Recall gains are smaller, typically 5-10%",
+     "context": "| At a glance | Details |\n|---|---|\n| Best for | Fixed: speed; Semantic: coherence |\n| Retrieval accuracy | Semantic often 5-15% higher (verify) |\n| Ingestion speed | Fixed much faster; semantic slower |\n| Cost per document | Semantic higher due to embedding calls |\n| Agent memory fit | Semantic for long-term; fixed for short-term |\n| Implementation complexity | Fixed simple; semantic moderate | [...] \n# Semantic vs Fixed-Size Chunking: Head-to-Head\n| Factor | Fixed-Size Chunking | Semantic Chunking |\n|---|---|---|\n| Chunk boundaries | Every N tokens/characters | Detected topic shifts |\n| Typical accuracy gain | Baseline | Often 5–15% higher (verify) |\n| Ingestion latency | Low (single pass) | Higher (embedding + clustering) |\n| Cost per 1k docs | Lower | Higher (extra embedding calls) |\n| Best for agent memory | Short-term, high-volume | Long-term, coherent context | [...] \n# Semantic vs Fixed-Size Chunking: The Numbers That Matter\n## Retrieval accuracy: precision and recall deltas\nSemantic chunking improves retrieval precision by 15-30% on multi-document QA tasks, according to practitioner benchmarks shared across RAG communities. Recall gains are smaller, typically 5-10%, because semantic chunking reduces split entities but doesn't recover information lost at embedding time. Fixed-size chunking with 512 tokens and 10% overlap serves as the baseline. These are consensus figures, not published papers. Treat them as directional.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fixed-size chunking is faster to ingest and cheaper per document, making it preferable when throughput or cost is the bottleneck.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "8066bb8d-d5bb-4f33-8240-c6428b8518aa",
+     "url": "https://gigarag.com/blog/semantic-vs-fixed-size-chunking",
+     "title": "Semantic vs Fixed-Size Chunking: Real RAG Benchmarks · GigaRAG",
+     "quote": "Ingestion speed | Fixed much faster; semantic slower",
+     "context": "| At a glance | Details |\n|---|---|\n| Best for | Fixed: speed; Semantic: coherence |\n| Retrieval accuracy | Semantic often 5-15% higher (verify) |\n| Ingestion speed | Fixed much faster; semantic slower |\n| Cost per document | Semantic higher due to embedding calls |\n| Agent memory fit | Semantic for long-term; fixed for short-term |\n| Implementation complexity | Fixed simple; semantic moderate | [...] \n# Semantic vs Fixed-Size Chunking: Head-to-Head\n| Factor | Fixed-Size Chunking | Semantic Chunking |\n|---|---|---|\n| Chunk boundaries | Every N tokens/characters | Detected topic shifts |\n| Typical accuracy gain | Baseline | Often 5–15% higher (verify) |\n| Ingestion latency | Low (single pass) | Higher (embedding + clustering) |\n| Cost per 1k docs | Lower | Higher (extra embedding calls) |\n| Best for agent memory | Short-term, high-volume | Long-term, coherent context | [...] \n# Semantic vs Fixed-Size Chunking: The Numbers That Matter\n## Retrieval accuracy: precision and recall deltas\nSemantic chunking improves retrieval precision by 15-30% on multi-document QA tasks, according to practitioner benchmarks shared across RAG communities. Recall gains are smaller, typically 5-10%, because semantic chunking reduces split entities but doesn't recover information lost at embedding time. Fixed-size chunking with 512 tokens and 10% overlap serves as the baseline. These are consensus figures, not published papers. Treat them as directional.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Semantic chunking is recommended when answer faithfulness and reduced hallucinations are critical, such as in legal or medical RAG systems.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "b9005a1a-96d7-4f73-a26a-a07ce19ebc73",
+     "url": "https://inferensys.com/differences/knowledge-graph-and-semantic-memory-systems/unstructured-data-processing-pipelines/semantic-chunking-vs-fixed-size-chunking",
+     "title": "Semantic Chunking vs Fixed-Size Chunking for RAG | Inference Systems",
+     "quote": "If you prioritize answer faithfulness and need to minimize hallucinations in a complex legal or medical RAG system, choose Semantic Chunking.",
+     "context": "# Semantic Chunking vs Fixed-Size Chunking\n## Introduction\nThe key trade-off: If your priority is minimizing ingestion cost and latency for a simple FAQ bot, choose Fixed-Size Chunking. If you prioritize answer faithfulness and need to minimize hallucinations in a complex legal or medical RAG system, choose Semantic Chunking. Consider a hybrid approach where 80% of documents use fixed-size splitting, and only high-value, dense documents trigger the semantic path. [...] \n## When to Choose Semantic vs. Fixed-Size Chunking\n### Fixed-Size Chunking for RAG\nTrade-off: Arbitrary breaks mid-sentence or mid-concept create \"context fragments\" that confuse both embedding models and LLMs. Retrieval recall drops measurably on multi-hop or complex queries where the answer spans multiple chunks.\n\nVerdict: Choose semantic chunking when retrieval quality is paramount (customer-facing Q&A, legal document search). Choose fixed-size when ingestion throughput or cost is the bottleneck (internal search over millions of short documents). [...] \n## Verdict: Precision Is a Feature You Pay For\nIf you prioritize predictable throughput, simple debugging, and cost control for high-volume document ingestion where queries are typically keyword-heavy or factoid-based—such as internal policy search or FAQ bots—choose fixed-size chunking. Consider a hybrid pipeline where fixed-size chunking handles 80% of documents and semantic chunking is reserved for high-value, dense content.\n\n## Our AI Stack\n\nOpenAI\n\nChat",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fixed-size chunking works well for short‑term, high‑volume scenarios like internal FAQ bots where queries are simple and cost matters.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "a9c0fdbb-7438-4efb-b2a0-62eff050b35b",
+     "url": "https://inferensys.com/differences/knowledge-graph-and-semantic-memory-systems/unstructured-data-processing-pipelines/semantic-chunking-vs-fixed-size-chunking",
+     "title": "Semantic Chunking vs Fixed-Size Chunking for RAG | Inference Systems",
+     "quote": "If your priority is minimizing ingestion cost and latency for a simple FAQ bot, choose Fixed-Size Chunking.",
+     "context": "# Semantic Chunking vs Fixed-Size Chunking\n## Introduction\nThe key trade-off: If your priority is minimizing ingestion cost and latency for a simple FAQ bot, choose Fixed-Size Chunking. If you prioritize answer faithfulness and need to minimize hallucinations in a complex legal or medical RAG system, choose Semantic Chunking. Consider a hybrid approach where 80% of documents use fixed-size splitting, and only high-value, dense documents trigger the semantic path. [...] \n## When to Choose Semantic vs. Fixed-Size Chunking\n### Fixed-Size Chunking for RAG\nTrade-off: Arbitrary breaks mid-sentence or mid-concept create \"context fragments\" that confuse both embedding models and LLMs. Retrieval recall drops measurably on multi-hop or complex queries where the answer spans multiple chunks.\n\nVerdict: Choose semantic chunking when retrieval quality is paramount (customer-facing Q&A, legal document search). Choose fixed-size when ingestion throughput or cost is the bottleneck (internal search over millions of short documents). [...] \n## Verdict: Precision Is a Feature You Pay For\nIf you prioritize predictable throughput, simple debugging, and cost control for high-volume document ingestion where queries are typically keyword-heavy or factoid-based—such as internal policy search or FAQ bots—choose fixed-size chunking. Consider a hybrid pipeline where fixed-size chunking handles 80% of documents and semantic chunking is reserved for high-value, dense content.\n\n## Our AI Stack\n\nOpenAI\n\nChat",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Semantic chunking preserves topical coherence by grouping text based on embedding similarity rather than arbitrary token counts.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "217b2f4a-1d3a-4480-bf31-3bc3985862c9",
+     "url": "https://inferensys.com/differences/context-engineering-and-retrieval-ranking-platforms/document-parsing-and-chunking-strategies/semantic-chunking-vs-fixed-size-chunking-rag-strategy",
+     "title": "Semantic Chunking vs Fixed-Size Chunking: RAG Strategy | Inference Systems",
+     "quote": "Semantic chunking excels at preserving topical coherence because it dynamically groups text based on embedding similarity rather than arbitrary character counts.",
+     "context": "# Semantic Chunking vs Fixed-Size Chunking: RAG Strategy\n## When to Choose Each Strategy\n### Fixed-Size Chunking for RAG\nVerdict: Choose semantic chunking when retrieval quality and citation accuracy matter. Choose fixed-size for prototyping or when ingestion speed is the bottleneck. [...] \n## Verdict: Which Chunking Strategy Should You Choose?\nSemantic chunking excels at preserving topical coherence because it dynamically groups text based on embedding similarity rather than arbitrary character counts. For example, a benchmark on the `ms_marco` dataset showed that semantic chunking improved recall@5 by up to 12% for multi-paragraph legal documents compared to a fixed-size baseline. [...] If your priority is maximizing context relevance for complex, multi-hop reasoning tasks—such as legal contract analysis or medical research—choose semantic chunking. The added token cost of the splitting model is justified by the reduction in hallucination from fragmented context. However, if you prioritize ingestion speed, predictable costs, and a simpler debugging surface for high-throughput document firehoses, fixed-size chunking remains the robust, production-safe default.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 6.5,
+ "tokens": 1858,
+ "cost_usd": 0.00078338
+}

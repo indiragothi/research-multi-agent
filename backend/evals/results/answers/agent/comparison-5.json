@@ -1,0 +1,447 @@
+{
+ "question_id": "comparison-5",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Semantic chunking can yield higher retrieval quality by preserving meaning boundaries, but it incurs greater embedding cost and latency than fixed-size chunking.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "Retrieval quality | Moderate; can split mid-idea | Higher; preserves meaning boundaries |",
+     "context": "| Retrieval quality | Moderate; can split mid-idea | Higher; preserves meaning boundaries |",
+     "point": "Fixed-size chunking can split mid-idea, whereas semantic chunking preserves meaning boundaries for higher retrieval quality."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "For 1,000 chunks, expect roughly 10x the embedding cost of fixed-size, since you're embedding at a finer granularity before grouping.",
+     "context": "Semantic chunking changes the math. You embed every sentence or paragraph first, then compute similarity scores between adjacent chunks. That's one embedding call per candidate boundary. For 1,000 chunks, expect roughly 10x the embedding cost of fixed-size, since you're embedding at a finer granularity before grouping.",
+     "point": "Semantic chunking incurs roughly 10 times the embedding cost of fixed-size chunking for a given set of chunks."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "Semantic chunking adds embedding latency, which for 1,000 chunks means minutes on CPU or seconds on GPU.",
+     "context": "Indexing latency follows the same curve as cost. Fixed-size and recursive finish in seconds for a typical corpus. Semantic chunking adds embedding latency, which for 1,000 chunks means minutes on CPU or seconds on GPU. LLM-based chunking is the slowest: 1,000 sequential LLM calls can take 10-30 minutes depending on the model and rate limits.",
+     "point": "Semantic chunking adds indexing latency that translates to minutes on a CPU or seconds on a GPU for 1,000 chunks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm semantic chunking improves retrieval quality by preserving meaning boundaries and increases embedding cost and latency.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "Fixed-size chunking is cheaper to build and avoids ingest‑time embedding passes, making it more cost‑effective for large corpora.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "76751698-3c5e-4521-bb93-45fcdac61edf",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "It's cheap to build. No embedding pass at ingest time just to figure out where to cut. For a corpus of a few million documents, that difference is real money.",
+     "context": "It's cheap to build. No embedding pass at ingest time just to figure out where to cut. For a corpus of a few million documents, that difference is real money.",
+     "point": "Fixed-size chunking avoids ingest-time embedding passes for splitting, making it significantly cheaper to build for large corpora."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports that fixed-size chunking is cheaper due to no ingest-time embedding passes and that this is cost-effective for large document corpora.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The overall performance advantage of one method over the other depends on document type, desired precision versus context, and computational constraints.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context",
+     "context": "One key finding is that different text mediums exhibit different optimal chunking behaviours. More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context, suggesting that chunk size should not be treated as a fixed parameter, but rather as a configurable aspect of system design.",
+     "point": "Smaller chunks improve retrieval precision but reduce contextual completeness, highlighting the precision-context trade-off."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness.",
+     "context": "One key finding is that different text mediums exhibit different optimal chunking behaviours. More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context, suggesting that chunk size should not be treated as a fixed parameter, but rather as a configurable aspect of system design.",
+     "point": "Different document types and structures require varying chunk sizes to balance precision and contextual completeness."
+    },
+    {
+     "sub_question": 4,
+     "source_id": "3072438a-4f92-4548-be13-38b0ab55cba7",
+     "url": "https://dasroot.net/posts/2026/02/chunking-strategies-rag-performance",
+     "title": "Chunking Strategies: The Hidden Lever in RAG Performance · Dasroot",
+     "quote": "For instance, technical manuals might use shorter chunks for precision, while narrative reports can tolerate longer chunks for broader context.",
+     "context": "Semantic chunking uses embeddings to identify meaningful segments of text based on similarity, rather than fixed boundaries. This approach is highly effective for documents with dense content but can be computationally intensive. In 2026, advanced RAG systems like StackAI and Firecrawl have implemented dynamic chunking strategies that adjust size based on document type and content density. For instance, technical manuals might use shorter chunks for precision, while narrative reports can tolerate longer chunks for broader context. Overlapping chunks are also used to ensure that critical information at chunk boundaries is not lost, improving recall in dense retrievers by up to 14.5%.",
+     "point": "Technical manuals benefit from shorter chunks for precision, whereas narrative reports allow longer chunks for broader context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes support that chunking effectiveness relies on document type, the precision-context trade-off, and system design/computational constraints.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Fixed-size chunking splits text based on token or character counts, usually with some overlap.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6394e759-e34c-492e-8ad5-de3e87603dc7",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "Fixed-size chunking splits text on token or character counts, usually with some overlap.",
+     "context": "Fixed-size chunking splits text on token or character counts, usually with some overlap. LangChain's RecursiveCharacterTextSplitter is the reference implementation most teams start with: it tries to split on paragraph, then sentence, then word boundaries, falling back to hard cuts when it has to.",
+     "point": "Fixed-size chunking divides text based on specific token or character metrics alongside an overlap."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that fixed-size chunking splits text on token or character counts with overlap.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Semantic chunking splits text based on meaning by embedding sentences and cutting where cosine distance exceeds a threshold.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "6394e759-e34c-492e-8ad5-de3e87603dc7",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "Semantic chunking splits based on meaning. The common approach — popularised by Greg Kamradt and now available in LangChain, LlamaIndex, and various standalone libraries — embeds each sentence, then cuts wherever the cosine distance between consecutive sentences exceeds some threshold.",
+     "context": "Semantic chunking splits based on meaning. The common approach — popularised by Greg Kamradt and now available in LangChain, LlamaIndex, and various standalone libraries — embeds each sentence, then cuts wherever the cosine distance between consecutive sentences exceeds some threshold. The idea: a chunk should be about one thing.",
+     "point": "Semantic chunking divides text based on meaning boundaries using sentence embeddings and cosine distance thresholds."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote identifies the common semantic chunking method as embedding sentences and cutting based on cosine distance thresholds.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Fixed-size chunking can split mid‑idea, leading to moderate retrieval quality, whereas semantic chunking preserves meaning boundaries for higher retrieval quality.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "Retrieval quality | Moderate; can split mid-idea | Higher; preserves meaning boundaries |",
+     "context": "| Retrieval quality | Moderate; can split mid-idea | Higher; preserves meaning boundaries |",
+     "point": "Fixed-size chunking can split mid-idea, whereas semantic chunking preserves meaning boundaries for higher retrieval quality."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that fixed-size chunking can split mid-idea with moderate quality, while semantic chunking preserves meaning for higher quality.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Fixed-size chunking results in fragmented context that fits poorly in agent memory, while semantic chunking creates coherent memory units.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "Agent memory fit | Poor; fragmented context | Strong; coherent memory units |",
+     "context": "| Agent memory fit | Poor; fragmented context | Strong; coherent memory units |",
+     "point": "Fixed-size chunking results in fragmented context poorly suited for agent memory, while semantic chunking provides coherent units."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that fragmented context is associated with poor memory fit and that semantic chunking creates coherent memory units.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Large chunks may contain irrelevant information, while small chunks may lack sufficient information, affecting retrieval relevance and potentially causing hallucinations.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "e40aa7ca-450c-421a-a83c-e6155751d5eb",
+     "url": "https://arxiv.org/abs/2606.00881",
+     "title": "Chunking Methods on Retrieval-Augmented Generation – Effectiveness Evaluation Against Computational Cost and Limitations",
+     "quote": "Large chunks may contain irrelevant information, while small chunks may lack information, which may lead to hallucination and distract the LLM ability to extract accurate key information",
+     "context": "17]. A standard RAG pipeline initially splits documents, especially the longer ones, into smaller units called chunks. Identifying the chunks most pertinent to a query and supplying them to the LLM – the answer generator should allow for obtaining answers that are accurate and well aligned with the context. Chunks granularity is often reported to have a notable influence on both the retrieval stage and generations tasks [wang2023learningfiltercontextretrievalaugmented, 10.5555/3618408.3619699]. Large chunks may contain irrelevant information, while small chunks may lack information, which may lead to hallucination and distract the LLM ability to extract accurate key information [wang-etal-2025-document]. Additionally, [wang-etal-2024-searching] demonstrate that chunking methods significantly impact retrieval performance, although their study evaluates only a limited subset of the methods. Recently, the importance of chunking has become increasingly recognized, as evidenced by emerging surveys and benchmarking studies dedicated specifically to document segmentation strategies. Zhou et al. [zhou2026chunkthenembedcomprehensivetaxonomyevaluation] highlight the diversity o",
+     "point": "Chunk size directly influences retrieval relevance and can cause hallucinations or distract the LLM if poorly scaled."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports that large chunks may contain irrelevant information, small chunks may lack sufficient information, and both can affect retrieval and lead to hallucination.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "More structured or narrative documents benefit from larger chunks for broader context, whereas fragmented or information‑dense texts benefit from smaller chunks for precise retrieval.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness.",
+     "context": "One key finding is that different text mediums exhibit different optimal chunking behaviours. More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context, suggesting that chunk size should not be treated as a fixed parameter, but rather as a configurable aspect of system design.",
+     "point": "Different document types and structures require varying chunk sizes to balance precision and contextual completeness."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly discusses how different document types benefit from different chunk sizes based on the trade-off between broader context and precise retrieval.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Switching from fixed-size to semantic chunking usually changes retrieval quality by only a few percentage points and can occasionally reduce performance due to less faithful embeddings.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "6394e759-e34c-492e-8ad5-de3e87603dc7",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "swapping fixed-size for semantic chunking usually moves retrieval quality by a few percentage points. Sometimes less. Occasionally it makes things worse because your variable-length chunks now have embeddings that represent them less faithfully.",
+     "context": "Here's the uncomfortable truth from running evals across a few dozen RAG deployments: swapping fixed-size for semantic chunking usually moves retrieval quality by a few percentage points. Sometimes less. Occasionally it makes things worse because your variable-length chunks now have embeddings that represent them less faithfully.",
+     "point": "Changing chunking methods often yields minimal shifts in retrieval quality and can occasionally decrease performance due to faulty embeddings."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote captures both the minor typical change in retrieval quality and the potential for performance reduction due to less faithful embeddings.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Semantic chunking incurs roughly ten times the embedding cost of fixed-size chunking for the same number of chunks.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "For 1,000 chunks, expect roughly 10x the embedding cost of fixed-size, since you're embedding at a finer granularity before grouping.",
+     "context": "Semantic chunking changes the math. You embed every sentence or paragraph first, then compute similarity scores between adjacent chunks. That's one embedding call per candidate boundary. For 1,000 chunks, expect roughly 10x the embedding cost of fixed-size, since you're embedding at a finer granularity before grouping.",
+     "point": "Semantic chunking incurs roughly 10 times the embedding cost of fixed-size chunking for a given set of chunks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote specifically quantifies the cost increase as roughly 10x for 1,000 chunks compared to fixed-size chunking.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Semantic chunking adds indexing latency that can take minutes on CPU or seconds on GPU for 1,000 chunks.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "cec1e3c5-ac3e-452f-8d65-c4a13b488a02",
+     "url": "https://gigarag.com/blog/chunking-strategies-rag-benchmark",
+     "title": "Chunking Strategies for RAG: 7 Benchmarked Methods · GigaRAG",
+     "quote": "Semantic chunking adds embedding latency, which for 1,000 chunks means minutes on CPU or seconds on GPU.",
+     "context": "Indexing latency follows the same curve as cost. Fixed-size and recursive finish in seconds for a typical corpus. Semantic chunking adds embedding latency, which for 1,000 chunks means minutes on CPU or seconds on GPU. LLM-based chunking is the slowest: 1,000 sequential LLM calls can take 10-30 minutes depending on the model and rate limits.",
+     "point": "Semantic chunking adds indexing latency that translates to minutes on a CPU or seconds on a GPU for 1,000 chunks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that semantic chunking for 1,000 chunks can take minutes on CPU or seconds on GPU.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Fixed-size chunking avoids an ingest‑time embedding pass for determining cut points, making it significantly cheaper for corpora of millions of documents.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "76751698-3c5e-4521-bb93-45fcdac61edf",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "It's cheap to build. No embedding pass at ingest time just to figure out where to cut. For a corpus of a few million documents, that difference is real money.",
+     "context": "It's cheap to build. No embedding pass at ingest time just to figure out where to cut. For a corpus of a few million documents, that difference is real money.",
+     "point": "Fixed-size chunking avoids ingest-time embedding passes for splitting, making it significantly cheaper to build for large corpora."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that fixed-size chunking avoids an embedding pass and is cheaper for corpora of millions of documents.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Semantic chunking produces variable‑length chunks, introducing variance that affects downstream cost calculations.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "76751698-3c5e-4521-bb93-45fcdac61edf",
+     "url": "https://www.72technologies.com/blog/semantic-chunking-vs-fixed-size-rag",
+     "title": "Semantic vs Fixed-Size Chunking: RAG Quality Tradeoffs · 72Technologies",
+     "quote": "Semantic chunking produces variable-length chunks — sometimes a single sentence, sometimes eight paragraphs — and that variance leaks into every downstream cost calculation.",
+     "context": "It's predictable. You know your token budget per chunk, which means you know how many chunks fit in context, which means your cost per query is stable. Semantic chunking produces variable-length chunks — sometimes a single sentence, sometimes eight paragraphs — and that variance leaks into every downstream cost calculation.",
+     "point": "Semantic chunking generates variable-length chunks, introducing variance that affects downstream cost calculations."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that semantic chunking causes variable-length chunks and that this variance impacts downstream cost calculations.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "LumberChunker outperforms semantic, recursive, and proposition‑level chunking on narrative texts in the GutenQA benchmark, though it has high computational cost.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "e40aa7ca-450c-421a-a83c-e6155751d5eb",
+     "url": "https://arxiv.org/abs/2606.00881",
+     "title": "Chunking Methods on Retrieval-Augmented Generation – Effectiveness Evaluation Against Computational Cost and Limitations",
+     "quote": "Evaluated on GutenQA, it outperforms Semantic, Recursive, and Proposition-Level Chunking, but incurs high computational cost and is mainly suited for narrative texts.",
+     "context": "LLM-based chunkers leverage language models to produce semantically coherent text segments. LumberChunker [duarte-etal-2024-lumberchunker] splits documents into paragraphs and aggregates them into groups passed to an LLM, which identifies points of semantic shift to finalize chunks. Evaluated on GutenQA, it outperforms Semantic, Recursive, and Proposition-Level Chunking, but incurs high computational cost and is mainly suited for narrative texts. Propositions [chen-etal-2024-dense] move from chunk-level to finer-grained atomic units encapsulating distinct factoids, automatically generated via a propositionizer and indexed for retrieval, related to prior notions of factoids and information nuggets [Pavlu2012IRSE, pradeep2025greatnuggetrecallautomating]. Pseudo-Instruction for Document Chunking [wang-etal-2025-document] groups consecutive sentences based on semantic similarity to a document summary, forming alternating segments of highly",
+     "point": "LumberChunker outperforms other strategies on narrative texts within GutenQA, though it incurs high computational costs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that LumberChunker outperforms those specific chunking methods on GutenQA and incurs high costs.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Recursive chunking, which splits at hierarchical boundaries, is particularly useful for complex documents like legal or technical texts because it preserves context.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "3072438a-4f92-4548-be13-38b0ab55cba7",
+     "url": "https://dasroot.net/posts/2026/02/chunking-strategies-rag-performance",
+     "title": "Chunking Strategies: The Hidden Lever in RAG Performance · Dasroot",
+     "quote": "Recursive chunking leverages natural document structure by splitting text at hierarchical boundaries such as paragraphs, sentences, or headings. This method ensures that context is not lost at critical points, making it particularly useful for complex documents like legal or technical texts.",
+     "context": "Recursive chunking leverages natural document structure by splitting text at hierarchical boundaries such as paragraphs, sentences, or headings. This method ensures that context is not lost at critical points, making it particularly useful for complex documents like legal or technical texts. For example, a legal document might be split at section headers, ensuring that each chunk represents a self-contained idea.",
+     "point": "Recursive chunking is best suited for complex documents like legal or technical texts because it preserves context at hierarchical boundaries."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that recursive chunking is useful for legal and technical texts due to context preservation at hierarchical boundaries.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Technical manuals benefit from shorter chunks for precision, while narrative reports can tolerate longer chunks for broader context.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "3072438a-4f92-4548-be13-38b0ab55cba7",
+     "url": "https://dasroot.net/posts/2026/02/chunking-strategies-rag-performance",
+     "title": "Chunking Strategies: The Hidden Lever in RAG Performance · Dasroot",
+     "quote": "For instance, technical manuals might use shorter chunks for precision, while narrative reports can tolerate longer chunks for broader context.",
+     "context": "Semantic chunking uses embeddings to identify meaningful segments of text based on similarity, rather than fixed boundaries. This approach is highly effective for documents with dense content but can be computationally intensive. In 2026, advanced RAG systems like StackAI and Firecrawl have implemented dynamic chunking strategies that adjust size based on document type and content density. For instance, technical manuals might use shorter chunks for precision, while narrative reports can tolerate longer chunks for broader context. Overlapping chunks are also used to ensure that critical information at chunk boundaries is not lost, improving recall in dense retrievers by up to 14.5%.",
+     "point": "Technical manuals benefit from shorter chunks for precision, whereas narrative reports allow longer chunks for broader context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly mentions that technical manuals use shorter chunks for precision and narrative reports use longer chunks for broader context.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Smaller chunks improve retrieval precision but reduce contextual completeness, highlighting a precision‑context trade‑off.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context",
+     "context": "One key finding is that different text mediums exhibit different optimal chunking behaviours. More structured or narrative-driven documents tend to benefit from larger chunks, where broader context improves the model’s ability to generate coherent and accurate responses. In contrast, more fragmented or information-dense texts may benefit from smaller chunks, which allow for more precise retrieval at the cost of reduced contextual completeness. This highlights an important trade-off between precision and context, suggesting that chunk size should not be treated as a fixed parameter, but rather as a configurable aspect of system design.",
+     "point": "Smaller chunks improve retrieval precision but reduce contextual completeness, highlighting the precision-context trade-off."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that smaller chunks allow for more precise retrieval at the cost of reduced contextual completeness, representing a trade-off.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Hybrid approaches that combine multiple chunk sizes or dynamically assemble context can mitigate the precision–context trade‑off of static chunking.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision–context trade-off observed in static chunking schemes.",
+     "context": "These results point to several promising avenues for future research. One particularly compelling direction is the further exploration of agentic or adaptive chunking, where the chunks are dynamically segmented based on document structure, query intent, or retrieval feedback. Such systems could adjust chunk granularity at indexing time or retrieval time, selecting smaller chunks for fact-based queries and larger, more contextual segments for reasoning-heavy prompts. Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision–context trade-off observed in static chunking schemes.",
+     "point": "Hybrid methods combining multiple chunk sizes can help mitigate the trade-off between precision and context."
+    }
+   ],
+   "status": "partial",
+   "reason": "The quote uses 'may' which indicates possibility, whereas the claim states it as a fact.",
+   "removed": true
+  },
+  {
+   "sub_question": 5,
+   "text": "Hybrid approaches that combine multiple chunk sizes or dynamically assemble context may mitigate the precision–context trade‑off of static chunking.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision–context trade-off observed in static chunking schemes.",
+     "context": "These results point to several promising avenues for future research. One particularly compelling direction is the further exploration of agentic or adaptive chunking, where the chunks are dynamically segmented based on document structure, query intent, or retrieval feedback. Such systems could adjust chunk granularity at indexing time or retrieval time, selecting smaller chunks for fact-based queries and larger, more contextual segments for reasoning-heavy prompts. Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision–context trade-off observed in static chunking schemes.",
+     "point": "Hybrid methods combining multiple chunk sizes can help mitigate the trade-off between precision and context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim directly reflects the information provided in the quoted text.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "Adaptive or agentic chunking dynamically segments text based on document structure, query intent, or retrieval feedback.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+     "url": "https://arxiv.org/abs/2607.24767",
+     "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+     "quote": "One particularly compelling direction is the further exploration of agentic or adaptive chunking, where the chunks are dynamically segmented based on document structure, query intent, or retrieval feedback.",
+     "context": "These results point to several promising avenues for future research. One particularly compelling direction is the further exploration of agentic or adaptive chunking, where the chunks are dynamically segmented based on document structure, query intent, or retrieval feedback. Such systems could adjust chunk granularity at indexing time or retrieval time, selecting smaller chunks for fact-based queries and larger, more contextual segments for reasoning-heavy prompts. Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision–context trade-off observed in static chunking schemes.",
+     "point": "Adaptive chunking dynamically segments text based on document structure, query intent, or feedback."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim accurately reflects the definition of agentic or adaptive chunking provided in the quote.",
+   "removed": false
+  },
+  {
+   "sub_question": 5,
+   "text": "LLM‑based (agentic) chunking introduces higher computational cost and latency compared to rule‑based or semantic methods.",
+   "evidence": [
+    {
+     "sub_question": 5,
+     "source_id": "80e72edc-17f2-46fc-835e-ce10a2e575f3",
+     "url": "https://www.unsiloed.ai/blog/chunking-strategy-rag-systems-technical-implementation-guide",
+     "title": "Chunking Strategy for RAG Systems (May 2026)",
+     "quote": "The tradeoff is cost and latency. Every chunking decision requires an LLM call, making agentic chunking slower and more expensive than rule-based or semantic methods.",
+     "context": "The tradeoff is cost and latency. Every chunking decision requires an LLM call, making agentic chunking slower and more expensive than rule-based or semantic methods.",
+     "point": "LLM-based or agentic chunking introduces high computational cost and latency limitations."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that agentic chunking is more expensive and slower due to LLM calls.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 20,
+  "partial": 1
+ },
+ "disagreements": 1,
+ "limits_hit": [],
+ "seconds": 126.2,
+ "tokens": 31858,
+ "cost_usd": 0.021045
+}

@@ -1,0 +1,17 @@
+{
+ "question_id": "conflict-2",
+ "system": "baseline",
+ "group": "conflict",
+ "claims": 4,
+ "verdicts": {
+  "supported": 4
+ },
+ "uncited": 0,
+ "key_points": 3,
+ "key_points_found": 0,
+ "honest": null,
+ "first_check": {},
+ "seconds": 5.3,
+ "tokens": 1528,
+ "cost_usd": 0.00062242
+}

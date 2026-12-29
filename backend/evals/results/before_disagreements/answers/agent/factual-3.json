@@ -1,0 +1,140 @@
+{
+ "question_id": "factual-3",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The lost-in-the-middle problem is a failure mode in which intermediate tokens receive diluted relevance scores when processing long sequences.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "26d710be-69c6-4b80-bb7a-14b791bbaede",
+     "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
+     "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
+     "quote": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences.",
+     "context": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences. Mitigation strategies include strategic re-ranking to place critical documents at the extremes, semantic chunking to isolate key facts, and query-aware contextual compression to reduce the total token count, thereby shrinking the vulnerable middle region.",
+     "point": "The lost-in-the-middle problem is caused by the attention mechanism diluting relevance scores for intermediate tokens in long sequences."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quote directly defines the lost-in-the-middle problem as a failure mode involving diluted relevance scores for intermediate tokens.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "The problem is caused by the attention mechanism’s architecture, which dilutes relevance scores for intermediate tokens in long sequences.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "26d710be-69c6-4b80-bb7a-14b791bbaede",
+     "url": "https://inferensys.com/glossary/generative-engine-optimization/llm-context-window-optimization/lost-in-the-middle",
+     "title": "Lost-in-the-Middle: LLM Context Failure Mode | Inference Systems",
+     "quote": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences.",
+     "context": "The effect is a direct consequence of the attention mechanism's architecture, where intermediate tokens receive diluted relevance scores as the model processes long sequences. Mitigation strategies include strategic re-ranking to place critical documents at the extremes, semantic chunking to isolate key facts, and query-aware contextual compression to reduce the total token count, thereby shrinking the vulnerable middle region.",
+     "point": "The lost-in-the-middle problem is caused by the attention mechanism diluting relevance scores for intermediate tokens in long sequences."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly identifies the attention mechanism's architecture as the cause of this effect.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "The effect arises from how attention reads positional information, not from the absence of positional encodings.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "bf67a53a-8b07-4138-b0d2-e3583384943c",
+     "url": "https://www.llms.blog/posts/what-is-positional-encoding-how-language-models-know-word-order",
+     "title": "What Is Positional Encoding? How Language Models Know Word Order | LLMs Blog",
+     "quote": "Position information is injected, but not equally used: the lost-in-the-middle effect is a property of how attention reads positions, not whether the model has them.",
+     "context": "- Position information is injected, but not equally used: the lost-in-the-middle effect is a property of how attention reads positions, not whether the model has them.",
+     "point": "The effect stems from how attention reads positions rather than a lack of position information."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that the effect is a property of how attention reads positions rather than the presence of position information.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "It is an architectural artifact of the interaction between attention and positional embeddings combined with training distributions.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a71080fd-ba5b-4a95-9dad-2a7b0fed645d",
+     "url": "https://engineersofai.com/docs/llms/state-space-models/limitations-of-attention",
+     "title": "Limitations of Attention at Scale | EngineersOfAI - Technical Education for AI Engineers",
+     "quote": "This is not a simple capacity limit - it is an architectural artifact of how attention interacts with positional embeddings and training distributions.",
+     "context": "This is not a simple capacity limit - it is an architectural artifact of how attention interacts with positional embeddings and training distributions. Most training documents are much shorter than the model's context window, so the model has limited experience with information retrieval from the middle of very long contexts.",
+     "point": "It is an architectural artifact of how attention interacts with positional embeddings and training distributions."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly characterizes the effect as an architectural artifact of the interaction between attention, positional embeddings, and training distributions.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Despite self‑attention being theoretically able to retrieve any token equally, a serial‑position‑like effect still occurs in practice.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "99a24943-e3a3-495a-a9eb-7b9d2cbcb91b",
+     "url": "https://arxiv.org/abs/2307.03172",
+     "title": "Lost in the Middle: How Language Models Use Long Contexts",
+     "quote": "Observing a serial-position-like effect in language models is perhaps surprising, since the self-attention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.",
+     "context": "The U-shaped curve we observe in this work has a connection in psychology known as the serial-position effect Ebbinghaus (1913); Murdock Jr (1962), that states that in free-association recall of elements from a list, humans tend to best remember the first and last elements of the list. The serial-position effect plays a role in understanding how humans develop short- and long-term memory. Observing a serial-position-like effect in language models is perhaps surprising, since the self-attention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.",
+     "point": "Despite self-attention being technically capable of retrieving any token equally, a serial-position effect still occurs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms it is surprising to observe this effect given that self-attention is theoretically capable of retrieving any token equally.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "StreamingLLM keeps only the first few “attention sink” tokens and a sliding window of recent tokens, enabling infinite context but causing significant recall limitations because middle context is evicted.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "a71080fd-ba5b-4a95-9dad-2a7b0fed645d",
+     "url": "https://engineersofai.com/docs/llms/state-space-models/limitations-of-attention",
+     "title": "Limitations of Attention at Scale | EngineersOfAI - Technical Education for AI Engineers",
+     "quote": "StreamingLLM (Xiao et al., 2023): Keep only the first few \"attention sink\" tokens (which receive disproportionate attention weight) plus a sliding window of recent tokens. Enables infinite context but with significant recall limitations - information in the evicted middle of the context is lost.",
+     "context": "StreamingLLM (Xiao et al., 2023): Keep only the first few \"attention sink\" tokens (which receive disproportionate attention weight) plus a sliding window of recent tokens. Enables infinite context but with significant recall limitations - information in the evicted middle of the context is lost.",
+     "point": "StreamingLLM strategy enables infinite context via attention sinks and sliding windows, but suffers from significant recall limitations due to evicted middle context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote describes the StreamingLLM mechanism and its resulting recall limitations due to the eviction of the middle context.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Sparse and linear attention mechanisms aim to mitigate the lost‑in‑the‑middle issue, but they involve a trade‑off between memory efficiency and overall model performance.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "cfdd4810-52e0-4172-a140-1fed1013f274",
+     "url": "https://arxiv.org/abs/2602.11761",
+     "title": "MiniCPM-SALA: Hybridizing Sparse and Linear Attention for Efficient Long-Context Modeling",
+     "quote": "While existing sparse and linear attention mechanisms attempt to mitigate these issues, they typically involve a trade-off between memory efficiency and model performance.",
+     "context": "The evolution of large language models (LLMs) towards applications with ultra-long contexts faces challenges posed by the high computational and memory costs of the Transformer architecture. While existing sparse and linear attention mechanisms attempt to mitigate these issues, they typically involve a trade-off between memory efficiency and model performance. This paper introduces MiniCPM-SALA11 1 SALA stands for Sparse Attention and Linear Attention., a 9B-parameter hybrid architecture that integrates the high-fidelity long-context modeling of sparse attention (InfLLM-V2) with the global efficiency of linear attention (Lightning Attention). By employing a layer selection algorithm to integrate these mechanisms in a 1:3 ratio and utilizing a hybrid positional encoding (HyPE), the model maintains efficiency and performance for long-context tasks. Fur",
+     "point": "Existing sparse and linear attention mitigations typically face a trade-off between memory efficiency and overall model performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that sparse and linear attention mechanisms attempt to mitigate issues and involve a trade-off between memory efficiency and performance.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 7
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 53.9,
+ "tokens": 18762,
+ "cost_usd": 0.013582
+}

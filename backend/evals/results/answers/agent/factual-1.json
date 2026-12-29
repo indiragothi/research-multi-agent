@@ -1,0 +1,239 @@
+{
+ "question_id": "factual-1",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Retrieval‑augmented generation is a technique that improves language model output by fetching relevant documents from an external store at query time and placing them in the model’s prompt before it answers.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "f0d508e8-ac7e-4f47-970d-edc9563269f5",
+     "url": "https://sistava.com/en/glossary/retrieval-augmented-generation",
+     "title": "What is Retrieval Augmented Generation? | Sistava AI Glossary",
+     "quote": "Retrieval augmented generation is a technique that improves language model output by fetching relevant documents from an external store at query time and placing them in the model's prompt before it answers.",
+     "context": "Retrieval augmented generation is a technique that improves language model output by fetching relevant documents from an external store at query time and placing them in the model's prompt before it answers. The model composes its response from that supplied evidence rather than from its parameters alone, which allows answers to reflect private or recently updated information.",
+     "point": "RAG improves language models by fetching external documents at query time and placing them into the prompt."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote matches the claim word for word.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "It addresses the problem that standard language models answer only from patterns absorbed during training and cannot cite unseen documents or incorporate post‑training updates.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "f0d508e8-ac7e-4f47-970d-edc9563269f5",
+     "url": "https://sistava.com/en/glossary/retrieval-augmented-generation",
+     "title": "What is Retrieval Augmented Generation? | Sistava AI Glossary",
+     "quote": "A standard language model answers only from patterns absorbed during training, so it cannot cite a document it never saw and cannot know what changed after training ended.",
+     "context": "A standard language model answers only from patterns absorbed during training, so it cannot cite a document it never saw and cannot know what changed after training ended. Retrieval augmented generation adds a lookup step in front of generation. A retriever searches an indexed collection for passages related to the question, and those passages are concatenated into the prompt as reference material.",
+     "point": "Standard language models are limited by their training data and cannot access unseen documents or post-training updates."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "ec5528ee-359c-4ae7-ad8a-a0fbea3e2734",
+     "url": "https://arxiv.org/abs/2506.00054",
+     "title": "Retrieval-Augmented Generation: A Comprehensive Survey of Architectures, Enhancements, and Robustness Frontiers",
+     "quote": "Large Language Models (LLMs) have demonstrated impressive generalization across natural language tasks, but their reliance on static, parametric knowledge remains a fundamental limitation.",
+     "context": "Large Language Models (LLMs) have demonstrated impressive generalization across natural language tasks, but their reliance on static, parametric knowledge remains a fundamental limitation. This restricts their ability to handle queries requiring up-to-date, verifiable, or domain-specific information, often resulting in hallucinations or factual inconsistencies (Gao et al., 2023; Lewis et al., 2020b).",
+     "point": "RAG addresses the fundamental limitation of LLMs relying on static, parametric knowledge."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes confirm that standard models rely on training patterns and cannot cite unseen documents or know about post-training updates.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "RAG augments a language model at inference time by fetching text relevant to the current query from a search index, vector store, or the open web and inserting that text into the model’s context window.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "302b4aa6-21f8-4b56-a341-9c4cd6b429eb",
+     "url": "https://ssg-research.github.io/dissemination/cs858wiki-F26/concepts/retrieval-augmented-generation",
+     "title": "Retrieval-augmented generation | Secure Systems Group",
+     "quote": "Retrieval-augmented generation (RAG) augments a language model at inference time by fetching text relevant to the current query, from a search index, a vector store of embedded documents, or the open web, and placing that text in the model’s context window so the response is conditioned on it.",
+     "context": "Retrieval-augmented generation (RAG) augments a language model at inference time by fetching text relevant to the current query, from a search index, a vector store of embedded documents, or the open web, and placing that text in the model’s context window so the response is conditioned on it. It lets a model answer from up-to-date, private, or domain-specific sources it was never trained on, and underlies search-augmented chatbots and document assistants.",
+     "point": "RAG adds relevant text from an external source into the context window at inference time."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly supports all the components mentioned in the claim regarding inference-time augmentation, sources, and insertion into the context window.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "RAG adds new knowledge to static large language models by retrieving relevant documents into the generation context.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "9ccf1db4-4592-435d-b272-8578ac7aa394",
+     "url": "https://arxiv.org/abs/2502.01113",
+     "title": "GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation",
+     "quote": "To address these limitations, retrieval-augmented generation (RAG) [12] has become a popular paradigm in adding new knowledge to the static LLMs by retrieving relevant documents into the context of LLM generation.",
+     "context": "Recent advancements in large language models (LLMs) [47, 42, 70] have greatly propelled the evolution of natural language processing, positioning them as foundational models for artificial general intelligence (AGI). Despite the remarkable reasoning ability [48], LLMs are still limited in accessing real-time information and lack of domain-specific knowledge, which is outside the pre-training corpus. To address these limitations, retrieval-augmented generation (RAG) [12] has become a popular paradigm in adding new knowledge to the static LLMs by retrieving relevant documents into the context of LLM generation.",
+     "point": "RAG adds new knowledge to static LLMs by retrieving relevant documents into the generation context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that RAG adds new knowledge to static LLMs by retrieving documents into the generation context.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Standard NLP systems are limited to the knowledge acquired during a finite training period, causing accuracy to decrease as training data becomes outdated.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "7717054d-51ca-4426-b5f3-3d87112b0cb3",
+     "url": "https://outshift.cisco.com/blog/insights/retrieval-augmented-generation-knowledge-intensive-nlp",
+     "title": "Outshift | The benefits of retrieval-augmented generation for knowledge-intensive NLP tasks",
+     "quote": "NLP systems are limited to the knowledge they acquire over a finite training period, so their accuracy may decrease as training data becomes outdated.",
+     "context": "- NLP systems are limited to the knowledge they acquire over a finite training period, so their accuracy may decrease as training data becomes outdated.",
+     "point": "Finite training periods lead to outdated training data and reduced accuracy over time."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote provides direct support for the statement regarding the limitations of training data and accuracy.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Large language models rely on static, parametric knowledge, which limits their ability to answer tasks beyond the scope of their foundational knowledge.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "ec5528ee-359c-4ae7-ad8a-a0fbea3e2734",
+     "url": "https://arxiv.org/abs/2506.00054",
+     "title": "Retrieval-Augmented Generation: A Comprehensive Survey of Architectures, Enhancements, and Robustness Frontiers",
+     "quote": "Large Language Models (LLMs) have demonstrated impressive generalization across natural language tasks, but their reliance on static, parametric knowledge remains a fundamental limitation.",
+     "context": "Large Language Models (LLMs) have demonstrated impressive generalization across natural language tasks, but their reliance on static, parametric knowledge remains a fundamental limitation. This restricts their ability to handle queries requiring up-to-date, verifiable, or domain-specific information, often resulting in hallucinations or factual inconsistencies (Gao et al., 2023; Lewis et al., 2020b).",
+     "point": "RAG addresses the fundamental limitation of LLMs relying on static, parametric knowledge."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that reliance on static parametric knowledge limits the ability of LLMs to handle queries requiring information outside their foundational knowledge.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Models may improvise or hallucinate false or irrelevant information when knowledge gaps exist.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "7717054d-51ca-4426-b5f3-3d87112b0cb3",
+     "url": "https://outshift.cisco.com/blog/insights/retrieval-augmented-generation-knowledge-intensive-nlp",
+     "title": "Outshift | The benefits of retrieval-augmented generation for knowledge-intensive NLP tasks",
+     "quote": "Models tend to improvise or hallucinate, producing false or irrelevant information due to knowledge gaps.",
+     "context": "- Models tend to improvise or hallucinate, producing false or irrelevant information due to knowledge gaps.",
+     "point": "Knowledge gaps cause models to improvise or hallucinate false and irrelevant details."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote states that models tend to do this, while the claim says they may.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Retrieved documents are fused into the LLM context via prompt concatenation or cross‑attention before the model generates the final answer.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "5e7ddb9d-2189-464c-bb09-c07e5aae4e49",
+     "url": "https://www.emergentmind.com/topics/retrieval-augmented-generators",
+     "title": "Retrieval-Augmented Generators",
+     "quote": "these are then fused, via prompt concatenation or cross-attention, into the context provided to the LLM, which generates the final answer",
+     "context": "A standard RAG pipeline comprises four modules: indexing, retrieval, generation/fusion, and orchestration. The central flow is as follows: at each query, a retriever selects relevant documents or passages from a large corpus; these are then fused, via prompt concatenation or cross-attention, into the context provided to the LLM, which generates the final answer (Wang et al., 10 Oct 2025).",
+     "point": "Retrieved documents are integrated into the LLM context using prompt concatenation or cross-attention."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms that documents are fused into the context via prompt concatenation or cross-attention before the model generates an answer.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Conditioning generation on retrieved documents provides greater transparency, factual grounding, and adaptability to evolving knowledge bases.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "ec5528ee-359c-4ae7-ad8a-a0fbea3e2734",
+     "url": "https://arxiv.org/abs/2506.00054",
+     "title": "Retrieval-Augmented Generation: A Comprehensive Survey of Architectures, Enhancements, and Robustness Frontiers",
+     "quote": "By conditioning generation on retrieved documents, RAG systems offer greater transparency, factual grounding, and adaptability to evolving knowledge bases.",
+     "context": "Retrieval-Augmented Generation (RAG) addresses this issue by coupling pretrained language models with non-parametric retrieval modules that fetch external evidence during inference. By conditioning generation on retrieved documents, RAG systems offer greater transparency, factual grounding, and adaptability to evolving knowledge bases. These properties have made RAG central to tasks such as open-domain QA, biomedical reasoning, knowledge-grounded dialogue, and long-context summarization.",
+     "point": "The generation process is conditioned on the retrieved external documents."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms these three benefits of conditioning generation on retrieved documents.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Retrieval quality sets the performance ceiling; if the correct passage is not retrieved, the system cannot produce a correctly grounded answer.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "28aca059-4eb0-4eee-84d6-db5056604980",
+     "url": "https://www.monterail.com/glossary/retrieval-augmented-generation",
+     "title": "Retrieval-Augmented Generation (RAG): Definition & Uses",
+     "quote": "Retrieval quality sets the ceiling. If the correct passage is not retrieved, no model can produce a correct grounded answer. Most RAG failures are search failures.",
+     "context": "- Retrieval quality sets the ceiling. If the correct passage is not retrieved, no model can produce a correct grounded answer. Most RAG failures are search failures.",
+     "point": "System performance is limited by retrieval quality, as search failures lead to incorrect answers."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that retrieval quality sets the ceiling and that if the passage is not retrieved, no model can produce a correct grounded answer.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Neural re‑ranking can markedly improve retrieval metrics (e.g., MAP from 0.523 to 0.797) but introduces prohibitive computational costs (84 s vs 1.74 s per question).",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "468f7f3a-7242-43c3-bfde-fafeb85d8588",
+     "url": "https://arxiv.org/abs/2506.22644",
+     "title": "Evaluating Hybrid Retrieval Augmented Generation using Dynamic Test Sets: LiveRAG Challenge",
+     "quote": "we demonstrate that neural re-ranking with RankLLaMA improves MAP from 0.523 to 0.797 (52% relative improvement) but introduces prohibitive computational costs (84s vs 1.74s per question).",
+     "context": "We present our submission to the LiveRAG Challenge 2025, which evaluates retrieval-augmented generation (RAG) systems on dynamic test sets using the FineWeb-10BT corpus. Our final hybrid approach combines sparse (BM25) and dense (E5) retrieval methods and then aims to generate relevant and faithful answers with Falcon3-10B-Instruct. Through systematic evaluation on 200 synthetic questions generated with DataMorgana across 64 unique question-user combinations, we demonstrate that neural re-ranking with RankLLaMA improves MAP from 0.523 to 0.797 (52% relative improvement) but introduces prohibitive computational costs (84s vs 1.74s per question). While DSPy-optimized prompting strategies achieved higher semantic similarity (0.771 vs 0.668), their 0% refusal rates raised concerns about over-confidence and generalizability. Our submitted hybrid system without re-ranking achieved 4th place in faithfulness and 11th place in correctness among 25 teams. Analysis across question categories reveals that vocabulary alignment between questions and documents was the strongest predictor of performance on our development set, with document-similar p",
+     "point": "Neural re-ranking improves retrieval quality but introduces prohibitive computational costs."
+    }
+   ],
+   "status": "supported",
+   "reason": "The claim accurately reflects the specific metrics and costs reported in the provided text.",
+   "removed": false
+  },
+  {
+   "sub_question": 4,
+   "text": "Common failure modes include documents split at awkward boundaries, queries whose wording differs from source text, and stale entries left in the index.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "f0d508e8-ac7e-4f47-970d-edc9563269f5",
+     "url": "https://sistava.com/en/glossary/retrieval-augmented-generation",
+     "title": "What is Retrieval Augmented Generation? | Sistava AI Glossary",
+     "quote": "Common failure modes include documents split at awkward boundaries, queries whose wording differs from the source text, and stale entries left in the index.",
+     "context": "Quality depends more on retrieval than on generation. If the retriever returns passages that do not contain the answer, the model must either say so or invent something, so precision at the top of the result list matters greatly. Common failure modes include documents split at awkward boundaries, queries whose wording differs from the source text, and stale entries left in the index.",
+     "point": "Common failure modes include poor chunking boundaries, wording mismatches, and stale index entries."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote lists these specific scenarios as common failure modes.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 12
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 56.0,
+ "tokens": 19726,
+ "cost_usd": 0.013491
+}

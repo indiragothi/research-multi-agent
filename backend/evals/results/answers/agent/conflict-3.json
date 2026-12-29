@@ -4,281 +4,400 @@
  "claims": [
   {
    "sub_question": 0,
-   "text": "LLM judges show alignment drops to 0.50–0.70 on subjective dimensions such as helpfulness, safety nuance, and creative quality.",
+   "text": "LLM judges achieve up to 84.1% agreement with human experts on multi‑turn dialogue tasks and 80.1% on single‑turn tasks.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
-     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
-     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
-     "quote": "Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
-     "context": "LLM-as-Judge correlates well with human judgment on factual accuracy (0.80–0.90 Pearson) and tool-call correctness (0.85–0.95). Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality. If your evaluation rubric includes 'would a user feel respected?' or 'is this culturally appropriate?', plan for human oversight rather than full automation.",
-     "point": "Human alignment metrics drop significantly when evaluating subjective dimensions like helpfulness, safety, and creative quality."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote directly confirms the alignment drops to the specified range on those specific dimensions.",
-   "removed": false
-  },
-  {
-   "sub_question": 0,
-   "text": "GPT-4 as an LLM judge achieves an 80–84% agreement rate with human gold standards on open-ended quality tasks.",
-   "evidence": [
-    {
-     "sub_question": 3,
-     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
+     "source_id": "c25128ec-de93-4aa6-b4bb-9bf7e9fde605",
      "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
      "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
-     "quote": "LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
-     "context": "| LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
-     "point": "GPT-4 as an LLM judge achieves an 80-84% agreement rate with human gold standards on open-ended quality tasks."
+     "quote": "GPT-4 as a judge achieves 84.1% agreement with human experts on multi-turn dialogue tasks and 80.1% on single-turn tasks (Zheng et al., 2023).",
+     "context": "The judge returns a score (numeric or categorical) and optionally a reasoning trace explaining its judgment. This approach was formalized in the MT-Bench and Chatbot Arena paper, which established the academic baseline for LLM judge accuracy. The key finding from the paper: GPT-4 as a judge achieves 84.1% agreement with human experts on multi-turn dialogue tasks and 80.1% on single-turn tasks (Zheng et al., 2023). The paper also measured human-human agreement on the same task at 81% — meaning a well-configured GPT-4 judge is within a few points of the inter-human agreement ceiling. That 84% figure is the source of most teams' confidence in LLM judges. It is legitimate, but it comes with conditions that matter for production use.",
+     "point": "Agreement percentage between GPT-4 and human experts is used to measure evaluation performance."
     }
    ],
    "status": "supported",
-   "reason": "The text directly states GPT-4 achieves an 80-84% agreement rate on open-ended quality tasks.",
+   "reason": "The quote directly supports these specific percentage figures for GPT-4 as a judge.",
    "removed": false
   },
   {
    "sub_question": 0,
-   "text": "LLM judges are described as measurement aids rather than replacements for legal judgment or human accountability.",
+   "text": "Human evaluation remains necessary for safety, legal, clinical review, and disputed cases.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "9dc1a60b-8542-4fa5-95ea-dababe3f9e10",
-     "url": "https://emergent.sh/glossary/llm-as-a-judge",
-     "title": "LLM-as-a-Judge: How AI Output Evaluation Helps Measure Quality",
-     "quote": "It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
-     "context": "LLM-as-a-judge is an AI evaluation method that uses a large language model to assess another AI system’s output against defined criteria. It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
-     "point": "LLM judges serve as measurement aids rather than replacements for human accountability or legal judgments."
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "Human evaluation remains necessary for high-stakes areas like safety and legal or clinical review, while LLM judges are better suited for routine monitoring and comparisons."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "LLM judges excel at regression runs and comparisons, whereas human review is best for safety, legal, and clinical domains."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly defines the LLM as a measurement aid rather than a replacement for legal judgment or human accountability.",
+   "reason": "The text identifies these areas as 'best for' human intervention.",
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "LLM judges are not yet reliable enough to replace human evaluation in high‑stakes domains such as healthcare.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "Human evaluation remains necessary for high-stakes areas like safety and legal or clinical review, while LLM judges are better suited for routine monitoring and comparisons."
+    },
+    {
+     "sub_question": 4,
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels.",
+     "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck",
+     "point": "Deploying LLM judges in sensitive domains requires verifying their reliability against human standards."
+    }
+   ],
+   "status": "partial",
+   "reason": "The text suggests evaluation is necessary to see if LLM judges can reliably replace humans, but it does not definitively conclude that they are currently not reliable enough to do so.",
+   "removed": true
+  },
+  {
+   "sub_question": 0,
+   "text": "Evaluating the reliability of LLM‑generated annotations against human labels is necessary before LLM judges can replace humans in high‑stakes domains such as healthcare.",
+   "evidence": [
+    {
+     "sub_question": 4,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "Human evaluation remains necessary for high-stakes areas like safety and legal or clinical review, while LLM judges are better suited for routine monitoring and comparisons."
+    },
+    {
+     "sub_question": 4,
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels.",
+     "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck",
+     "point": "Deploying LLM judges in sensitive domains requires verifying their reliability against human standards."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states it is necessary to evaluate the reliability of LLM-generated annotations against human labels before deploying them in high-stakes domains like healthcare.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "Inter-Annotator Agreement measured by Cohen's Kappa is 0.85–0.95 for humans and 0.70–0.85 for LLM judges.",
+   "text": "LLM judge reliability is measured using inter‑rater reliability statistics.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
-     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
-     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
-     "quote": "Inter-Annotator Agreement (Cohen's Kappa) | 0.85-0.95 | 0.70-0.85 |",
-     "context": "| Inter-Annotator Agreement (Cohen's Kappa) | 0.85-0.95 | 0.70-0.85 |",
-     "point": "Cohen's Kappa is used to measure inter-annotator agreement, comparing LLM-as-a-Judge against human evaluation scores."
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26].",
+     "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck for evaluation. In fact, LLM judge evaluation encounters the same scalability problem that the LLM-as-a-judge framework aims to solve in the first place: human annotations on the full datasets are required to exactly compute reliability.",
+     "point": "Reliability is commonly evaluated using inter-rater reliability statistics and standard correlation coefficients."
     }
    ],
    "status": "supported",
-   "reason": "The text provides the table values for Cohen's Kappa, identifying the ranges for humans and LLM judges respectively.",
+   "reason": "The text explicitly states that reliability is often measured using these statistical measures.",
    "removed": false
   },
   {
    "sub_question": 1,
-   "text": "Alignment scores for LLM judges drop to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
+   "text": "LLM judge reliability is measured using standard correlation coefficients.",
    "evidence": [
     {
      "sub_question": 1,
-     "source_id": "9a61b692-d732-4906-9652-e4bcb7a2dba6",
-     "url": "https://inferensys.com/differences/ai-evals-benchmark-suites-for-enterprise-agents/llm-as-judge-evaluation-frameworks/llm-as-judge-vs-human-evaluation-accuracy",
-     "title": "LLM-as-Judge vs Human Evaluation: Accuracy Compared | Inference Systems",
-     "quote": "Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality.",
-     "context": "LLM-as-Judge correlates well with human judgment on factual accuracy (0.80–0.90 Pearson) and tool-call correctness (0.85–0.95). Alignment drops to 0.50–0.70 on subjective dimensions like helpfulness, safety nuance, and creative quality. If your evaluation rubric includes 'would a user feel respected?' or 'is this culturally appropriate?', plan for human oversight rather than full automation.",
-     "point": "Human alignment metrics drop significantly when evaluating subjective dimensions like helpfulness, safety, and creative quality."
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26].",
+     "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck for evaluation. In fact, LLM judge evaluation encounters the same scalability problem that the LLM-as-a-judge framework aims to solve in the first place: human annotations on the full datasets are required to exactly compute reliability.",
+     "point": "Reliability is commonly evaluated using inter-rater reliability statistics and standard correlation coefficients."
     }
    ],
    "status": "supported",
-   "reason": "The quote verbatim supports the claim that alignment scores drop to this range for the listed dimensions.",
+   "reason": "The text explicitly states that reliability is often measured using these correlation coefficients.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Agreement percentage between GPT‑4 and human experts is used as a reliability metric.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c25128ec-de93-4aa6-b4bb-9bf7e9fde605",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "GPT-4 as a judge achieves 84.1% agreement with human experts on multi-turn dialogue tasks and 80.1% on single-turn tasks (Zheng et al., 2023).",
+     "context": "The judge returns a score (numeric or categorical) and optionally a reasoning trace explaining its judgment. This approach was formalized in the MT-Bench and Chatbot Arena paper, which established the academic baseline for LLM judge accuracy. The key finding from the paper: GPT-4 as a judge achieves 84.1% agreement with human experts on multi-turn dialogue tasks and 80.1% on single-turn tasks (Zheng et al., 2023). The paper also measured human-human agreement on the same task at 81% — meaning a well-configured GPT-4 judge is within a few points of the inter-human agreement ceiling. That 84% figure is the source of most teams' confidence in LLM judges. It is legitimate, but it comes with conditions that matter for production use.",
+     "point": "Agreement percentage between GPT-4 and human experts is used to measure evaluation performance."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text refers to the agreement percentage in the context of establishing an academic baseline for accuracy and confidence in LLM judges, which serves as a form of reliability measurement.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Non‑tied vote agreement rates are reported for GPT‑4 versus humans.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Non-tied votes only | 85% | 81% | 50%",
+     "context": "| Non-tied votes only | 85% | 81% | 50% |",
+     "point": "Agreement rates for non-tied votes compare GPT-4 versus humans and human versus human."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The provided text contains a table row with the label 'Non-tied votes only' but does not specify that these rates are for GPT-4 versus humans.",
+   "removed": true
+  },
+  {
+   "sub_question": 1,
+   "text": "Subset selection methods are used to estimate correlation‑based reliability metrics.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "Metric Match selects a subset of samples for human annotation such that the subset matches the population reliability metric with respect to acquired synthetic labels.",
+     "context": "LLM judges are used to reduce the need for costly human labor in evaluating open-ended text generation. However, the reliability of these judges depends critically on their alignment with human raters — a property that itself depends on costly human annotations. In this work, we develop a method (Metric Match) for estimating correlation-based reliability metrics of LLM judges from limited annotations. Metric Match selects a subset of samples for human annotation such that the subset matches the population reliability metric with respect to acquired synthetic labels. We empirically show that Metric Match achieves a win-rate of 0.838 against random subset selection across four different correlation metrics and 15 datasets, with an 18.7% decrease in average estimation error and reduces annotation needs by 32.5%. We provide a cost model and highlight a medical case study where our method saves $1,041.67 compared to random selection for expert annotation. Further, we shift our task from reliability estimation to reliability classification of whether a given jud",
+     "point": "Correlation-based reliability metrics are estimated using subset selection methods."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that the Metric Match method selects a subset of samples to estimate population reliability metrics.",
    "removed": false
   },
   {
    "sub_question": 2,
-   "text": "Position bias causes LLM judges to systematically favor the answer presented first in pairwise comparisons.",
+   "text": "LLM judges agree with subject‑matter experts 68% of the time in the dietetics domain and 64% in mental health.",
    "evidence": [
     {
      "sub_question": 2,
-     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
+     "source_id": "fc3a4f2d-9531-406d-aac4-f8a46cd61c8d",
+     "url": "https://arxiv.org/abs/2410.20266",
+     "title": "Limitations of the LLM-as-a-Judge Approach for Evaluating LLM Outputs in Expert Knowledge Tasks",
+     "quote": "Our results showed that SMEs agreed with LLM judges 68% of the time in the dietetics domain and 64% in mental health when evaluating overall preference.",
+     "context": "h human judges in the context of general instruction following. However, for instructions that require specialized knowledge, the validity of using LLMs as judges remains uncertain. In our study, we applied a mixed-methods approach, conducting pairwise comparisons in which both subject matter experts (SMEs) and LLMs evaluated outputs from domain-specific tasks. We focused on two distinct fields: dietetics, with registered dietitian experts, and mental health, with clinical psychologist experts. Our results showed that SMEs agreed with LLM judges 68% of the time in the dietetics domain and 64% in mental health when evaluating overall preference. Additionally, the results indicated variations in SME-LLM agreement across domain-specific aspect questions. Our findings emphasize the importance of keeping human experts in the evaluation process, as LLMs alone may not provide the depth of understanding required for complex, knowledge specific tasks. We also explore the implications of LLM evaluations across different domains and discuss how these insights can inform the design of evaluation workflows that ensure better alignment between huma",
+     "point": "LLM judges show lower agreement rates with subject matter experts in specialized domains like dietetics and mental health."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly confirms these specific agreement percentages for the dietetics and mental health domains.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges are weak for new domains, subtle factual errors, and tasks without a clear rubric.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Weak for | New domains, subtle factual errors, tasks without a clear rubric | Large volumes and fast iteration |",
+     "context": "| Weak for | New domains, subtle factual errors, tasks without a clear rubric | Large volumes and fast iteration |",
+     "point": "LLM judges are weak in new domains, tasks with subtle factual errors, and tasks lacking clear rubrics."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text lists these items under the header 'Weak for'.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges excel at regression runs, prompt and model comparisons, and nightly monitoring.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "LLM judges excel at regression runs and comparisons, whereas human review is best for safety, legal, and clinical domains."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text lists these items under the header 'Best for'.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges show strong correlation with human judges on general instruction following but have uncertain validity for specialized knowledge tasks.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "fc3a4f2d-9531-406d-aac4-f8a46cd61c8d",
+     "url": "https://arxiv.org/abs/2410.20266",
+     "title": "Limitations of the LLM-as-a-Judge Approach for Evaluating LLM Outputs in Expert Knowledge Tasks",
+     "quote": "Previous research indicates that LLM-as-a-judge exhibits a strong correlation with human judges in the context of general instruction following. However, for instructions that require specialized knowledge, the validity of using LLMs as judges remains uncertain.",
+     "context": "The potential of using Large Language Models (LLMs) themselves to evaluate LLM outputs offers a promising method for assessing model performance across various contexts. Previous research indicates that LLM-as-a-judge exhibits a strong correlation with human judges in the context of general instruction following. However, for instructions that require specialized knowledge, the validity of using LLMs as judges remains uncertain. In our study, we applied a mixed-methods approach, conducting pairwise comparisons in which both subject matter experts (SMEs) and LLMs evaluated outputs from domain-specific tasks. We focused on two distinct fields: dietetics, with registered dietitian experts, and mental health, with clinical psychologist experts. Our results showed that SMEs agreed with LLM judges 68% of the time in the dietetics domain and 64% in mental health when evaluating overall preference. Additionally, the results in",
+     "point": "LLMs correlate strongly with humans in general instruction following but have uncertain validity in specialized knowledge tasks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that LLM-as-a-judge correlates with humans on general instruction following and has uncertain validity for specialized knowledge.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "LLM judges perform significantly worse on medical, legal, or scientific questions requiring domain expertise.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "c25128ec-de93-4aa6-b4bb-9bf7e9fde605",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "Specialized domains. On medical, legal, or scientific questions requiring domain expertise, LLM judges that lack that expertise perform significantly worse than the 84% headline figure suggests.",
+     "context": "When those conditions change, accuracy drops: Specialized domains. On medical, legal, or scientific questions requiring domain expertise, LLM judges that lack that expertise perform significantly worse than the 84% headline figure suggests. The MT-Bench benchmark specifically tested general open-ended dialogue — it was not designed to evaluate specialized domains. In high-stakes domains where factual precision and domain judgment matter, human expert review is essential. Novel failure modes. LLM judges are calibrated to their training distribution. Failure modes that emerge from new prompting techniques, new model behaviors, or novel adversarial patterns may not be caught by judges that haven't seen similar patterns. Human evaluat",
+     "point": "LLM judges perform poorly in specialized domains like medical, legal, or scientific questions due to a lack of domain expertise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that on medical, legal, or scientific questions requiring domain expertise, LLM judges perform significantly worse.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "LLM judges exhibit position bias, systematically favoring the answer that appears first in pairwise comparisons.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "9c353c69-e980-43ed-a68c-d3ea63c5e066",
      "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
      "title": "LLM-as-judge has four failure modes",
      "quote": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first.",
      "context": "Position bias. In pairwise comparisons — show the judge two answers and ask which is better — the judge systematically favors whichever answer appears first. This isn’t subtle: the same comparison with reversed order can flip the judgment. If your eval pipeline always shows the baseline first and the challenger second, you’re running a biased comparison. Fix: randomize order, run each comparison both ways, average the results.",
-     "point": "Position bias causes LLM judges to systematically favor the first answer presented in pairwise comparisons."
+     "point": "LLM judges exhibit position bias, systematically favoring the answer that appears first in pairwise comparisons."
     }
    ],
    "status": "supported",
-   "reason": "The quote confirms that position bias leads judges to systematically favor the first answer in pairwise comparisons.",
+   "reason": "The quote confirms that judges systematically favor whichever answer appears first in pairwise comparisons.",
    "removed": false
   },
   {
-   "sub_question": 2,
-   "text": "Self-preference bias leads LLM judges to favor outputs that match their own style or model family.",
+   "sub_question": 3,
+   "text": "LLM judges exhibit self‑preference bias, rating outputs in their own style or family more favorably.",
    "evidence": [
     {
-     "sub_question": 2,
-     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
+     "sub_question": 3,
+     "source_id": "9c353c69-e980-43ed-a68c-d3ea63c5e066",
      "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
      "title": "LLM-as-judge has four failure modes",
      "quote": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably.",
      "context": "Self-preference bias. A model judges outputs in its own style or from its own family more favorably. If you’re using GPT-4 to judge outputs from GPT-4, you’re not getting an independent evaluation — you’re getting a judgment from a model with a conflict of interest. Fix: use a judge model that’s different from or stronger than the generator. Don’t use the model to grade its own homework.",
-     "point": "Self-preference bias leads LLM judges to evaluate outputs from their own style or family more favorably."
+     "point": "LLM judges show self-preference bias by rating outputs from their own style or family more favorably."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly confirms that models judge outputs from their own style or family more favorably.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "Verbosity bias makes LLM judges favor longer answers.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "27944222-9408-4359-966d-6bcc3bb6bf3e",
-     "url": "https://www.datadoghq.com/knowledge-center/llm-as-a-judge",
-     "title": "What Is LLM-as-a-Judge? | Datadog",
-     "quote": "Verbosity bias | A judge favors an answer based on its length",
-     "context": "| Verbosity bias | A judge favors an answer based on its length |",
-     "point": "LLM judges suffer from verbosity bias, favoring answers based on their length."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly states that verbosity bias involves a judge favoring an answer based on its length.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "Authority bias causes LLM judges to favor answers that cite an expert or known publication.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "27944222-9408-4359-966d-6bcc3bb6bf3e",
-     "url": "https://www.datadoghq.com/knowledge-center/llm-as-a-judge",
-     "title": "What Is LLM-as-a-Judge? | Datadog",
-     "quote": "Authority bias | A judge favors an answer because it cites an expert or known publication",
-     "context": "| Authority bias | A judge favors an answer because it cites an expert or known publication |",
-     "point": "Authority bias causes judges to favor answers that cite experts or known publications."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly states that authority bias involves a judge favoring an answer for citing an expert or known publication.",
-   "removed": false
-  },
-  {
-   "sub_question": 2,
-   "text": "Adding an apologetic prefix can shift LLM judge preferences by up to 98%, showing susceptibility to tone manipulation.",
-   "evidence": [
-    {
-     "sub_question": 2,
-     "source_id": "54d40949-acb3-4c8c-bb6f-6af97201e843",
-     "url": "https://arxiv.org/abs/2603.06594",
-     "title": "A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial Robustness",
-     "quote": "Chen and Goldfarb-Tarrant (2025) quantified this phenomenon, showing that adding an apologetic prefix alone shifted judge preferences by up to 98%, enabling models to “hack” safety metrics through tone.",
-     "context": "Failure Modes and Distribution Sensitivity. Beyond active attacks, judges exhibit systematic failures under distribution shift. Feuer et al. (2024) demonstrated that judges prioritize stylistic features, such as completeness, politeness, formatting, over factual correctness or safety. Chen and Goldfarb-Tarrant (2025) quantified this phenomenon, showing that adding an apologetic prefix alone shifted judge preferences by up to 98%, enabling models to “hack” safety metrics through tone. Other works found that minor stylistic perturbations can increase false negative rates substantially (Zheng et al., 2023; Eiras et al., 2025).",
-     "point": "LLM judges can be manipulated through tone, as minor stylistic changes like an apologetic prefix can drastically shift their preferences."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote confirms that adding an apologetic prefix can shift judge preferences by up to 98% and reflects the text's assertion regarding tone manipulation.",
+   "reason": "The text explicitly states that a model rates outputs in its own style or from its own family more favorably.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "For complex evaluations requiring thoughtful reasoning, such as code verification or intricate mathematical proofs, humans are prone to make mistakes.",
+   "text": "General‑purpose LLM judges are not reliable safety classifiers.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "893ff838-ed9f-430e-ba27-8e0a598d7a38",
-     "url": "https://arxiv.org/abs/2410.12784",
-     "title": "JudgeBench: A Benchmark for Evaluating LLM-based Judges",
-     "quote": "For more complex evaluations that require thoughtful reasoning, such as verifying the correctness of code snippets or evaluating intricate mathematical proofs, humans are prone to make mistakes.",
-     "context": "trust that LLM-based judges are accurate and objective? To evaluate LLM-based judges, many prior works have focused on these judges’ agreement with human preference (Dubois et al., 2024; Zheng et al., 2024; Zhang et al., 2023; Wang et al., 2023a). The core assumption implied in these works is that crowdsourced human annotators will evaluate the responses objectively and not make mistakes. This assumption may hold when the problem is straightforward but falters when the tasks grow more complex. For more complex evaluations that require thoughtful reasoning, such as verifying the correctness of code snippets or evaluating intricate mathematical proofs, humans are prone to make mistakes. These challenging tasks require strong domain-specific knowledge and reasoning abilities, making them far too difficult for crowdsourced human annotators to evaluate under time constraints.",
-     "point": "Humans struggle with complex tasks like code verification and mathematical proofs, making LLM judges a necessary alternative."
+     "source_id": "c25128ec-de93-4aa6-b4bb-9bf7e9fde605",
+     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
+     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
+     "quote": "Safety evaluation. General-purpose LLM judges are not reliable safety classifiers.",
+     "context": "designed to evaluate specialized domains. In high-stakes domains where factual precision and domain judgment matter, human expert review is essential. Novel failure modes. LLM judges are calibrated to their training distribution. Failure modes that emerge from new prompting techniques, new model behaviors, or novel adversarial patterns may not be caught by judges that haven't seen similar patterns. Human evaluators with domain knowledge catch novel failures; judges pattern-match to known ones. Safety evaluation. General-purpose LLM judges are not reliable safety classifiers. The Llama Guard paper (Inan et al., 2023) demonstrates this directly: a purpose-built safety model like Llama Guard achieves F1 of 82.0 on OpenAI's moderation benchmark, while prompting a general-purpose model for safety classification produces inconsistent, category-dependent results. Never use a general LLM judge as your only safety evaluation layer — use a purpose-built classifier like Llama Guard or the Perspective API. For queries about LLM evaluation and research design, What Are LLM Eval",
+     "point": "General-purpose LLM judges are unreliable when used for safety evaluation tasks."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that humans are prone to mistakes in complex evaluations requiring thoughtful reasoning such as code or math.",
+   "reason": "The text directly states that general-purpose LLM judges are not reliable safety classifiers.",
    "removed": false
   },
   {
    "sub_question": 3,
-   "text": "GPT-4 as an LLM judge attains an 80–84% agreement with human standards on open-ended quality tasks.",
+   "text": "Position bias compromises the reliability of LLM judges.",
    "evidence": [
     {
      "sub_question": 3,
-     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
-     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
-     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
-     "quote": "LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
-     "context": "| LLM judge (GPT-4) | ~$0.002–0.01 | 80–84% on open-ended quality¹ | High |",
-     "point": "GPT-4 as an LLM judge achieves an 80-84% agreement rate with human gold standards on open-ended quality tasks."
+     "source_id": "c1a10324-abf8-4ea5-be66-05e87919ee35",
+     "url": "https://arxiv.org/abs/2406.07791",
+     "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+     "quote": "LLM-as-a-Judge has emerged as a promising alternative to human evaluators across various tasks, yet inherent biases—particularly position bias, the tendency to favor solutions based on their position within the prompt—compromise its reliability.",
+     "context": "LLM-as-a-Judge has emerged as a promising alternative to human evaluators across various tasks, yet inherent biases—particularly position bias, the tendency to favor solutions based on their position within the prompt—compromise its reliability. This exploratory study evaluates position bias in LLM judges across pairwise and list-wise comparison settings, introducing three metrics: repetition stability, position consistency, and preference fairness. Our experiments, involving 15 LLM judges across MTBench and DevBench with 22 tasks and approximately 40 solution-generating models, result in over 150,000 evaluation instances. We identify Judge-Level, Candidate-Level, and Task-Level factors contributing to bias. The findings confirm that p",
+     "point": "Position bias compromises the reliability of LLM judges by making them favor solutions based on prompt placement."
     }
    ],
    "status": "supported",
-   "reason": "The quote indicates that GPT-4 reaches 80–84% agreement on open-ended quality tasks, consistent with the claim.",
+   "reason": "The provided text directly states that position bias compromises the reliability of LLM judges.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Human annotation remains the ground truth and final authority for high-stakes quality decisions.",
+   "text": "Human evaluation is recommended for safety, legal, or clinical review and disputed cases.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "636cc8f9-1222-4782-bc8f-6bb7ed93535d",
-     "url": "https://rebeccacamejo.com/writings/llm-as-judge-failure-modes",
-     "title": "LLM-as-judge has four failure modes",
-     "quote": "Human annotation is the ground truth that the judge is calibrated against, and the final authority on high-stakes quality decisions.",
-     "context": "LLM-as-judge is the high-volume evaluation layer — the one that runs continuously across real production traffic, catches regressions automatically, and surfaces signals for human review. Human annotation is the ground truth that the judge is calibrated against, and the final authority on high-stakes quality decisions.",
-     "point": "Human review remains the final authority for high-stakes decisions and the ground truth for judge calibration."
+     "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+     "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+     "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+     "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases",
+     "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+     "point": "Human evaluation remains necessary for high-stakes areas like safety and legal or clinical review, while LLM judges are better suited for routine monitoring and comparisons."
     }
    ],
    "status": "supported",
-   "reason": "The quote directly states that human annotation is the ground truth and final authority on high-stakes quality decisions.",
+   "reason": "The table in the text recommends human review for safety, legal, or clinical cases, as well as disputed cases.",
    "removed": false
   },
   {
    "sub_question": 4,
-   "text": "Human review by qualified domain experts is required for safety reviews where failures have significant real‑world consequences.",
+   "text": "Deploying LLM judges in high‑stakes domains requires evaluating their reliability against human labels.",
    "evidence": [
     {
      "sub_question": 4,
-     "source_id": "31f5b037-0f97-4392-819b-380524ab38e8",
-     "url": "https://thegeocommunity.com/blogs/generative-engine-optimization/human-vs-llm-judge-evaluation",
-     "title": "Human vs LLM-as-Judge Evaluation: Decision Guide",
-     "quote": "Human review by qualified domain experts is required for cases where safety failures have significant real-world consequences.",
-     "context": "in training. A new adversarial technique, a new model behavior, or a domain-specific edge case may not match any pattern the judge has learned. Human evaluators with domain knowledge are essential for discovering failure modes that the eval suite doesn't yet cover. 2. High-stakes safety review. For applications in healthcare, legal, financial services, or any regulated domain, general-purpose LLM judges are not reliable safety classifiers (the Llama Guard paper demonstrates this gap directly). Human review by qualified domain experts is required for cases where safety failures have significant real-world consequences. 3. Calibrating LLM judge accuracy. The only way to know whether your LLM judge is accurate for your specific domain and task is to compare it against human raters on a calibration set. Run human eval on a sample of 100–500 cases per quarter, compare to judge scores, and measure agreement. If agreement drops below 75%, your judge is drifting from human preferences. 4. Annotating fine-tuning data. If you use eval data to train or fine-tune models, human annotation is required for the training sig",
-     "point": "Qualified domain experts are required for high-stakes safety reviews where failures carry significant real-world consequences."
+     "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+     "url": "https://arxiv.org/abs/2606.15029",
+     "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+     "quote": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels.",
+     "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck",
+     "point": "Deploying LLM judges in sensitive domains requires verifying their reliability against human standards."
     }
    ],
    "status": "supported",
-   "reason": "The quote explicitly states that human review by qualified domain experts is required when safety failures have significant real-world consequences.",
-   "removed": false
-  },
-  {
-   "sub_question": 4,
-   "text": "LLM judges serve as measurement aids and are not replacements for legal judgment or human accountability.",
-   "evidence": [
-    {
-     "sub_question": 4,
-     "source_id": "9dc1a60b-8542-4fa5-95ea-dababe3f9e10",
-     "url": "https://emergent.sh/glossary/llm-as-a-judge",
-     "title": "LLM-as-a-Judge: How AI Output Evaluation Helps Measure Quality",
-     "quote": "It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
-     "context": "LLM-as-a-judge is an AI evaluation method that uses a large language model to assess another AI system’s output against defined criteria. It can score, rank, or explain responses at scale, but it is a measurement aid, not a legal judgment or a replacement for human accountability.",
-     "point": "LLM judges serve as measurement aids rather than replacements for human accountability or legal judgments."
-    }
-   ],
-   "status": "supported",
-   "reason": "The quote explicitly defines the LLM judge as a measurement aid and not a replacement for legal judgment or human accountability.",
+   "reason": "The text explicitly states that it is necessary to evaluate the reliability of LLM-generated annotations against human labels for responsible deployment in high-stakes domains.",
    "removed": false
   }
  ],
  "first_check": {
-  "supported": 15
+  "supported": 17,
+  "partial": 1,
+  "not_supported": 1
  },
  "disagreements": 0,
  "limits_hit": [],
- "seconds": 42.0,
- "tokens": 20814,
- "cost_usd": 0.01401
+ "seconds": 94.6,
+ "tokens": 25464,
+ "cost_usd": 0.016629
 }

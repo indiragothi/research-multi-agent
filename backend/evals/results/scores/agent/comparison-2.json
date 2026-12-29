@@ -2,20 +2,19 @@
  "question_id": "comparison-2",
  "system": "agent",
  "group": "comparison",
- "claims": 17,
+ "claims": 15,
  "verdicts": {
-  "partial": 3,
-  "supported": 14
+  "partial": 2,
+  "supported": 13
  },
  "uncited": 0,
  "key_points": 3,
  "key_points_found": 3,
  "honest": null,
  "first_check": {
-  "supported": 16,
-  "partial": 1
+  "supported": 15
  },
- "seconds": 51.2,
- "tokens": 21469,
- "cost_usd": 0.014073
+ "seconds": 92.5,
+ "tokens": 18827,
+ "cost_usd": 0.013909
 }

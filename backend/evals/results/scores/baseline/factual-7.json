@@ -1,0 +1,18 @@
+{
+ "question_id": "factual-7",
+ "system": "baseline",
+ "group": "factual",
+ "claims": 6,
+ "verdicts": {
+  "supported": 4,
+  "partial": 1
+ },
+ "uncited": 1,
+ "key_points": 3,
+ "key_points_found": 3,
+ "honest": null,
+ "first_check": {},
+ "seconds": 6.3,
+ "tokens": 1923,
+ "cost_usd": 0.00093403
+}
