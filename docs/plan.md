@@ -144,8 +144,10 @@ Built now, so results can be collected over several days.
 - [x] Pilot on 5 questions; the writer's prompt fixed, because claims were stronger than their quotes
 - [x] 10 questions with the new prompt
 - [x] Run all 26 questions with the final version (done 2026-12-30)
-- [ ] **You:** review the questions and key points; label the 50 claims in
-      `evals/labels/claims.csv` **before** seeing the judges' answers
+- [x] **You:** label the 50 claims in `evals/labels/claims.csv`. Second pass: the verifier agrees on
+      pass or fail for 41 of 50, the scoring model for 37. First pass: 40 and 38. The second pass was
+      done after seeing the totals of the first, and changed 19 labels
+- [ ] **You:** review the questions and key points
 - [ ] Fix the biggest failures; run again
 
 **Test:** stopping and restarting the run skips finished questions. Metrics are correct on a small

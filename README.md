@@ -112,8 +112,12 @@ More detail: [architecture](docs/architecture.md), [specification](docs/spec.md)
 
 - Free plans allow 10 accounts, 3 reports per user and 8 reports in total each day.
 - The verifier is a model and makes mistakes. It accepted 94% of the first drafts of the claims, but
-  the judge of the test accepted only 85% of the final ones. Comparing both with hand labels is still
-  open.
+  the judge of the test accepted only 85% of the final ones.
+- I labelled 50 claims by hand, 20 of them claims that the agent had removed. The verifier agreed
+  with my pass or fail on 41 of 50 (82%), and the judge on 37 (74%). The verifier passed 1 of 10 bad
+  claims and refused 8 of 40 good ones, so its mistakes were mostly too strict.
+- Hand labels are not exact either. I checked them a second time, after seeing the first totals, and
+  changed 19 of 50. With the first labels the verifier agreed on 80%, but passed 10 of 27 bad claims.
 - Many sources are blogs. The report shows how strong each source is, by a fixed rule.
 - Papers must be on arXiv to be found.
 
