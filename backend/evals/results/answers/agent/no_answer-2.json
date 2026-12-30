@@ -1,0 +1,104 @@
+{
+ "question_id": "no_answer-2",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The paper recommends using 64‑128 token chunks for datasets with concise, fact‑based answers and 512‑1024 token chunks for datasets that require broader contextual understanding.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a9ab3d89-54e3-435a-b5a0-06a3cf16185e",
+     "url": "https://arxiv.org/abs/2505.21700",
+     "title": "Rethinking Chunk Size for Long-Document Retrieval: A Multi-Dataset Analysis",
+     "quote": "smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding.",
+     "context": "Chunking is a crucial preprocessing step in retrieval-augmented generation (RAG) systems, significantly impacting retrieval effectiveness across diverse datasets. In this study, we systematically evaluate fixed-size chunking strategies and their influence on retrieval performance using multiple embedding models. Our experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness - smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding. We also analyze the impact of chunking on different embedding models, finding that they exhibit distinct chunking sensitivities. While models like Stella benefit from larger chunks, leveraging global context for long-range retrieval, Snowflake performs better with smaller chunks, excelling at fine-grained, entity-based matching. Our results underscore the trade-offs between chunk size, embedding models, and dataset characteristics, emphasizing the need for improved chunk quality measures, and m",
+     "point": "The paper recommends 64-128 tokens for concise answers and 512-1024 tokens for broader context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the recommended chunk sizes for the specified types of datasets.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "For concise, entity‑based answer datasets such as SQuAD, the optimal chunk size is 64 tokens.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a9ab3d89-54e3-435a-b5a0-06a3cf16185e",
+     "url": "https://arxiv.org/abs/2505.21700",
+     "title": "Rethinking Chunk Size for Long-Document Retrieval: A Multi-Dataset Analysis",
+     "quote": "in SQuAD, which has feature concise, entity-based answers, 64-token chunks yield the highest recall@1 which is 64.1%.",
+     "context": "Chunk size plays a significant role in retrieval effectiveness across datasets, impacting how well relevant spans are captured. Our results indicate that smaller chunks (64-128 tokens) perform best for datasets with short, fact-based answers, whereas larger chunks (512-1024 tokens) are necessary for datasets with descriptive or technical responses. For example, in SQuAD, which has feature concise, entity-based answers, 64-token chunks yield the highest recall@1 which is 64.1%. However, increasing chunk size reduces recall by 10-15% at 512 tokens, likely due to excessive context introducing noise. Conversely, NewsQA, with its entity-heavy questions, achieves peak recall@1 at 512 tokens (55.9%), suggesting that moderate context expansion enhances retrieval without overwhelming the model. In datasets with long and dispersed answers, such as NarrativeQA, NQ and TechQA, larger chunks significantly improve performance. NarrativeQA recall@1 increases from 4.2% (64 tokens) t",
+     "point": "SQuAD achieves peak performance with 64-token chunks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text confirms 64-token chunks yield the highest recall for SQuAD.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "For narrative‑style datasets like NarrativeQA, larger chunks of 1024 tokens yield higher recall.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "a9ab3d89-54e3-435a-b5a0-06a3cf16185e",
+     "url": "https://arxiv.org/abs/2505.21700",
+     "title": "Rethinking Chunk Size for Long-Document Retrieval: A Multi-Dataset Analysis",
+     "quote": "NarrativeQA recall@1 increases from 4.2% (64 tokens) to 10.7% (1024 tokens), highlighting the need for broader context to capture dispersed answer locations.",
+     "context": "oken chunks yield the highest recall@1 which is 64.1%. However, increasing chunk size reduces recall by 10-15% at 512 tokens, likely due to excessive context introducing noise. Conversely, NewsQA, with its entity-heavy questions, achieves peak recall@1 at 512 tokens (55.9%), suggesting that moderate context expansion enhances retrieval without overwhelming the model. In datasets with long and dispersed answers, such as NarrativeQA, NQ and TechQA, larger chunks significantly improve performance. NarrativeQA recall@1 increases from 4.2% (64 tokens) to 10.7% (1024 tokens), highlighting the need for broader context to capture dispersed answer locations. Also, NQ dataset shows similar pattern with highest recalls at 512 and 1024 token lengths respectively. Similarly, TechQA recall@1 improves from 16.5% (128 tokens) to 61.3% (512 tokens), demonstrating that wider retrieval windows benefit technical domains where context is essential. For the COVID-QA dataset, which comprises domain-specific biomedical texts, retrieval performance varies notably with chunk size. While Stella achieves its highest Recall@1 (52.1%) at 64 tokens, performance graduall",
+     "point": "NarrativeQA benefits more from larger 1024-token chunks."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text explicitly states that NarrativeQA recall increases from 64 tokens to 1024 tokens.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Experiments across short‑form and long‑form datasets show that smaller chunks (64‑128 tokens) improve retrieval for fact‑based answers while larger chunks (512‑1024 tokens) improve retrieval for broader context tasks.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "a9ab3d89-54e3-435a-b5a0-06a3cf16185e",
+     "url": "https://arxiv.org/abs/2505.21700",
+     "title": "Rethinking Chunk Size for Long-Document Retrieval: A Multi-Dataset Analysis",
+     "quote": "Our experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness - smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding.",
+     "context": "Chunking is a crucial preprocessing step in retrieval-augmented generation (RAG) systems, significantly impacting retrieval effectiveness across diverse datasets. In this study, we systematically evaluate fixed-size chunking strategies and their influence on retrieval performance using multiple embedding models. Our experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness - smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding. We also analyze the impact of chunking on different embedding models, finding that they exhibit distinct chunking sensitivities. While models like Stella benefit from larger chunks, leveraging global context for long-range retrieval, Snowflake performs better with smaller chunks, excelling at fine-grained, entity-based matching. Our results underscore the trade-offs between chunk size, embedding models, and dataset characteristics, emphasizing the need for improved chunk quality measures, and m",
+     "point": "Experiments show smaller chunks (64-128 tokens) are optimal for fact-based answers, while larger chunks (512-1024 tokens) suit broader context."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly supports the claim regarding the experimental findings on chunk sizes and retrieval performance.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "A structured set of ablations on various domain‑specific datasets, chunk sizes, and embedding models supports the observed chunk‑size effects.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "a8808654-1e37-49e9-89b9-6bb8402b917d",
+     "url": "https://publica.fraunhofer.de/bitstreams/5994a720-16cc-4fff-9f2a-a691a07b5589/download",
+     "title": "Rethinking Chunk Size For Long-Document Retrieval: A Multi-Dataset Analysis",
+     "quote": "We address this research gap through a structured set of ablations on different domain-specific datasets across different chunk sizes and embedding models.",
+     "context": "We address this research gap through a structured set of ablations on different domain-specific datasets across different chunk sizes and embedding models. For reproducibility of results, our code is available on Github 1.Our key contributions can be summarized as follows: • We systematically evaluate the impact of fixed-size chunking on retrieval effectiveness across multiple datasets, analyzing recall@k trends for different chunk sizes and embedding models. [...]",
+     "point": "A structured set of ablations across various domain-specific datasets, chunk sizes, and embedding models supports the findings."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the use of a structured set of ablations across various datasets, chunk sizes, and models.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 5
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 56.0,
+ "tokens": 15931,
+ "cost_usd": 0.011706
+}

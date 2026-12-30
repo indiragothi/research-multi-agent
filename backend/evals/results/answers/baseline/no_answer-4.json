@@ -1,0 +1,48 @@
+{
+ "question_id": "no_answer-4",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Google’s internal Agent Search uses a default and maximum chunk size of 500 tokens.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "f5cf8428-4502-4128-ad4a-c3bcf2090aca",
+     "url": "https://idratherbewriting.com/blog/chunking-content-for-mcp-ingestion-agent-readability",
+     "title": "Chunking your content for agent readability | I'd Rather Be Writing - Tom Johnson",
+     "quote": "In Agent Search, the chunk size limit is measured in tokens, with a default and maximum of 500. Google estimates that 100 tokens is about 60 to 80 English words, so a 500-token chunk holds roughly 300 to 400 words of prose.",
+     "context": "# Chunking your content for agent readability\n## How docs get into an MCP server\n### Answering a query\nIf a chunk doesn’t make sense on its own, the agent might not realize it needs to fetch more.\n\nSponsored\n\n## How one chunker works: Agent Search\n\nThe specifics of chunking vary from one pipeline to another, so it’s important to understand how your own pipeline splits content. As one public example, Google Cloud’s Agent Search (formerly Vertex AI Search) has a layout-aware chunking option. A few details from its docs are worth knowing: [...] Other pipelines make their own choices. Google’s separate Document AI layout parser can add ancestor headings and table headers to chunks. If a team builds its own pipeline with an open-source library, such as LangChain’s Markdown header splitter, the team chooses which heading levels to split on. Which heading levels a chunker splits on is a design decision, not a standard. [...] \n\n### Chunk size is measured in tokens\nIn Agent Search, the chunk size limit is measured in tokens, with a default and maximum of 500. Google estimates that 100 tokens is about 60 to 80 English words, so a 500-token chunk holds roughly 300 to 400 words of prose. Code, URLs, and tables tend to use more tokens per word, so sections heavy with those fit fewer words.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "The 500‑token setting originates from Google Cloud’s Vertex AI Search examples and is used as the sample chunk size in Google’s engineering notebooks.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "453769b9-e662-4bc5-83ae-99e1ccd48449",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "The number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens.",
+     "context": "# Quick Summary\nYou may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap. [...] \n# Key Highlights\n- A chunk is a small piece of a document that an AI search system stores and retrieves.\n- 500 tokens is a sample setting, not a law. Google's own tools use different sizes.\n- 1 token is roughly 3 to 4 English characters, so 500 tokens is about 350 to 400 words.\n- Layout-based chunking uses your headings, lists, and tables to decide where to cut. [...] \n# Where Does the \"500-Token Rule\" Come From?\nThe number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens. The documents are processed with the layout parser, and ancestor information (headings) is included with each chunk.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.4,
+ "tokens": 1720,
+ "cost_usd": 0.0006645
+}

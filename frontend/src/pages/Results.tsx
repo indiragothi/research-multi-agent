@@ -49,8 +49,7 @@ export function Results() {
       <p className="max-w-[68ch]">
         We asked the agent and a simple baseline the same {agent.questions} questions. The baseline
         does one web search and one AI call. A separate AI model, which neither wrote nor checked the
-        reports, judged every claim. {results.all_questions - agent.questions} of{' '}
-        {results.all_questions} questions are still to be run, so these numbers can change.
+        reports, judged every claim.
       </p>
 
       <div className="mt-12 mb-7 flex gap-7" aria-hidden>

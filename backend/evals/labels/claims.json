@@ -1,0 +1,974 @@
+[
+ {
+  "sub_question": 0,
+  "text": "Fixed-size chunking is faster to ingest and cheaper per document, making it preferable when throughput or cost is the bottleneck.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "8066bb8d-d5bb-4f33-8240-c6428b8518aa",
+    "url": "https://gigarag.com/blog/semantic-vs-fixed-size-chunking",
+    "title": "Semantic vs Fixed-Size Chunking: Real RAG Benchmarks \u00b7 GigaRAG",
+    "quote": "Ingestion speed | Fixed much faster; semantic slower",
+    "context": "| At a glance | Details |\n|---|---|\n| Best for | Fixed: speed; Semantic: coherence |\n| Retrieval accuracy | Semantic often 5-15% higher (verify) |\n| Ingestion speed | Fixed much faster; semantic slower |\n| Cost per document | Semantic higher due to embedding calls |\n| Agent memory fit | Semantic for long-term; fixed for short-term |\n| Implementation complexity | Fixed simple; semantic moderate | [...] \n# Semantic vs Fixed-Size Chunking: Head-to-Head\n| Factor | Fixed-Size Chunking | Semantic Chunking |\n|---|---|---|\n| Chunk boundaries | Every N tokens/characters | Detected topic shifts |\n| Typical accuracy gain | Baseline | Often 5\u201315% higher (verify) |\n| Ingestion latency | Low (single pass) | Higher (embedding + clustering) |\n| Cost per 1k docs | Lower | Higher (extra embedding calls) |\n| Best for agent memory | Short-term, high-volume | Long-term, coherent context | [...] \n# Semantic vs Fixed-Size Chunking: The Numbers That Matter\n## Retrieval accuracy: precision and recall deltas\nSemantic chunking improves retrieval precision by 15-30% on multi-document QA tasks, according to practitioner benchmarks shared across RAG communities. Recall gains are smaller, typically 5-10%, because semantic chunking reduces split entities but doesn't recover information lost at embedding time. Fixed-size chunking with 512 tokens and 10% overlap serves as the baseline. These are consensus figures, not published papers. Treat them as directional.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 4,
+  "text": "Modular and hybrid architectures that decompose reasoning into specialized components are being explored.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "9fa1bde6-1ff3-4cc7-b27d-d8be074776e5",
+    "url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176581130.09718203",
+    "title": "Hybrid Architectures for Efficient Reasoning in Large Language Models",
+    "quote": "modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks.",
+    "context": "This survey provides a comprehensive overview of efficient reasoning models designed to enhance the reasoning abilities of LLMs. We systematically review a wide array of methodologies, including prompt engineering techniques such as Chain-of-Thought prompting, tool-augmented reasoning frameworks that integrate external systems, modular and hybrid architectures that decompose reasoning into specialized components, and neuro-symbolic approaches that fuse symbolic logic with neural networks. [...] variety of methods aimed at improving the reasoning efficiency of LLMs. These include:",
+    "point": "Modular/hybrid architectures and neuro-symbolic approaches are explored to enhance LLM reasoning."
+   }
+  ],
+  "status": "supported",
+  "reason": "The text explicitly mentions exploring modular and hybrid architectures that decompose reasoning into specialized components as part of a reviewed methodology.",
+  "removed": false
+ },
+ {
+  "sub_question": 2,
+  "text": "Cross-encoders reach NDCG@10 scores of 0.85+ whereas bi-encoders achieve 0.72\u20130.78.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "| Relevance Accuracy (NDCG@10) | 0.85+ | 0.72-0.78 |",
+    "context": "| Relevance Accuracy (NDCG@10) | 0.85+ | 0.72-0.78 |",
+    "point": "Cross-encoders achieve a higher NDCG@10 accuracy score of 0.85+ compared to 0.72-0.78 for bi-encoders."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided quote does not identify which specific architecture achieves those scores.",
+  "removed": true
+ },
+ {
+  "sub_question": 4,
+  "text": "LumberChunker outperforms semantic, recursive, and proposition\u2011level chunking on narrative texts in the GutenQA benchmark, though it has high computational cost.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "e40aa7ca-450c-421a-a83c-e6155751d5eb",
+    "url": "https://arxiv.org/abs/2606.00881",
+    "title": "Chunking Methods on Retrieval-Augmented Generation \u2013 Effectiveness Evaluation Against Computational Cost and Limitations",
+    "quote": "Evaluated on GutenQA, it outperforms Semantic, Recursive, and Proposition-Level Chunking, but incurs high computational cost and is mainly suited for narrative texts.",
+    "context": "LLM-based chunkers leverage language models to produce semantically coherent text segments. LumberChunker [duarte-etal-2024-lumberchunker] splits documents into paragraphs and aggregates them into groups passed to an LLM, which identifies points of semantic shift to finalize chunks. Evaluated on GutenQA, it outperforms Semantic, Recursive, and Proposition-Level Chunking, but incurs high computational cost and is mainly suited for narrative texts. Propositions [chen-etal-2024-dense] move from chunk-level to finer-grained atomic units encapsulating distinct factoids, automatically generated via a propositionizer and indexed for retrieval, related to prior notions of factoids and information nuggets [Pavlu2012IRSE, pradeep2025greatnuggetrecallautomating]. Pseudo-Instruction for Document Chunking [wang-etal-2025-document] groups consecutive sentences based on semantic similarity to a document summary, forming alternating segments of highly",
+    "point": "LumberChunker outperforms other strategies on narrative texts within GutenQA, though it incurs high computational costs."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote confirms that LumberChunker outperforms those specific chunking methods on GutenQA and incurs high costs.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "ReAct is an agent architecture that combines language\u2011model reasoning with external actions in an iterative loop.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "93e7e97a-4f2e-44d8-889e-623f6e712362",
+    "url": "https://gist.github.com/meghrazchi/597c7baebe8bc5e12c1b63aacb906ea5",
+    "title": "ReAct Agents: Reasoning + Acting for Agentic AI - architecture, Reason-Act-Observe loops, tool calling, RAG, MCP, production patterns, security, observability, and evaluation \u00b7 GitHub",
+    "quote": "ReAct (Reason + Act) is an agent architecture that combines language-model reasoning with external actions. Instead of generating an answer in a single step, a ReAct agent can reason about a goal, select a tool, observe the result, and use that observation to decide what to do next.",
+    "context": "ReAct (Reason + Act) is an agent architecture that combines language-model reasoning with external actions. Instead of generating an answer in a single step, a ReAct agent can reason about a goal, select a tool, observe the result, and use that observation to decide what to do next.",
+    "point": "Definition of the ReAct pattern as an architecture combining LLM reasoning with external actions in an iterative loop."
+   }
+  ],
+  "status": "supported",
+  "reason": "The provided text explicitly states that ReAct combines reasoning with external actions in an iterative process.",
+  "removed": false
+ },
+ {
+  "sub_question": 1,
+  "text": "A larger context window enables a model to consider more retrieved information when generating responses.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "034a1e08-c0fd-4f9d-9efc-c526b5e21fdd",
+    "url": "https://unstructured.io/insights/llm-context-windows-explained-a-developer-s-guide?modal=get-started-for-free",
+    "title": "LLM Context Windows Explained: A Developer's Guide | Unstructured",
+    "quote": "A larger context window allows RAG systems to process more retrieved information, potentially improving output quality. It enables the model to consider more contextual information when generating responses.",
+    "context": "A larger context window allows RAG systems to process more retrieved information, potentially improving output quality. It enables the model to consider more contextual information when generating responses. However, increasing the context window size also introduces challenges in computational costs and information relevance management.",
+    "point": "A larger context window enables RAG systems to process more retrieved information and improve output quality."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote explicitly states that a larger context window allows RAG systems to process and consider more retrieved information.",
+  "removed": false
+ },
+ {
+  "sub_question": 2,
+  "text": "Cross-encoders improve nDCG@10 by 10\u201315 points over bi-encoders on the BEIR benchmark.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+    "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+    "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote uses 'can improve', which indicates potential rather than a definitive statement for all cases.",
+  "removed": true
+ },
+ {
+  "sub_question": 2,
+  "text": "Google Scholar, IEEE Xplore, and arXiv were identified as major research repositories searched for RAG literature.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "7487de90-525c-4b13-8c45-66cd63dfc8de",
+    "url": "https://arxiv.org/abs/2610.11893",
+    "title": "A Security Meta-Model for Retrieval-Augmented Generation Systems",
+    "quote": "We searched three sources: Google Scholar, IEEE Xplore, and arXiv.",
+    "context": "Search strategy. We searched three sources: Google Scholar, IEEE Xplore, and arXiv. We executed six keyword queries on arXiv (title search, Computer Science categories, cross-listed papers included) over January 2020\u2013February 2026: \u201cRAG attack,\u201d \u201cRAG poisoning,\u201d \u201cRAG privacy,\u201d \u201cRAG security,\u201d \u201cprompt injection AND RAG,\u201d and \u201cRAG membership inference.\u201d These queries returned 67 results before deduplication (31, 11, 10, 10, 3, and 2 respectively); all security-relevant results date from 2024 onward. Complementary searches on IEEE Xplore and Google Scholar captured published work",
+    "point": "The research paper on RAG security searched Google Scholar, IEEE Xplore, and arXiv for its literature review."
+   }
+  ],
+  "status": "supported",
+  "reason": "The text explicitly states that Google Scholar, IEEE Xplore, and arXiv were the three sources searched for the literature.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Cross-encoders process queries and documents jointly with full self\u2011attention, while bi-encoders encode them independently into separate vectors and compare them via cosine similarity.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens.",
+    "context": "A cross-encoder processes the query and document jointly through the transformer, while a bi-encoder processes them independently. In a bi-encoder, the query and document are encoded into separate fixed-length vectors (e.g., using BERT's [CLS] token) and compared via cosine similarity. A cross-encoder concatenates the query and document into a single input sequence, allowing full self-attention between all tokens. This joint processing enables cross-encoders to capture nuanced semantic relationships, but it requires re-encoding every query-document pair at inference time, making it computationally expensive for large-scale retrieval.",
+    "point": "Cross-encoders process queries and documents jointly with full self-attention via token concatenation, whereas bi-encoders encode them independently into separate vectors and compare them via cosine similarity."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote directly confirms that cross-encoders use joint processing with full self-attention while bi-encoders use independent encoding and cosine similarity.",
+  "removed": false
+ },
+ {
+  "sub_question": 1,
+  "text": "Non\u2011tied vote agreement rates are reported for GPT\u20114 versus humans.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+    "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+    "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+    "quote": "Non-tied votes only | 85% | 81% | 50%",
+    "context": "| Non-tied votes only | 85% | 81% | 50% |",
+    "point": "Agreement rates for non-tied votes compare GPT-4 versus humans and human versus human."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided text contains a table row with the label 'Non-tied votes only' but does not specify that these rates are for GPT-4 versus humans.",
+  "removed": true
+ },
+ {
+  "sub_question": 3,
+  "text": "Production latency for a multi-agent system can increase from 2.1\u202fseconds to 14.7\u202fseconds at the 95th percentile.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "583be2df-5bdb-42db-aa9f-a34daafa3271",
+    "url": "https://hosseinhezami.blogspot.com/2026/10/single-agent-vs-router-vs-multi-agent.html",
+    "title": "Single Agent vs. Router vs. Multi-Agent System: A Real-World Latency Benchmark",
+    "quote": "Then production hits, and your p95 latency jumps from 2.1 seconds to 14.7 seconds.",
+    "context": "Your team ships a multi-agent support bot. Three specialized agents, an orchestrator, a memory layer. The demo is beautiful. Then production hits, and your p95 latency jumps from 2.1 seconds to 14.7 seconds. Users start typing \"hello\" three times because they think the system froze.",
+    "point": "Production latency for a multi-agent system can experience a massive jump compared to baseline expectations."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote confirms these specific latency values for a multi-agent support bot scenario.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Google\u2019s unreleased internal research agents use a 500-token chunk size.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+    "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+    "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+    "quote": "Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup.",
+    "context": "You may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+    "point": "Google Cloud's Vertex AI Search sample setup uses a 500-token chunk size."
+   },
+   {
+    "sub_question": 2,
+    "source_id": "c8443fc7-de66-473d-bfed-336a39cfe660",
+    "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+    "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+    "quote": "In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens.",
+    "context": "The number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens. The documents are processed with the layout parser, and ancestor information (headings) is included with each chunk.",
+    "point": "A sample notebook from Google's engineering samples specifies a 500-token chunk size."
+   },
+   {
+    "sub_question": 3,
+    "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+    "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+    "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+    "quote": "Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+    "context": "| Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+    "point": "Google Cloud's Vertex AI Search sample setup utilizes a 500-token chunk size with layout-based chunking and headings."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided text indicates the 500-token chunk size applies to Google Cloud's Vertex AI Search sample setups, not unreleased internal research agents.",
+  "removed": true
+ },
+ {
+  "sub_question": 3,
+  "text": "ReAct\u2019s iterative adaptation provides flexibility for uncertain tasks but uses more tokens and inference cycles than approaches that reason once then act.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "bf73f0c5-9f95-48c0-8968-3fa421a3d88d",
+    "url": "https://hype08.github.io/gradual-notes/thoughts/ReAct-Agent-Pattern",
+    "title": "ReAct Agent Pattern",
+    "quote": "The tradeoffs center on flexibility versus efficiency. ReAct\u2019s iterative adaptation provides flexibility to handle uncertain tasks but uses more tokens and inference cycles compared to approaches that reason once then act.",
+    "context": "The tradeoffs center on flexibility versus efficiency. ReAct\u2019s iterative adaptation provides flexibility to handle uncertain tasks but uses more tokens and inference cycles compared to approaches that reason once then act. For research tasks where the information landscape is unknown, this flexibility proves essential.",
+    "point": "Explains that ReAct offers iterative adaptation and flexibility at the cost of using more tokens and inference cycles than single-reasoning approaches."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote directly supports the claim regarding the tradeoffs of ReAct's iterative adaptation.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "pgvector can achieve higher query throughput than a dedicated vector database at 99% recall.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+    "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+    "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+    "quote": "Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher)",
+    "context": "| Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher) |",
+    "point": "PostgreSQL with pgvector achieved significantly higher query throughput at 99% recall compared to a dedicated vector database."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The quote shows the opposite result, where StreamingDiskANN has higher throughput than PostgreSQL.",
+  "removed": true
+ },
+ {
+  "sub_question": 2,
+  "text": "Fine\u2011tuning provides superior results for highly specialised domains requiring deep subject\u2011matter expertise.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+    "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+    "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+    "quote": "When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+    "context": "Use Fine-Tuning for Specialised Domains: When dealing with highly specialised domains requiring deep expertise, fine-tuning often provides superior results.",
+    "point": "Fine-tuning is superior for highly specialized domains requiring deep subject-matter expertise."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote says fine-tuning *often* provides superior results, whereas the claim states it *does* provide superior results.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "CrewAI is opinionated and fast to start, requiring less code to set up a multi\u2011agent demo.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "0e6c5fa8-8213-4460-81af-0d8d1cdcac13",
+    "url": "https://levelop.dev/blog/crewai-vs-langgraph-2026-multi-agent-framework",
+    "title": "CrewAI vs LangGraph 2026: Which to Use? | Levelop",
+    "quote": "CrewAI is opinionated and fast to start. You describe agents by role, goal, and backstory, hand them tasks, and let a crew run them in sequence or through a manager agent.",
+    "context": "# CrewAI vs LangGraph 2026: Which Should You Use?\n## CrewAI vs LangGraph at a glance\nBefore we go deep, here is the short version. CrewAI is opinionated and fast to start. You describe agents by role, goal, and backstory, hand them tasks, and let a crew run them in sequence or through a manager agent. LangGraph is unopinionated and explicit. You define a graph of nodes and edges, carry a shared state object between them, and decide exactly when the workflow loops, branches, or stops.\n\nThat difference in abstraction level is the whole story. [...] \n## CrewAI vs LangGraph: the key differences\n### State management and memory\nLangGraph makes state a first-class citizen. The shared state object is explicit, typed, and passed through every node, which makes complex data flow easy to reason about and debug. CrewAI manages context and memory more implicitly, passing task outputs along and offering built-in short-term and long-term memory options. For simple pipelines this is convenient. For workflows where many agents read and write overlapping data, LangGraph's explicit state tends to scale better. [...] \n### Learning curve and developer experience\nCrewAI wins on time-to-first-agent. A developer new to agents can ship something useful in an afternoon because the concepts map to intuition. LangGraph has a steeper curve because you must understand graphs, state schemas, and edges before anything runs. The payoff is that once the mental model clicks, LangGraph scales to complexity with",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 3,
+  "text": "Fine\u2011tuned models may suffer catastrophic forgetting, which can be mitigated through multi\u2011task fine\u2011tuning.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "05ab719b-20e7-49b0-94c4-f85792c6aebe",
+    "url": "https://arxiv.org/abs/2406.14745",
+    "title": "Fine-Tuning Large Language Models for Relation Extraction within a Retrieval-Augmented Generation Framework",
+    "quote": "Future work will explore multi-task fine-tuning for RE and entity recognition to mitigate catastrophic forgetting (Feng et al., 2024; Liu et al., 2023; Yang et al., 2024).",
+    "context": "ero-shot relation extraction (RE) with general-purpose LLMs by fine-tuning Flan-T5 Large, Mistral-7B-Instruct-v0.2, and Llama2-7B on TACRED, TACREV, and Re-TACRED datasets. Our fine-tuned models outperformed previous methods, including RAG4RE (Efeoglu and Paschke, 2024). Integrating these fine-tuned LLMs into RAG4RE significantly enhanced its performance, especially with Flan-T5 Large. However, Llama2-7B and Mistral-7B showed inconsistent F1 scores, likely due to single-task fine-tuning issues. Future work will explore multi-task fine-tuning for RE and entity recognition to mitigate catastrophic forgetting (Feng et al., 2024; Liu et al., 2023; Yang et al., 2024).",
+    "point": "Catastrophic forgetting in fine-tuned models can be mitigated through multi-task fine-tuning."
+   }
+  ],
+  "status": "supported",
+  "reason": "The text identifies catastrophic forgetting as an issue and cites literature suggesting multi-task fine-tuning as a mitigation strategy.",
+  "removed": false
+ },
+ {
+  "sub_question": 1,
+  "text": "PostgreSQL with pgvector delivered 471.57 QPS at 99% recall, outperforming the dedicated vector database benchmark of 41.47 QPS.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "aab67713-e735-4828-a65c-d329020237ae",
+    "url": "https://xsypher.hashnode.dev/postgresql-pgvector-vs-dedicated-vector-dbs-when-to-actually-switch-in-production",
+    "title": "PostgreSQL (pgvector) vs. Dedicated Vector DBs: When to Actually Switch in Production",
+    "quote": "Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher)",
+    "context": "| Query Throughput (at 99% Recall) | 471.57 QPS (StreamingDiskANN) | 41.47 QPS | PostgreSQL (11.4x higher) |",
+    "point": "PostgreSQL with pgvector achieved significantly higher query throughput at 99% recall compared to a dedicated vector database."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The quote attributes the 471.57 QPS result to StreamingDiskANN, not PostgreSQL.",
+  "removed": true
+ },
+ {
+  "sub_question": 3,
+  "text": "Attention calibration methods that modify a model's internal attention mechanism (e.g., via LoRA or QLoRA) aim to flatten the positional bias curve and reduce LITM effects.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "62115f55-e3eb-4987-9a4f-7d811e4945a8",
+    "url": "https://inferensys.com/glossary/answer-engine-architecture/answer-synthesis-and-summarization/lost-in-the-middle-mitigation",
+    "title": "Lost-in-the-Middle Mitigation: Definition & Techniques | Inference Systems",
+    "quote": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+    "context": "A parameter-efficient approach that modifies a model's internal attention mechanism to flatten its positional bias curve.",
+    "point": "Attention calibration via fine-tuning using LoRA or QLoRA modifies attention mechanisms to reduce positional bias."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided quote does not mention LoRA or QLoRA as examples of the described attention calibration methods.",
+  "removed": true
+ },
+ {
+  "sub_question": 5,
+  "text": "Hybrid approaches that combine multiple chunk sizes or dynamically assemble context can mitigate the precision\u2013context trade\u2011off of static chunking.",
+  "evidence": [
+   {
+    "sub_question": 5,
+    "source_id": "5de53d60-ca64-479e-bf79-705a2cb8fea7",
+    "url": "https://arxiv.org/abs/2607.24767",
+    "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+    "quote": "Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision\u2013context trade-off observed in static chunking schemes.",
+    "context": "These results point to several promising avenues for future research. One particularly compelling direction is the further exploration of agentic or adaptive chunking, where the chunks are dynamically segmented based on document structure, query intent, or retrieval feedback. Such systems could adjust chunk granularity at indexing time or retrieval time, selecting smaller chunks for fact-based queries and larger, more contextual segments for reasoning-heavy prompts. Additionally, hybrid approaches that combine multiple chunk sizes or assemble context dynamically from atomic units may further mitigate the precision\u2013context trade-off observed in static chunking schemes.",
+    "point": "Hybrid methods combining multiple chunk sizes can help mitigate the trade-off between precision and context."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote uses 'may' which indicates possibility, whereas the claim states it as a fact.",
+  "removed": true
+ },
+ {
+  "sub_question": 1,
+  "text": "Chunk size is the number of tokens in each text segment that an AI agent processes.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "90580732-31ab-410d-9ddd-704311507be9",
+    "url": "https://memoryforagents.com/glossary/chunk-size",
+    "title": "Chunk Size - Definition for AI Agents | Memory for Agents",
+    "quote": "Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores",
+    "context": "Selecting an appropriate chunk size involves balancing multiple competing concerns. Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores and may exceed the input limits of some embedding models.",
+    "point": "Smaller chunks offer granular retrieval but lack context, whereas larger chunks preserve relationships but risk diluting relevance scores with noise."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided quotes discuss chunk sizes but do not explicitly define what a chunk size is.",
+  "removed": true
+ },
+ {
+  "sub_question": 4,
+  "text": "Multi-agent systems require sophisticated mechanisms for sharing, integrating, and managing information across agents.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "9c3ddc0e-592a-48d1-a8b4-3424adbb480e",
+    "url": "https://arxiv.org/abs/2402.03578",
+    "title": "LLM Multi-Agent Systems: Challenges and Open Problems",
+    "quote": "While the memory in a single-LLM agent system primarily focuses on internal data management and utilization, a multi-agent system requires agents to work collaboratively to complete some tasks, necessitating the individual memory capabilities of each agent as well as a sophisticated mechanism for sharing, integrating, and managing information across agents",
+    "context": "The memory in single-LLM agent systems refers to the agent\u2019s ability to record, manage, and utilize data, such as past historical queries and some external data sources, to help inference and enhance decision-making and reasoning (Yao et al., 2023; Park et al., 2023; Li and Qiu, 2023; Wang et al., 2023; Guo et al., 2023). While the memory in a single-LLM agent system primarily focuses on internal data management and utilization, a multi-agent system requires agents to work collaboratively to complete some tasks, necessitating the individual memory capabilities of each agent as well as a sophisticated mechanism for sharing, integrating, and managing information across agents, thus poses challenges to memory and information retrieval.",
+    "point": "Single-agent memory focuses on internal data use, whereas multi-agent memory requires sophisticated mechanisms for sharing and integrating information across agents."
+   }
+  ],
+  "status": "supported",
+  "reason": "The provided text explicitly states that multi-agent systems necessitate a sophisticated mechanism for sharing, integrating, and managing information across agents.",
+  "removed": false
+ },
+ {
+  "sub_question": 1,
+  "text": "Chain-of-thought prompting can influence a model's internal decision process.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "7adcb1f9-f6a1-46c2-9f0b-24e0fb3fa4a1",
+    "url": "https://arxiv.org/abs/2503.08679",
+    "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+    "quote": "recent research highlights a significant limitation: the CoT traces generated by models are not always faithful to the internal reasoning processes that produce their final answers",
+    "context": "Despite these advances, recent research highlights a significant limitation: the CoT traces generated by models are not always faithful to the internal reasoning processes that produce their final answers (Lyu et al., 2023; Turpin et al., 2023; Lanham et al., 2023). Faithfulness in this context refers to the extent to which the steps articulated in the reasoning chain correspond to the actual reasoning mechanisms employed by the model (Lyu et al., 2023; Jacovi and Goldberg, 2020). Since internal reasoning mechanisms are difficult to interpret directly, unfaithfulness is typically detected through behavioral inconsistencies: when models produce different reasoning strategies for supporting the sa",
+    "point": "Chain-of-thought traces are not always faithful to the model's actual internal reasoning processes."
+   }
+  ],
+  "status": "not_supported",
+  "reason": "The provided quote discusses unfaithfulness of CoT traces to internal processes, but it does not state that CoT prompting influences the internal decision process itself.",
+  "removed": true
+ },
+ {
+  "sub_question": 3,
+  "text": "A single reranking pass over 100 candidates with a cross\u2011encoder takes 100\u2013500\u202fms on a T4 GPU.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "1bef623e-95b3-4c60-89bc-d227b2529e8a",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU.",
+    "context": "Requires O(N) forward passes for N candidate documents, as each query-document pair must be processed from scratch. A single reranking pass over 100 candidates with a model like BGE-Reranker-v2-m3 can take 100-500ms on a T4 GPU. This matters for high-throughput, user-facing applications where latency budgets are under 200ms, making pure cross-encoder architectures unsuitable for first-pass retrieval.",
+    "point": "Cross-encoders require substantial GPU resources and take hundreds of milliseconds for reranking candidate subsets."
+   }
+  ],
+  "status": "partial",
+  "reason": "The claim specifies a 'cross-encoder' while the quote specifies a 'model like BGE-Reranker-v2-m3', making the claim a generalization.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "Fine\u2011tuning is preferred for domain\u2011specific tasks that need deep specialised knowledge, while Retrieval\u2011Augmented Generation (RAG) is preferred for open\u2011domain or real\u2011time information needs.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "1554920c-e1ec-4e2a-829b-6ab44ca660c3",
+    "url": "https://www.linkedin.com/pulse/rag-vs-fine-tuning-choosing-right-strategy-ai-meshlabs-epcdc",
+    "title": "RAG vs. Fine-Tuning - Choosing the Right Strategy",
+    "quote": "Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+    "context": "Accuracy and Relevance: Fine-tuning typically provides superior performance for domain-specific tasks where deep understanding of specialised knowledge is required. RAG excels in scenarios requiring access to current information or when dealing with multiple domains.",
+    "point": "Fine-tuning excels at specialized domain tasks, whereas RAG is superior for open-domain or real-time information needs."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote directly supports both parts of the comparison regarding fine-tuning and RAG.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Semantic chunking preserves topical coherence by grouping text based on embedding similarity rather than arbitrary token counts.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "217b2f4a-1d3a-4480-bf31-3bc3985862c9",
+    "url": "https://inferensys.com/differences/context-engineering-and-retrieval-ranking-platforms/document-parsing-and-chunking-strategies/semantic-chunking-vs-fixed-size-chunking-rag-strategy",
+    "title": "Semantic Chunking vs Fixed-Size Chunking: RAG Strategy | Inference Systems",
+    "quote": "Semantic chunking excels at preserving topical coherence because it dynamically groups text based on embedding similarity rather than arbitrary character counts.",
+    "context": "# Semantic Chunking vs Fixed-Size Chunking: RAG Strategy\n## When to Choose Each Strategy\n### Fixed-Size Chunking for RAG\nVerdict: Choose semantic chunking when retrieval quality and citation accuracy matter. Choose fixed-size for prototyping or when ingestion speed is the bottleneck. [...] \n## Verdict: Which Chunking Strategy Should You Choose?\nSemantic chunking excels at preserving topical coherence because it dynamically groups text based on embedding similarity rather than arbitrary character counts. For example, a benchmark on the `ms_marco` dataset showed that semantic chunking improved recall@5 by up to 12% for multi-paragraph legal documents compared to a fixed-size baseline. [...] If your priority is maximizing context relevance for complex, multi-hop reasoning tasks\u2014such as legal contract analysis or medical research\u2014choose semantic chunking. The added token cost of the splitting model is justified by the reduction in hallucination from fragmented context. However, if you prioritize ingestion speed, predictable costs, and a simpler debugging surface for high-throughput document firehoses, fixed-size chunking remains the robust, production-safe default.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "RAGAS measures generation quality using metrics like faithfulness and answer relevance.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "b189fc93-496f-4003-81d6-ea198f30fa83",
+    "url": "https://inferensys.com/glossary/retrieval-augmented-generation-architectures/retrieval-evaluation-metrics/ragas",
+    "title": "RAGAS: Framework for Evaluating RAG Pipelines | Inference Systems",
+    "quote": "Its key metrics evaluate ... generation quality (e.g., faithfulness, answer relevance)...",
+    "context": "# RAGAS\n## What Is RAGAS?\nRAGAS provides a suite of metrics to quantitatively assess the quality of a RAG system's core components without requiring human-written ground truth answers. Its key metrics evaluate retrieval quality (e.g., context precision, context recall), generation quality (e.g., faithfulness, answer relevance), and overall system performance. By calculating scores based on the query, retrieved context, and generated answer, RAGAS enables data-driven iteration and benchmarking during RAG development. [...] \n## How RAGAS Evaluation Works\nKey metrics include Faithfulness, which measures factual consistency with the source; Answer Relevance, assessing how well the output addresses the query; and Context Precision/Recall, evaluating the quality of the retrieved information itself. By generating these scores, RAGAS provides actionable diagnostics for improving retrieval, generation, or overall pipeline integration. [...] \n## RAGAS Metrics vs. Traditional IR Metrics\n| Metric / Feature | RAGAS Framework | Traditional IR Metrics | Primary Use Case |\n|---|---|---|---|\n| Evaluation Scope | End-to-end RAG pipeline (Retrieval + Generation) | Retrieval component only | RAGAS: Holistic system quality. IR: Component performance. |\n| Core Focus | Answer quality, factual consistency, and context utility | Document relevance and ranking accuracy | RAGAS: Generation faithfulness. IR: Retrieval precision/recall. |",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "LLM judges are not yet reliable enough to replace human evaluation in high\u2011stakes domains such as healthcare.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "cbe07129-ce4f-4b6f-ae61-be48588cd4fc",
+    "url": "https://originshq.com/feeds/llm-as-a-judge-vs-human-evaluation",
+    "title": "LLM-as-a-Judge vs Human Evaluation (2026)",
+    "quote": "Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases",
+    "context": "| Best for | Regression runs, prompt and model comparisons, nightly monitoring | Setting the standard, safety, legal or clinical review, disputed cases |",
+    "point": "Human evaluation remains necessary for high-stakes areas like safety and legal or clinical review, while LLM judges are better suited for routine monitoring and comparisons."
+   },
+   {
+    "sub_question": 4,
+    "source_id": "c87c320d-e86b-4978-8f25-a334f21ccdd4",
+    "url": "https://arxiv.org/abs/2606.15029",
+    "title": "Metric Match: A Subset Selection Approach to Evaluating LLM Judge Reliability",
+    "quote": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels.",
+    "context": "To responsibly deploy LLM judges in high-stakes domains such as healthcare [30], it is necessary to evaluate the reliability of LLM-generated annotations with respect to human labels. Specifically, this evaluation serves as a signal to practitioners on whether the LLM judge can reliably replace a costly human annotator. LLM judge reliability [7, 31, 17] is often measured using statistical measures in the inter-rater reliability literature [43, 29] and standard correlation coefficients [44, 26]. However, a key challenge is that these metrics require human annotations in order to calculate the associated reliability score for the target LLM-judge system, creating a bottleneck",
+    "point": "Deploying LLM judges in sensitive domains requires verifying their reliability against human standards."
+   }
+  ],
+  "status": "partial",
+  "reason": "The text suggests evaluation is necessary to see if LLM judges can reliably replace humans, but it does not definitively conclude that they are currently not reliable enough to do so.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "Because LoRA freezes the base model, no gradients or optimizer states are needed for most parameters.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+    "url": "https://leanlm.ai/blog/lora-adapters",
+    "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+    "quote": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients",
+    "context": "By contrast, LoRA freezes the entire base model. Because base weights receive no gradient updates, they require zero optimizer states and zero gradients:",
+    "point": "Freezing the base model eliminates the need for gradients and optimizer states on those parameters."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quotes confirm that because the base model is frozen and receives no gradients, it requires no optimizer states or gradients.",
+  "removed": false
+ },
+ {
+  "sub_question": 3,
+  "text": "Activation-based probes can monitor answer changes more effectively than written reasoning.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "9e51d1ec-23c3-48fa-8a26-aaa2263be0a0",
+    "url": "https://www.ryanhan.ai/compare/interpretability-vs-cot-monitoring",
+    "title": "Interpretability vs Chain-of-thought monitoring: the difference",
+    "quote": "in a forecasting study probes on internal activations tracked changes in the answers far better than the written reasoning did.",
+    "context": "Labs use both, and the sources disagree on which to lean on. Chain-of-thought monitoring depends on the notes saying what drove the step. Studies report notes that go silent about a cue, and in a forecasting study probes on internal activations tracked changes in the answers far better than the written reasoning did. But Anthropic researchers in one review still trusted written reasoning most, because readings of internals leave more room for interpretation. OpenAI treats chain of thought as its primary bet and adds activation-based monitors beside it. [1][2][3][4]",
+    "point": "Probes on internal activations can track answer changes better than written reasoning."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote notes that in a single study, probes tracked answer changes better than written reasoning, but it does not claim they do so more effectively in all cases.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "Cross-encoders achieve higher retrieval accuracy, improving nDCG@10 by 10\u201315 points over bi-encoders on the BEIR benchmark.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+    "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+    "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote states that cross-encoders 'can' improve performance by that margin, which is narrower than the claim that they 'achieve' this improvement as a general rule.",
+  "removed": true
+ },
+ {
+  "sub_question": 1,
+  "text": "Single-agent LLMs struggle with multi-step reasoning and become bottlenecks as demand increases.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "227e1604-ead4-43ba-95c6-943b8fc3135b",
+    "url": "https://mgx.dev/insights/single-agent-vs-multi-agent-systems-tradeoffs-applications-and-future-trends/6aecb13d07844838891b8ba52a911cca",
+    "title": "Single-Agent vs. Multi-Agent Systems: Tradeoffs, Applications, and Future Trends",
+    "quote": "Single-Agent Systems face limited scalability as tasks grow or demands increase, struggling to adapt as requirements expand . Their performance and accuracy can deteriorate significantly as tasks become more complex",
+    "context": "Single-Agent Systems face limited scalability as tasks grow or demands increase, struggling to adapt as requirements expand . Their performance and accuracy can deteriorate significantly as tasks become more complex 8.",
+    "point": "Single-agent systems face limited scalability and declining performance and accuracy as tasks grow more complex."
+   },
+   {
+    "sub_question": 1,
+    "source_id": "e35e2a61-447c-4602-8510-f2156c1dd81b",
+    "url": "https://learn.ryzlabs.com/llm-development/multi-agent-llms-vs-single-agent-llms-which-to-choose-for-your-business",
+    "title": "Multi-Agent LLMs vs. Single-Agent LLMs: Which to Choose for Your Business? | Ryz Labs Learn",
+    "quote": "As demand increases, a single agent can become a bottleneck.\n- Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+    "context": "- Scalability Constraints: As demand increases, a single agent can become a bottleneck.\n- Context Limitations: Struggles with complex queries that require multi-step reasoning.",
+    "point": "Single-agent LLMs struggle with multi-step reasoning and become bottlenecks under high demand."
+   }
+  ],
+  "status": "supported",
+  "reason": "The provided quotes directly confirm that single agents struggle with multi-step reasoning and become bottlenecks as demand increases.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "When the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps, directly reducing inter\u2011token latency.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "660da4fa-46d2-40d7-9249-63404f5b0b03",
+    "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-decode-heavy-llm-inference-with-speculative-decoding-on-aws-trainium-and-vllm#Comments",
+    "title": "Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM | Artificial Intelligence",
+    "quote": "When the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.",
+    "context": "# Accelerating decode-heavy LLM inference with speculative decoding on AWS Trainium and vLLM\n## What is speculative decoding?\nWhen the target model accepts the draft tokens, they are committed without incurring the full cost of sequential decode steps. The primary parameter you control is `num_speculative_tokens`, which sets how many tokens the draft model proposes at once. Increasing this value lets you skip more serial decode steps per verification pass, directly reducing inter-token latency when acceptance rates are high.\n\nThe performance gain comes from two effects. [...] First, speculative decoding reduces the number of target-model decode steps, which lowers the number of KV-cache memory round trips. (The KV cache stores previously computed key and value tensors so the model does not recompute attention for past tokens. Each decode step reads the full cache from memory, making decode memory-bandwidth-bound.) Second, speculative decoding improves hardware utilization during decoding. [...] In standard autoregressive decoding, each decode step produces only a single new token: the accelerator launches expensive matrix-multiply kernels to produce just one token of work, leaving the processing-element engine largely underutilized. During verification, the target model instead processes n tokens at once, amortizing memory access and turning a sequence of small, inefficient single-token computations into a more compute-dense workload.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Faithfulness measures factual consistency between the generated answer and the retrieved context.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "30f52bcd-1805-4b10-99ce-2ae8042d6191",
+    "url": "https://www.articsledge.com/post/retrieval-augmented-generation-assessment-system-ragas",
+    "title": "What is RAGAS (Retrieval-Augmented Generation Assessment System)? Complete RAG Evaluation Framework Guide",
+    "quote": "What it measures: Whether the generated answer is factually grounded in the retrieved context.",
+    "context": "# What is RAGAS (Retrieval-Augmented Generation Assessment System)?\n## TL;DR\nfour core metrics: faithfulness, answer relevancy, context precision, and context recall.\n- Backed by a\nY Combinator Winter 2024 company and has 4,000+ GitHub stars with 80+ contributors.\n- Offers both\nreference-free evaluation (no ground truth needed for most metrics) and synthetic test data generation. [...] RAGAS (Retrieval-Augmented Generation Assessment) is an open-source evaluation framework that measures how well RAG systems retrieve and generate accurate answers. It uses LLM-based metrics\u2014faithfulness, answer relevancy, context precision, and context recall\u2014to evaluate retrieval quality and response accuracy without requiring extensive human annotations. First published in September 2023, RAGAS has become the standard for RAG evaluation. [...] \n## Core Metrics Explained\nRAGAS measures RAG systems using multiple metrics that assess different failure modes. Think of them as diagnostic tests.\n\n### 1. Faithfulness\n\nWhat it measures: Whether the generated answer is factually grounded in the retrieved context. A faithfulness score of 1.0 means every claim in the answer can be supported by the retrieved documents. A score of 0.5 means half the claims are unsupported.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 5,
+  "text": "LLM\u2011based (agentic) chunking introduces higher computational cost and latency compared to rule\u2011based or semantic methods.",
+  "evidence": [
+   {
+    "sub_question": 5,
+    "source_id": "80e72edc-17f2-46fc-835e-ce10a2e575f3",
+    "url": "https://www.unsiloed.ai/blog/chunking-strategy-rag-systems-technical-implementation-guide",
+    "title": "Chunking Strategy for RAG Systems (May 2026)",
+    "quote": "The tradeoff is cost and latency. Every chunking decision requires an LLM call, making agentic chunking slower and more expensive than rule-based or semantic methods.",
+    "context": "The tradeoff is cost and latency. Every chunking decision requires an LLM call, making agentic chunking slower and more expensive than rule-based or semantic methods.",
+    "point": "LLM-based or agentic chunking introduces high computational cost and latency limitations."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote directly confirms that agentic chunking is more expensive and slower due to LLM calls.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "When resources and cost are not constraints, long\u2011context prompting can outperform RAG on average across benchmark tasks.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "88cc20af-f09f-4555-953d-7d4c41c89f77",
+    "url": "https://acta.ai/blogs/long-context-vs-rag-when-retrieval-still-wins",
+    "title": "Long Context vs RAG: When Retrieval Still Wins",
+    "quote": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks.",
+    "context": "Research backs this up when cost isn't a constraint. A 2024 study by Li et al. (EMNLP 2024), Retrieval Augmented Generation or Long-Context LLMs?, found that when resourced sufficiently, long-context prompting consistently beat RAG on average across their benchmarks. \"When resourced sufficiently\" is doing a lot of work in that sentence, though.",
+    "point": "Research shows that when resources are sufficient and cost is not a constraint, long-context prompting can consistently outperform RAG across benchmarks."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote confirms that a study found long-context prompting outperformed RAG on benchmarks when resources were not a constraint.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "LoRA reduces fine\u2011tuning cost by training only small low\u2011rank adapter matrices instead of the full model weights.",
+  "evidence": [
+   {
+    "sub_question": 1,
+    "source_id": "6dfb567e-3b4b-4349-be07-7e7d9bdaba99",
+    "url": "https://inferensys.com/glossary/context-engineering-and-prompt-architecture/instruction-tuning-methodologies/lora-low-rank-adaptation",
+    "title": "LoRA (Low-Rank Adaptation) - Definition & How It Works | Inference Systems",
+    "quote": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (\u0394W) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices.",
+    "context": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning (PEFT) method that approximates the weight update matrix (\u0394W) for a pre-trained neural network layer by decomposing it into the product of two smaller, trainable low-rank matrices. Instead of updating all parameters of the original model, LoRA injects these trainable adapter matrices (A and B) in parallel with the frozen pre-trained weights (W). During fine-tuning, only the low-rank matrices are optimized, and the adapted output for a layer becomes: h = Wx + BAx, where x is the input. This approach leverages the low-rank intrinsic dimensionality hypothesis, which suggests that weight updates during adaptation have a low \"intrinsic rank,\" allowing them to be represented ef",
+    "point": "LoRA approximates weight updates using a product of two smaller trainable low-rank matrices."
+   },
+   {
+    "sub_question": 2,
+    "source_id": "cc0c24aa-8eb4-47dc-80e7-b241bfa79cda",
+    "url": "https://leanlm.ai/blog/lora-adapters",
+    "title": "LoRA vs Full Fine-Tuning: Cost, Speed and Quality (2026)",
+    "quote": "By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost.",
+    "context": "The cost reason to avoid fine-tuning LLMs used to be real: training a 70B parameter model required a rack of H100s and weeks of compute budget. LoRA changed that. By training only a small set of adapter weights instead of the full model, LoRA makes fine-tuning accessible at a fraction of the original cost. It also opens a path to replacing expensive frontier API calls with a purpose-built model that costs 50\u2013200\u00d7 less per token at inference time.",
+    "point": "LoRA lowers costs by training a small set of adapter weights rather than the entire model."
+   }
+  ],
+  "status": "supported",
+  "reason": "The provided text explicitly states that LoRA reduces fine-tuning cost by training adapter matrices instead of full model weights.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Cross-encoders can improve nDCG@10 by 10\u201315 points over bi-encoders on the BEIR benchmark.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "6fe7f507-21d5-43d3-a32b-738dee59d633",
+    "url": "https://inferensys.com/differences/graphrag-vs-vector-rag-architectures/re-ranking-and-scoring-models/cross-encoder-vs-bi-encoder-for-reranking",
+    "title": "Cross-Encoder vs Bi-Encoder for Reranking Guide | Inference Systems",
+    "quote": "For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline.",
+    "context": "Cross-encoders excel at precision because they process the query and document jointly through full cross-attention. This allows the model to capture nuanced semantic relationships that bi-encoders miss. For example, on the BEIR benchmark, a cross-encoder reranker can improve nDCG@10 by 10-15 points over a bi-encoder baseline. However, this comes at a steep computational cost: scoring 1,000 candidates requires 1,000 forward passes, making it impractical for first-pass retrieval over millions of documents.",
+    "point": "Cross-encoders improve nDCG@10 by 10-15 points over bi-encoders on the BEIR benchmark."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote directly confirms the improvement range on the specified benchmark.",
+  "removed": false
+ },
+ {
+  "sub_question": 2,
+  "text": "Google Scholar, IEEE Xplore, and arXiv were identified as major research repositories searched for RAG literature around 3\u202fMarch\u202f2026.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "7487de90-525c-4b13-8c45-66cd63dfc8de",
+    "url": "https://arxiv.org/abs/2610.11893",
+    "title": "A Security Meta-Model for Retrieval-Augmented Generation Systems",
+    "quote": "We searched three sources: Google Scholar, IEEE Xplore, and arXiv.",
+    "context": "Search strategy. We searched three sources: Google Scholar, IEEE Xplore, and arXiv. We executed six keyword queries on arXiv (title search, Computer Science categories, cross-listed papers included) over January 2020\u2013February 2026: \u201cRAG attack,\u201d \u201cRAG poisoning,\u201d \u201cRAG privacy,\u201d \u201cRAG security,\u201d \u201cprompt injection AND RAG,\u201d and \u201cRAG membership inference.\u201d These queries returned 67 results before deduplication (31, 11, 10, 10, 3, and 2 respectively); all security-relevant results date from 2024 onward. Complementary searches on IEEE Xplore and Google Scholar captured published work",
+    "point": "The research paper on RAG security searched Google Scholar, IEEE Xplore, and arXiv for its literature review."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote confirms these three repositories were searched, but does not state the search date was March 3, 2026.",
+  "removed": true
+ },
+ {
+  "sub_question": 3,
+  "text": "Fine\u2011tuned facts can become outdated when underlying data changes; this can be mitigated by moving facts to retrieval and keeping model weights for behavior only.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "fd85afd2-e0f0-4d32-9357-1b63d15f04a9",
+    "url": "https://gorkemsari.github.io/ai-systems-architecture/en/model-strategy/lifecycle-and-adaptation/prompting-rag-finetuning",
+    "title": "Prompting vs. RAG vs. Fine-Tuning: A Decision Framework | AI Systems Architecture Handbook",
+    "quote": "Fine-tuned facts go stale | Facts in training data change | Fluent outdated answers | Eval slice of facts changed since training; source-citation rate | Move facts to retrieval; keep weights for behavior only |",
+    "context": "| Fine-tuned facts go stale | Facts in training data change | Fluent outdated answers | Eval slice of facts changed since training; source-citation rate | Move facts to retrieval; keep weights for behavior only |",
+    "point": "Fine-tuned facts can become outdated when underlying data changes, which can be mitigated by moving facts to retrieval and using weights only for behavior."
+   }
+  ],
+  "status": "supported",
+  "reason": "The quote explicitly supports that fine-tuned facts go stale and suggests moving facts to retrieval while keeping weights for behavior.",
+  "removed": false
+ },
+ {
+  "sub_question": 3,
+  "text": "Chain\u2011of\u2011thought relies on parametric knowledge in a single inference pass, whereas ReAct can retrieve real\u2011time information via external tools.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "dbb089c6-689a-4705-a741-32d5ae51a86a",
+    "url": "https://sitharaj88.github.io/agentic-ai-hub/patterns/react",
+    "title": "ReAct Pattern \u2014 Design Pattern | Agentic AI Hub",
+    "quote": "External data access | None \u2014 relies on parametric knowledge | Yes \u2014 retrieves real-time information |",
+    "context": "| External data access | None \u2014 relies on parametric knowledge | Yes \u2014 retrieves real-time information |",
+    "point": "Compares pure chain-of-thought relying on parametric knowledge against ReAct retrieving real-time information."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote confirms chain-of-thought relies on parametric knowledge and ReAct retrieves real-time information, but it does not specify single versus multiple inference passes.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "The study concludes that emergent abilities of LLMs are not truly emergent but stem from in\u2011context learning, model memory, and linguistic knowledge.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "5463b208-f076-4de5-9ce0-9360b1840892",
+    "url": "https://www.marktechpost.com/2024/08/23/unraveling-the-nature-of-emergent-abilities-in-large-language-models-the-role-of-in-context-learning-and-model-memory",
+    "title": "Unraveling the Nature of Emergent Abilities in Large Language Models: The Role of In-Context Learning and Model Memory - MarkTechPost",
+    "quote": "In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge.",
+    "context": "LLMs, with their many parameters and large training datasets, often exhibit unexpected skills known as \u201cemergent abilities.\u201d However, these abilities are often confused with skills gained through different prompting methods, such as in-context learning, where models learn from examples. The research, supported by over 1000 experiments, shows that these abilities are not truly emergent but rather stem from a mix of in-context learning, memory, and language knowledge rather than being innate. [...] Pre-trained language models (PLMs) excel at learning language rules but struggle with real-world language use, which requires more complex understanding. LLMs, being larger versions of PLMs, demonstrate better performance on tasks without specific training, suggesting they have emergent abilities. However, the study argues that successful task performance through techniques like in-context learning and instruction-tuning does not mean the model has an inherent ability. [...] In conclusion, this study finds that the so-called emergent abilities of large language models (LLMs) are not truly emergent but rather stem primarily from in-context learning (ICL), model memory, and linguistic knowledge. Through extensive experimentation, the authors demonstrate that LLM performance is often predictable based on smaller models or falls below baseline, challenging the notion of robust emergent abilities.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 4,
+  "text": "If the draft model assigns zero probability to tokens the target model deems plausible, those tokens never appear in the output, causing mode collapse on rare tokens.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+    "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+    "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+    "quote": "When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.",
+    "context": "This is a known issue. The IBM research blog on speculative decoding documents this exact failure: \"When the draft model assigns zero probability to tokens the target model considers plausible, those tokens never appear in the output.\"",
+    "point": "Mode collapse on rare tokens can occur if the draft model assigns zero probability to them."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote confirms the lack of appearance of those tokens, but it does not mention 'mode collapse' as the result.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "Human\u2011in\u2011the\u2011loop approval should be required for high\u2011impact or irreversible actions.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "7062c2d3-d67a-49d5-a418-562a7ea4d003",
+    "url": "https://prompttrace.airedlab.com/blog/what-is-prompt-injection",
+    "title": "What Is Prompt Injection? Definition, Examples & How to Defend Against It",
+    "quote": "Human-in-the-loop: Require human approval for high-risk actions like sending emails, making purchases, or modifying data.",
+    "context": "# What Is Prompt Injection? Definition, Examples & How to Defend Against It\n## How to defend against prompt injection\n* Input validation and sanitization: Filter or flag suspicious patterns in user input before they reach the model.\n* Instruction hierarchy: Use model features that give system prompts higher priority than user messages (though this is not foolproof).\n* Least privilege: Limit the tools and data the LLM can access, so even a successful injection has limited impact. [...] \n* Output filtering: Validate model outputs before they reach the user or trigger actions.\n* Human-in-the-loop: Require human approval for high-risk actions like sending emails, making purchases, or modifying data.\n* Monitoring and logging: Record privacy-aware security telemetry and retain sensitive prompt content only when necessary and permitted.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 3,
+  "text": "A multi-agent system can consume three to five times more input tokens than a single-agent approach due to inter\u2011agent communication and context passing.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "3ec053c3-e228-4ff5-8316-d6f7565eec85",
+    "url": "https://inferensys.com/differences/token-aware-finops-and-ai-cost-management/agentic-workflow-cost-tracking/multi-agent-orchestration-cost-vs-single-agent-task-cost-complexity-tax",
+    "title": "Multi-Agent vs Single-Agent Cost: Complexity Tax Explained | Inference Systems",
+    "quote": "For a standard market research task, a multi-agent system can consume 3-5x more input tokens than a single-agent approach due to inter-agent communication, context passing, and redundant system prompts.",
+    "context": "Multi-agent orchestration excels at handling complex, multi-faceted tasks by dividing labor among specialized agents, each optimized for a specific sub-task. This mirrors a microservices architecture, where a Router agent delegates work to Researcher, Writer, and Critic agents. However, this architectural elegance comes with a 'complexity tax.' For a standard market research task, a multi-agent system can consume 3-5x more input tokens than a single-agent approach due to inter-agent communication, context passing, and redundant system prompts. A LangGraph workflow with three specialized agents might burn 15,000 tokens for a task a single, well-prompted GPT-4o instance completes with 4,000 tokens.",
+    "point": "Multi-agent systems consume 3 to 5 times more input tokens than single-agent approaches due to communication and context overhead."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote specifies that this range applies to a standard market research task, making the claim's generalization to any multi-agent system partial.",
+  "removed": true
+ },
+ {
+  "sub_question": 2,
+  "text": "Debugging multi-agent LLM systems is particularly difficult because failures arise from long, branching interaction traces and isolating errors to a single step or agent is often ill\u2011posed.",
+  "evidence": [
+   {
+    "sub_question": 2,
+    "source_id": "680da8e2-6fd2-42ee-9064-ce2b392c392b",
+    "url": "https://arxiv.org/abs/2512.06749",
+    "title": "DoVer: Intervention-Driven Auto Debugging for LLM Multi-Agent Systems",
+    "quote": "Large language model (LLM)\u2013based multi-agent systems are challenging to debug because failures often arise from long, branching interaction traces.",
+    "context": "Large language model (LLM)\u2013based multi-agent systems are challenging to debug because failures often arise from long, branching interaction traces. The prevailing practice is to leverage LLMs for log-based failure localization, attributing errors to a specific agent and step. However, this paradigm has two key limitations: (i) log-only debugging lacks validation, producing untested hypotheses, and (ii) single-step or single-agent attribution is often ill-posed, as we find that multiple distinct interventions can independently repair the failed task. To address the first limitation, we introduce DoVer, an intervention-driven debugging frame",
+    "point": "Debugging LLM-based multi-agent systems is particularly difficult due to long and branching interaction traces that can cause failures."
+   },
+   {
+    "sub_question": 2,
+    "source_id": "680da8e2-6fd2-42ee-9064-ce2b392c392b",
+    "url": "https://arxiv.org/abs/2512.06749",
+    "title": "DoVer: Intervention-Driven Auto Debugging for LLM Multi-Agent Systems",
+    "quote": "single-step or single-agent attribution is often ill-posed, as we find that multiple distinct interventions can independently repair the failed task.",
+    "context": "Large language model (LLM)\u2013based multi-agent systems are challenging to debug because failures often arise from long, branching interaction traces. The prevailing practice is to leverage LLMs for log-based failure localization, attributing errors to a specific agent and step. However, this paradigm has two key limitations: (i) log-only debugging lacks validation, producing untested hypotheses, and (ii) single-step or single-agent attribution is often ill-posed, as we find that multiple distinct interventions can independently repair the failed task. To address the first limitation, we introduce DoVer, an intervention-driven debugging framework, which augments hypothesis generation with active verification through targeted interventions (e.g., editing messages, altering plans). For the second limitation, rather than evaluating on attribution accuracy, we focus on measuring whether the system resolves the failure or makes quantifiable progress toward task success, reflecting a more outcome-oriented view of debugging. Within the Magnetic-One",
+    "point": "Isolating errors to a single step or agent in multi-agent systems is often difficult because multiple different interventions can fix the issue."
+   }
+  ],
+  "status": "supported",
+  "reason": "The provided quotes explicitly state that failures in multi-agent systems arise from long, branching interaction traces and that single-agent/step attribution is ill-posed.",
+  "removed": false
+ },
+ {
+  "sub_question": 4,
+  "text": "Speculative decoding can reduce the frequency of hedging phrases, introducing an assertiveness bias in the generated text.",
+  "evidence": [
+   {
+    "sub_question": 4,
+    "source_id": "d82943a7-42b6-4ee3-b3d2-5445202bc27f",
+    "url": "https://sivaro.in/articles/does-speculative-decoding-reduce-accuracy-a-practitioners",
+    "title": "Does Speculative Decoding Reduce Accuracy? A Practitioner's Guide",
+    "quote": "speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model.",
+    "context": "The draft model generates confidently. The target model mostly agrees. Over long sequences, the output becomes more certain than the target model would produce on its own. We tested this empirically in March 2026: speculative decoded outputs had 23% fewer hedging phrases (\"I think\", \"possibly\", \"might\") compared to standard decoding of the same target model. [...] For some applications (code generation, fact retrieval), this is fine. For customer-facing content with uncertainty, it's a real problem. The arXiv paper on disparate impacts showed this affects specific groups differently \u2014 outputs for technical queries were more accurate while outputs for subjective queries became overconfident.",
+    "point": "Speculative decoding introduces an assertiveness bias, reducing hedging phrases in the generated output."
+   }
+  ],
+  "status": "partial",
+  "reason": "The quote supports the findings about reduced hedging phrases and resultant overconfidence, but the claim generalizes this to an 'assertiveness bias' which is not explicitly stated as a defined bias in the text.",
+  "removed": true
+ },
+ {
+  "sub_question": 0,
+  "text": "Cross\u2011encoders are 100\u00d7 slower per pair than bi\u2011encoders but deliver 5\u201110\u00d7 better accuracy, so they are used only in the second\u2011stage rerank.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "d00cf4d8-6330-4d38-9da9-dd76f561ee15",
+    "url": "https://www.kunwar.page/chapter/062-reranking-with-cross-encoders",
+    "title": "Chapter 62: Reranking with cross-encoders \u2014 The Holy Grail",
+    "quote": "Cross-encoders are 100\u00d7 slower per pair because they re-encode the full (query, document) text on every comparison \u2014 but they\u2019re 5-10\u00d7 more accurate.",
+    "context": "# Reranking with cross-encoders\n## 62.1 The retrieve-then-rerank pattern\nThe reason for the two stages: bi-encoders are fast but imprecise; cross-encoders are slow but precise. Bi-encoders can search a million-document corpus in milliseconds because each document is encoded once and stored as a vector. Cross-encoders are 100\u00d7 slower per pair because they re-encode the full (query, document) text on every comparison \u2014 but they\u2019re 5-10\u00d7 more accurate. [...] You can\u2019t use cross-encoders as the primary retriever (too slow). You can\u2019t rely solely on bi-encoders (not precise enough at the top of the ranking). The two-stage pattern uses each tool where it shines: bi-encoder filters the haystack, cross-encoder picks the best from the filtered set.\n\nThe math: a 1M-document corpus retrieved in 5 ms with a bi-encoder, then 100 candidates reranked in 100 ms with a cross-encoder = 105 ms total. Better quality than either alone, with manageable latency. [...] \n## 62.2 Cross-encoder mechanics\nCompare to a bi-encoder: a bi-encoder encodes the query and document independently, producing two vectors that are compared by dot product. There\u2019s no token-level interaction; each side is summarized into a single vector before any comparison happens. The bi-encoder is much faster (you can pre-compute the document vectors) but loses information.",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Multi-agent deployments consume more input tokens and overall resources than comparable single-agent approaches.",
+  "evidence": [
+   {
+    "sub_question": 3,
+    "source_id": "3ec053c3-e228-4ff5-8316-d6f7565eec85",
+    "url": "https://inferensys.com/differences/token-aware-finops-and-ai-cost-management/agentic-workflow-cost-tracking/multi-agent-orchestration-cost-vs-single-agent-task-cost-complexity-tax",
+    "title": "Multi-Agent vs Single-Agent Cost: Complexity Tax Explained | Inference Systems",
+    "quote": "For a standard market research task, a multi-agent system can consume 3-5x more input tokens than a single-agent approach due to inter-agent communication, context passing, and redundant system prompts.",
+    "context": "Multi-agent orchestration excels at handling complex, multi-faceted tasks by dividing labor among specialized agents, each optimized for a specific sub-task. This mirrors a microservices architecture, where a Router agent delegates work to Researcher, Writer, and Critic agents. However, this architectural elegance comes with a 'complexity tax.' For a standard market research task, a multi-agent system can consume 3-5x more input tokens than a single-agent approach due to inter-agent communication, context passing, and redundant system prompts. A LangGraph workflow with three specialized agents might burn 15,000 tokens for a task a single, well-prompted GPT-4o instance completes with 4,000 tokens.",
+    "point": "Multi-agent systems consume 3 to 5 times more input tokens than single-agent approaches due to communication and context overhead."
+   },
+   {
+    "sub_question": 3,
+    "source_id": "3ec053c3-e228-4ff5-8316-d6f7565eec85",
+    "url": "https://inferensys.com/differences/token-aware-finops-and-ai-cost-management/agentic-workflow-cost-tracking/multi-agent-orchestration-cost-vs-single-agent-task-cost-complexity-tax",
+    "title": "Multi-Agent vs Single-Agent Cost: Complexity Tax Explained | Inference Systems",
+    "quote": "A LangGraph workflow with three specialized agents might burn 15,000 tokens for a task a single, well-prompted GPT-4o instance completes with 4,000 tokens.",
+    "context": "ex, multi-faceted tasks by dividing labor among specialized agents, each optimized for a specific sub-task. This mirrors a microservices architecture, where a Router agent delegates work to Researcher, Writer, and Critic agents. However, this architectural elegance comes with a 'complexity tax.' For a standard market research task, a multi-agent system can consume 3-5x more input tokens than a single-agent approach due to inter-agent communication, context passing, and redundant system prompts. A LangGraph workflow with three specialized agents might burn 15,000 tokens for a task a single, well-prompted GPT-4o instance completes with 4,000 tokens.",
+    "point": "Specific token consumption comparison shows a multi-agent workflow using 15,000 tokens compared to 4,000 for a single agent."
+   },
+   {
+    "sub_question": 3,
+    "source_id": "4686f81a-88dd-4b70-b3eb-65ebca6ce3e1",
+    "url": "https://arxiv.org/abs/2606.12950",
+    "title": "Maestro: Workload-Aware Cross-Cluster Scheduling for LLM-based Multi-Agent Systems",
+    "quote": "Each user query spawns an iterative pipeline of LLM calls, greatly amplifying resource consumption compared to single-turn queries.",
+    "context": "Large Language Model based Multi-Agent Systems (LLM-MAS) have emerged as a powerful paradigm for tackling complex tasks by breaking them into collaborative workflows of specialized LLM-powered agents. However, deploying such multi-agent workloads at scale poses significant system challenges. Each user query spawns an iterative pipeline of LLM calls, greatly amplifying resource consumption compared to single-turn queries. In resource-constrained cloud settings, these workflows face non-deterministic and input-dependent costs at decode stage, heavy-tailed multi-model requirements with memory fragmentation and over-provisioning, and cross-cluster scheduling trade-offs. We present Maestro, a workload-aware scheduling system designed for LLM-MAS serving under strict GPU budgets. Maestro explicitly leverages agent semantics and roles: it predicts the output length and memory usage of each stage and uses this predicti",
+    "point": "Multi-agent systems amplify resource consumption because queries spawn iterative pipelines of multiple LLM calls."
+   }
+  ],
+  "status": "supported",
+  "reason": "The text directly provides examples and explanations of how multi-agent systems consume more tokens and resources than single-agent counterparts.",
+  "removed": false
+ },
+ {
+  "sub_question": 0,
+  "text": "Debugging and tracing are more straightforward in single\u2011agent setups, while multi\u2011agent systems make debugging harder due to distributed traces and emergent behavior.",
+  "evidence": [
+   {
+    "sub_question": 0,
+    "source_id": "32ec3015-c936-4246-bbfa-70ba4e0f535c",
+    "url": "https://thinking.inc/en/blue-ocean/comparisons/single-agent-vs-multi-agent",
+    "title": "Single-Agent vs Multi-Agent AI Systems (2026)",
+    "quote": "Debugging difficulty | Straightforward (single trace) | Hard (distributed traces, emergent behavior)",
+    "context": "# Single-Agent vs Multi-Agent Systems: When Does Adding Agents Actually Help?\n## Quick Comparison\n| Dimension | Single-Agent | Multi-Agent |\n|---|---|---|\n| Best for | Focused tasks, clear workflows | Complex tasks requiring specialization |\n| Complexity | Low | High (coordination overhead) |\n| Latency | Lower (no inter-agent communication) | Higher (agent handoffs add latency) |\n| Cost per task | Lower (fewer LLM calls) | 2-5x higher (multiple agents reasoning) |\n| Debugging difficulty | Straightforward (single trace) | Hard (distributed traces, emergent behavior) | [...] \n## Single-Agent Systems: Strengths and Limitations\n### What Single-Agent Systems Do Well\n- Lower latency and cost: One agent making one sequence of LLM calls is inherently faster and cheaper than multiple agents communicating. For a customer support agent resolving tickets, single-agent responses typically return in a few seconds, while multi-agent equivalents handling the same tickets take materially longer because of inter-agent communication. Anthropic\u2019s guidance on building effective agents makes a similar point about favoring the simplest architecture that works. \\[Source: [...] \n## When to Use Single-Agent vs Multi-Agent\n### Use a single agent when:\n- Latency is critical: Customer-facing applications where response time matters \u2014 chatbots, copilots, real-time assistants \u2014 benefit from single-agent simplicity. Each additional agent adds 2-5 seconds of latency from inter-agent communication.\n- Your tea",
+    "point": ""
+   }
+  ],
+  "status": "unverified",
+  "reason": null,
+  "removed": false
+ }
+]

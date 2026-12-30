@@ -1,0 +1,194 @@
+{
+ "question_id": "conflict-5",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Experienced developers took 19% longer to complete coding tasks when using popular AI assistants.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "01cea2a6-92a5-44b9-8c4a-1fc091b91955",
+     "url": "https://anarsolutions.com/why-ai-coding-tools-may-hurt-your-productivity-and-what-you-can-do",
+     "title": "Why AI Coding Tools May Hurt Your Productivity and What you can do?",
+     "quote": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster.",
+     "context": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster. This gap highlights a widespread “perception vs. reality” paradox: while 88% of GitHub Copilot users say they feel more productive, objective measurements can tell a different story.",
+     "point": "Experienced developers took 19% longer to complete coding tasks with AI assistants despite feeling faster."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that a study by METR found experienced developers took 19% longer to complete coding tasks when using popular AI assistants.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Experienced developers took 19% longer to complete coding tasks with AI assistants.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "01cea2a6-92a5-44b9-8c4a-1fc091b91955",
+     "url": "https://anarsolutions.com/why-ai-coding-tools-may-hurt-your-productivity-and-what-you-can-do",
+     "title": "Why AI Coding Tools May Hurt Your Productivity and What you can do?",
+     "quote": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster.",
+     "context": "A pivotal study by METR in 2025 revealed that experienced developers took 19% longer to complete coding tasks when using popular AI assistants, despite believing they were about 20% faster. This gap highlights a widespread “perception vs. reality” paradox: while 88% of GitHub Copilot users say they feel more productive, objective measurements can tell a different story.",
+     "point": "Experienced developers took 19% longer to complete coding tasks with AI assistants despite feeling faster."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote supports the claim that experienced developers took 19% longer to complete coding tasks with AI assistants.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "20.7% of experienced developers show high distrust toward AI coding tools.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "d73e03de-dd47-4f67-8cb3-e3618c659601",
+     "url": "https://www.softwareseni.com/why-developer-trust-in-ai-coding-tools-is-declining-despite-rising-adoption",
+     "title": "Why Developer Trust in AI Coding Tools Is Declining Despite Rising Adoption - SoftwareSeni",
+     "quote": "Experienced developers show 20.7% high distrust, while early-career developers are using AI tools daily at 55.5%. The people who’ve been writing code the longest? They’re the most sceptical.",
+     "context": "Experienced developers show 20.7% high distrust, while early-career developers are using AI tools daily at 55.5%. The people who’ve been writing code the longest? They’re the most sceptical.",
+     "point": "Experienced developers show high rates of distrust and are the most skeptical toward AI coding tools."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that experienced developers show 20.7% high distrust toward AI coding tools.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Only 2.6% of experienced developers reported high trust in AI output, while 20% reported high distrust.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "ff73fc9e-c87e-44b5-8a10-6085513dc345",
+     "url": "https://dev.to/ubaidbinwaris/ai-coding-agents-are-making-developers-faster-but-are-they-making-developers-better-7op",
+     "title": "AI Coding Agents Are Making Developers Faster. But Are They Making Developers Better? - DEV Community",
+     "quote": "Among experienced developers, only 2.6% reported \"high trust\" in AI output, while 20% reported \"high distrust.\"",
+     "context": "Among experienced developers, only 2.6% reported \"high trust\" in AI output, while 20% reported \"high distrust.\"",
+     "point": "Very few experienced developers report high trust in AI-generated code, with significantly more reporting high distrust."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms both the percentage of experienced developers who reported high trust and the percentage who reported high distrust.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "AI-powered code generation tools produce longer and more contextually relevant code snippets than rule‑based traditional tools.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5dba2f0b-4502-40a8-8e42-48c58e3d6863",
+     "url": "https://arxiv.org/abs/2305.11248",
+     "title": "Investigating and Designing for Trust in AI-powered Code Generation Tools",
+     "quote": "Compared to traditional code completion tools based on defined rules and documentation, AI-powered code generation tools produce longer and more contextually relevant code snippets by synthesizing new code that might not exist in any code base",
+     "context": "(Brown et al., 2020). For instance, powered by the OpenAI Codex model (Ope, 2021), Copilot is an extension in code editors that can generate code suggestions as ghost text at the user’s cursor location. When using AI code generation tools, users can write comments in natural language and prompt the AI to generate code that they can accept, reject, make edits, and choose from various candidates. The AI can also complete users’ in-progress code within a single line or by completing the function. Compared to traditional code completion tools based on defined rules and documentation, AI-powered code generation tools produce longer and more contextually relevant code snippets by synthesizing new code that might not exist in any code base (Bird et al., 2023). As AI code generation tools introduce a brand new interaction paradigm between developers and AI (Mozannar et al., 2023; Xu et al., 2022), early empirical investigations show that developers struggle to adapt to the new interaction pattern, often having an incomplete mental model of what",
+     "point": "AI tools generate novel, longer snippets compared to rule-based traditional tools."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms the comparison between AI-powered tools and rule-based traditional tools regarding code snippet length and contextual relevance.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "The generative AI mechanism is more opaque and its outputs are harder to anticipate than those of traditional developer support tools.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "5dba2f0b-4502-40a8-8e42-48c58e3d6863",
+     "url": "https://arxiv.org/abs/2305.11248",
+     "title": "Investigating and Designing for Trust in AI-powered Code Generation Tools",
+     "quote": "since the mechanism of generative AI is more opaque and the outputs are more difficult to anticipate than traditional developer support tools, developers must establish an appropriate level of trust with these AI tools and be cautious about the potential risks",
+     "context": "While user trust has long been considered crucial in the design of traditional programming support tools, such as compilers and version control systems (Xiao et al., 2014; Witschey et al., 2015) to ensure software safety (Lipner, 2004; Hasselbring and Reussner, 2006), developers’ trust in AI code generation tools needs even more nuanced and careful consideration (Pearce et al., 2022; Dakhel et al., 2022; Bird et al., 2023) due to the uncertainty introduced by generative AI. For example, since the mechanism of generative AI is more opaque and the outputs are more difficult to anticipate than traditional developer support tools, developers must establish an appropriate level of trust with these AI tools and be cautious about the potential risks (Bird et al., 2023). In particular, Widder et al. conducted an ethnography study in 2021 with developers who use deterministic code generation tools and uncovered 16 factors that affect their trust in the tool (Widder et al., 2021). Given that trust is deeply embedded in contextual factors, the factors identified in prior empirical studies might change for AI-powered code-generation tools as system properties and the social and organizational contexts of usage shift.",
+     "point": "Generative AI introduces more opacity and unpredictability than traditional developer support tools, requiring cautious trust."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly states that the generative AI mechanism is more opaque and its outputs are more difficult to anticipate than those of traditional tools.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "AI coding assistants can generate incorrect solutions about 50% of the time.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "85990cc1-be84-46ee-9669-7ae5b77a5524",
+     "url": "https://en.wikipedia.org/?curid=80362850",
+     "title": "AI-assisted software development",
+     "quote": "the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time)",
+     "context": "According to a report from the German Federal Office for Information Security (September 2024), the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time), and any potential gain in productivity should be weighed against the cost of additional quality control and security measures.[12] The report also states that a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code[12]. The report further states that AI coding assistants create novel vectors for cyberattack as well as a potential for exfiltration of confidential data for model training by the providers of AI coding assistants[1",
+     "point": "AI coding assistants can generate incorrect solutions about half the time and introduce security flaws if not carefully overseen."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided text explicitly states that AI coding assistants can generate incorrect solutions about 50% of the time when used without careful oversight.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Using AI coding assistants without careful oversight can introduce major security vulnerabilities.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "85990cc1-be84-46ee-9669-7ae5b77a5524",
+     "url": "https://en.wikipedia.org/?curid=80362850",
+     "title": "AI-assisted software development",
+     "quote": "the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time)",
+     "context": "According to a report from the German Federal Office for Information Security (September 2024), the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time), and any potential gain in productivity should be weighed against the cost of additional quality control and security measures.[12] The report also states that a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code[12]. The report further states that AI coding assistants create novel vectors for cyberattack as well as a potential for exfiltration of confidential data for model training by the providers of AI coding assistants[1",
+     "point": "AI coding assistants can generate incorrect solutions about half the time and introduce security flaws if not carefully overseen."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote directly confirms that using AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Over‑reliance on AI coding assistants creates a risk that programmers lose the skill to review and evaluate source code.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "85990cc1-be84-46ee-9669-7ae5b77a5524",
+     "url": "https://en.wikipedia.org/?curid=80362850",
+     "title": "AI-assisted software development",
+     "quote": "a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code",
+     "context": "According to a report from the German Federal Office for Information Security (September 2024), the use of AI coding assistants without careful oversight from experienced developers can introduce major security vulnerabilities or generate incorrect solutions (about 50% of the time), and any potential gain in productivity should be weighed against the cost of additional quality control and security measures.[12] The report also states that a programmer relying too much on AI coding assistants runs the risk of losing the skill to review and evaluate source code[12]. The report further states that AI coding assistants create novel vectors for cyberattack as well as a potential for exfiltration of confidential data for model training by the providers of AI coding assistants[12]. According to Deloitte, outputs from AI-assisted software development must be validated through a combination of automated testing, static analysis tools, and human review, creating a governance layer to improve quality and accountability.[13]",
+     "point": "Over-reliance on AI tools creates the risk that programmers will lose their ability to evaluate and review source code."
+    }
+   ],
+   "status": "supported",
+   "reason": "The text directly states that relying too much on AI coding assistants creates the risk of losing the skill to review and evaluate source code.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "AI often delivers syntactically excellent but contextually flawed code, leading to rework and defect introduction in large codebases.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "01cea2a6-92a5-44b9-8c4a-1fc091b91955",
+     "url": "https://anarsolutions.com/why-ai-coding-tools-may-hurt-your-productivity-and-what-you-can-do",
+     "title": "Why AI Coding Tools May Hurt Your Productivity and What you can do?",
+     "quote": "AI often delivers code that’s syntactically excellent but contextually flawed, leading to rework and defect introduction—especially in codebases larger than 50,000 lines.",
+     "context": "AI often delivers code that’s syntactically excellent but contextually flawed, leading to rework and defect introduction—especially in codebases larger than 50,000 lines.",
+     "point": "AI tools frequently produce contextually flawed code that causes defects and requires rework in large codebases."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote fully supports the claim regarding the nature of AI-delivered code and the specific risks in large codebases.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "supported": 10
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 78.5,
+ "tokens": 21337,
+ "cost_usd": 0.015039
+}

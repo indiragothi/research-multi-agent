@@ -1,0 +1,231 @@
+{
+ "question_id": "no_answer-4",
+ "system": "agent",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "Google’s unreleased internal research agents use a 500-token chunk size.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup.",
+     "context": "You may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "point": "Google Cloud's Vertex AI Search sample setup uses a 500-token chunk size."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "c8443fc7-de66-473d-bfed-336a39cfe660",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens.",
+     "context": "The number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens. The documents are processed with the layout parser, and ancestor information (headings) is included with each chunk.",
+     "point": "A sample notebook from Google's engineering samples specifies a 500-token chunk size."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "context": "| Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "point": "Google Cloud's Vertex AI Search sample setup utilizes a 500-token chunk size with layout-based chunking and headings."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The provided text indicates the 500-token chunk size applies to Google Cloud's Vertex AI Search sample setups, not unreleased internal research agents.",
+   "removed": true
+  },
+  {
+   "sub_question": 0,
+   "text": "Google Cloud's Vertex AI Search sample setup uses a 500-token chunk size.",
+   "evidence": [
+    {
+     "sub_question": 1,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup.",
+     "context": "You may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "point": "Google Cloud's Vertex AI Search sample setup uses a 500-token chunk size."
+    },
+    {
+     "sub_question": 2,
+     "source_id": "c8443fc7-de66-473d-bfed-336a39cfe660",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens.",
+     "context": "The number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens. The documents are processed with the layout parser, and ancestor information (headings) is included with each chunk.",
+     "point": "A sample notebook from Google's engineering samples specifies a 500-token chunk size."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "context": "| Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "point": "Google Cloud's Vertex AI Search sample setup utilizes a 500-token chunk size with layout-based chunking and headings."
+    }
+   ],
+   "status": "supported",
+   "reason": "Multiple quotes directly state that Google Cloud's Vertex AI Search uses a 500-token chunk size in its sample setup.",
+   "removed": false
+  },
+  {
+   "sub_question": 1,
+   "text": "Chunk size is the number of tokens in each text segment that an AI agent processes.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "90580732-31ab-410d-9ddd-704311507be9",
+     "url": "https://memoryforagents.com/glossary/chunk-size",
+     "title": "Chunk Size - Definition for AI Agents | Memory for Agents",
+     "quote": "Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores",
+     "context": "Selecting an appropriate chunk size involves balancing multiple competing concerns. Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores and may exceed the input limits of some embedding models.",
+     "point": "Smaller chunks offer granular retrieval but lack context, whereas larger chunks preserve relationships but risk diluting relevance scores with noise."
+    }
+   ],
+   "status": "not_supported",
+   "reason": "The provided quotes discuss chunk sizes but do not explicitly define what a chunk size is.",
+   "removed": true
+  },
+  {
+   "sub_question": 1,
+   "text": "Chunk sizes for AI agents can range from 128‑256 tokens for finer granularity to 512‑1024 tokens for broader context.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "90580732-31ab-410d-9ddd-704311507be9",
+     "url": "https://memoryforagents.com/glossary/chunk-size",
+     "title": "Chunk Size - Definition for AI Agents | Memory for Agents",
+     "quote": "Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores",
+     "context": "Selecting an appropriate chunk size involves balancing multiple competing concerns. Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores and may exceed the input limits of some embedding models.",
+     "point": "Smaller chunks offer granular retrieval but lack context, whereas larger chunks preserve relationships but risk diluting relevance scores with noise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quotes support this range and the corresponding benefits, confirming these are valid examples.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Google Cloud’s Vertex AI Search sample setup creates a data store in chunk mode with a 500-token chunk size.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "c8443fc7-de66-473d-bfed-336a39cfe660",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens.",
+     "context": "The number comes from Google Cloud's Vertex AI Search examples. In a sample notebook from Google's engineering samples, the data store is created in chunk mode with a chunk size of 500 tokens. The documents are processed with the layout parser, and ancestor information (headings) is included with each chunk.",
+     "point": "A sample notebook from Google's engineering samples specifies a 500-token chunk size."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly states that in a sample notebook for Google's Vertex AI Search, the data store is created with a 500-token chunk size.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "Vertex AI Search (sample setup) utilizes a 500-token chunk size with layout‑based chunking and headings.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "context": "| Vertex AI Search (sample setup) | 500 tokens | Layout-based chunking with headings added |",
+     "point": "Google Cloud's Vertex AI Search sample setup utilizes a 500-token chunk size with layout-based chunking and headings."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote confirms that the Vertex AI Search sample setup uses 500 tokens with layout-based chunking and headings.",
+   "removed": false
+  },
+  {
+   "sub_question": 2,
+   "text": "The Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with a 256-token overlap.",
+   "evidence": [
+    {
+     "sub_question": 2,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "context": "You may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "point": "Vertex AI RAG Engine recommends 1,024 tokens with 256 overlap."
+    },
+    {
+     "sub_question": 1,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "context": "You may have heard of a \"500-token rule.\" Google Cloud's Vertex AI Search (often called Google Agent Search or Google Cloud Agent Search) uses a 500-token chunk size in its sample setup. But it is not a strict rule. It is a starting point. Other Google tools use different defaults. For example, the Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap.",
+     "point": "The Vertex AI RAG Engine recommends a chunk size of 1,024 tokens with 256 tokens of overlap."
+    },
+    {
+     "sub_question": 3,
+     "source_id": "f0796e01-e1f9-432d-bfc8-ea9df254b9d5",
+     "url": "https://rejoicehub.com/blogs/chunk-content-for-ai-search",
+     "title": "How to Chunk Content for AI Search: Is 500 Tokens a Rule?",
+     "quote": "Vertex AI RAG Engine (recommended defaults) | 1,024 tokens, 256 overlap | Fixed-length chunking |",
+     "context": "| Vertex AI RAG Engine (recommended defaults) | 1,024 tokens, 256 overlap | Fixed-length chunking |",
+     "point": "The Vertex AI RAG Engine recommends a larger fixed-length chunk size of 1,024 tokens with a 256-token overlap."
+    }
+   ],
+   "status": "supported",
+   "reason": "The provided quotes explicitly state that the Vertex AI RAG Engine recommends 1,024 tokens with 256 tokens of overlap.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Smaller chunks (e.g., 128‑256 tokens) provide more granular retrieval but may lack sufficient context to be independently meaningful.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "90580732-31ab-410d-9ddd-704311507be9",
+     "url": "https://memoryforagents.com/glossary/chunk-size",
+     "title": "Chunk Size - Definition for AI Agents | Memory for Agents",
+     "quote": "Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores",
+     "context": "Selecting an appropriate chunk size involves balancing multiple competing concerns. Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores and may exceed the input limits of some embedding models.",
+     "point": "Smaller chunks offer granular retrieval but lack context, whereas larger chunks preserve relationships but risk diluting relevance scores with noise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote explicitly confirms both the granularity and the potential lack of context for smaller chunk sizes.",
+   "removed": false
+  },
+  {
+   "sub_question": 3,
+   "text": "Larger chunks (e.g., 512‑1024 tokens) preserve more context and relationships within the text but may include irrelevant information that dilutes relevance scores.",
+   "evidence": [
+    {
+     "sub_question": 3,
+     "source_id": "90580732-31ab-410d-9ddd-704311507be9",
+     "url": "https://memoryforagents.com/glossary/chunk-size",
+     "title": "Chunk Size - Definition for AI Agents | Memory for Agents",
+     "quote": "Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores",
+     "context": "Selecting an appropriate chunk size involves balancing multiple competing concerns. Smaller chunks (e.g., 128-256 tokens) provide more granular retrieval and can surface very specific information, but may lack sufficient context to be independently meaningful. Larger chunks (e.g., 512-1024 tokens) preserve more context and relationships within the text, but may include irrelevant information that dilutes relevance scores and may exceed the input limits of some embedding models.",
+     "point": "Smaller chunks offer granular retrieval but lack context, whereas larger chunks preserve relationships but risk diluting relevance scores with noise."
+    }
+   ],
+   "status": "supported",
+   "reason": "The quote accurately reflects the benefits and potential drawbacks of larger chunk sizes as described in the text.",
+   "removed": false
+  }
+ ],
+ "first_check": {
+  "not_supported": 2,
+  "supported": 6
+ },
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 83.4,
+ "tokens": 24237,
+ "cost_usd": 0.015407
+}

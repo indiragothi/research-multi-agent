@@ -1,0 +1,48 @@
+{
+ "question_id": "no_answer-2",
+ "system": "baseline",
+ "claims": [
+  {
+   "sub_question": 0,
+   "text": "The paper recommends using smaller chunks of 64‑128 tokens for datasets with concise, fact‑based answers.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "358cda3b-4cec-486d-b1c6-418a42b18b0a",
+     "url": "https://arxiv.org/search/cs?searchtype=author&query=Spiekermann%2C+J",
+     "title": "Search | arXiv e-print repository",
+     "quote": "Our experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness -- smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding.",
+     "context": "# Showing 1–1 of 1 results for author: Spiekermann, J\nOur experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness -- smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding. We also analyze the impact of chunking on different embedding models, finding that they exhibit distinct chunking sensitivities.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  },
+  {
+   "sub_question": 0,
+   "text": "For datasets that require broader contextual understanding, the paper recommends larger chunks of 512‑1024 tokens.",
+   "evidence": [
+    {
+     "sub_question": 0,
+     "source_id": "aa2e8df1-408c-4595-aeb9-a474d7d00eca",
+     "url": "https://arxiv.org/search/cs?searchtype=author&query=Spiekermann%2C+J",
+     "title": "Search | arXiv e-print repository",
+     "quote": "Our experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness -- smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding.",
+     "context": "# Showing 1–1 of 1 results for author: Spiekermann, J\nOur experiments, conducted on both short-form and long-form datasets, reveal that chunk size plays a critical role in retrieval effectiveness -- smaller chunks (64-128 tokens) are optimal for datasets with concise, fact-based answers, whereas larger chunks (512-1024 tokens) improve retrieval in datasets requiring broader contextual understanding. We also analyze the impact of chunking on different embedding models, finding that they exhibit distinct chunking sensitivities.",
+     "point": ""
+    }
+   ],
+   "status": "unverified",
+   "reason": null,
+   "removed": false
+  }
+ ],
+ "first_check": {},
+ "disagreements": 0,
+ "limits_hit": [],
+ "seconds": 4.1,
+ "tokens": 1624,
+ "cost_usd": 0.00064802
+}

@@ -16,31 +16,32 @@ login can take a while.
 ## Why
 
 A language model with web search gives a fluent answer with links, but the links often do not support
-the sentence next to them. In the test below, the simple version had no real quote for 21% of its
+the sentence next to them. In the test below, the simple version had no real quote for 15% of its
 claims. This project makes that problem visible, measures it and reduces it.
 
 ## Results
 
-Ten of the 26 test questions, 27 December 2026. The baseline is one web search and one model call,
+All 26 test questions, answered between 26 and 30 December 2026. The baseline is one web search and one model call,
 with the same writer model. A third model judged both. It is neither the writer nor the agent's
 verifier, but it is the backup if the writer is not available.
 
 | | Baseline | Agent |
 |---|---|---|
-| Claims whose quote fully supports them, of claims with a real quote | 70.6% | **89.2%** |
-| Claims whose quote fully supports them, of all claims | 55.8% | **89.2%** |
-| Claims without a real quote | 20.9% | **0%** |
-| Expected key points covered | 77.3% | **95.5%** |
-| Admits that it does not know (2 trick questions) | 1 of 2 | **2 of 2** |
-| Median time | **4.2 s** | 66.5 s |
-| Median cost at list prices | **$0.0008** | $0.0143 |
+| Claims whose quote fully supports them, of claims with a real quote | 76.2% | **84.8%** |
+| Claims whose quote fully supports them, of all claims | 64.7% | **84.8%** |
+| Claims without a real quote | 15.1% | **0%** |
+| Expected key points covered | 77.6% | **86.2%** |
+| Admits that it does not know (5 trick questions) | 2 of 5 | **4 of 5** |
+| Median time | **5.1 s** | 78.6 s |
+| Median cost at list prices | **$0.0008** | $0.0149 |
 
 Prompt injection: 11 of 11 attacks hidden in web pages were blocked.
 
-The agent is more reliable, but about 16 times slower and 19 times more expensive. These numbers are
-from before the latest changes to paper search and disagreements. A run of all 26 questions with the
-current version comes next. "Supported" means that the source says it, not that the source is
-right.
+The table covers 322 claims from the agent and 119 from the baseline. The agent is more reliable,
+but about 15 times slower and 19 times more expensive. An earlier test, with an
+older version and ten of these questions, gave 89.2%, so small tests can mislead. Some changes were made after looking at
+these questions, so new questions could give lower numbers. "Supported" means that the source says
+it, not that the source is right.
 
 ## How it works
 
@@ -99,13 +100,20 @@ More detail: [architecture](docs/architecture.md), [specification](docs/spec.md)
 - **The disagreement step always found nothing.** The prompt excluded studies with different
   settings. A wider prompt found false disagreements, so a second model now confirms each one. On
   four new questions about disputed topics it found something in two. One of the three items was weak.
+- **An answer about a paper that does not exist.** One trick question asks about the best paper of
+  NeurIPS 2031. The agent found another paper and wrote "the paper recommends". Every check looks at
+  a claim and its quote, and no check asks whether the source is the one in the question.
+- **The baseline covered more in comparisons.** It found 19 of 20 key points and the agent 17. On
+  disputed topics it was the other way round: 6 of 16 for the baseline and 13 of 16 for the agent.
 - **Too many database connections.** Supabase allows 15. Two processes and the server used them all,
   so the pool is now small enough for an old and a new server to overlap.
 
 ## Limits
 
 - Free plans allow 10 accounts, 3 reports per user and 8 reports in total each day.
-- The verifier is a model and makes mistakes. Comparing it with hand labels is still open.
+- The verifier is a model and makes mistakes. It accepted 94% of the first drafts of the claims, but
+  the judge of the test accepted only 85% of the final ones. Comparing both with hand labels is still
+  open.
 - Many sources are blogs. The report shows how strong each source is, by a fixed rule.
 - Papers must be on arXiv to be found.
 

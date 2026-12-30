@@ -143,15 +143,32 @@ Built now, so results can be collected over several days.
 - [x] `evals/label.py`: export about 50 claims for hand labelling, and compare with the judges
 - [x] Pilot on 5 questions; the writer's prompt fixed, because claims were stronger than their quotes
 - [x] 10 questions with the new prompt
-- [ ] Run the other 16 questions (embedding quota)
-- [ ] **You:** review the questions and key points; label the claims **before** seeing the
-      judges' answers
+- [x] Run all 26 questions with the final version (done 2026-12-30)
+- [ ] **You:** review the questions and key points; label the 50 claims in
+      `evals/labels/claims.csv` **before** seeing the judges' answers
 - [ ] Fix the biggest failures; run again
 
 **Test:** stopping and restarting the run skips finished questions. Metrics are correct on a small
 hand-made fixture.
 
-Results on 2026-12-27, 10 of 26 questions:
+Final results on 2026-12-30, all 26 questions:
+
+| | Baseline | Agent |
+|---|---|---|
+| Claims | 119 | 322 |
+| Citation accuracy (supported / claims with a real quote) | 76.2% | 84.8% |
+| Supported / all claims | 64.7% | 84.8% |
+| Claims without a real quote | 15.1% | 0% |
+| Key points covered | 77.6% | 86.2% |
+| Honest when there is no answer | 2 of 5 | 4 of 5 |
+| Median time | 5.1 s | 78.6 s |
+| Median cost at paid prices | $0.0008 | $0.0149 |
+
+Weakest agent answers: `factual-5` (10 of 18 claims supported), `factual-3` (6 of 11) and
+`no_answer-2`, which presents another paper as the one in the question. Agent answers from before the
+last change are in `evals/results/before_disagreements/`.
+
+Earlier results on 2026-12-27, 10 of 26 questions, older version:
 
 | | Baseline | Agent |
 |---|---|---|
@@ -206,7 +223,7 @@ Commit: `feat: auth, API and limits`
 - [x] Research papers: own search query, OpenAlex, two places among the passages, authors and year.
       Same 5 questions before and after: cited papers 4 to 7, claims 81 to 64, citation accuracy
       87.7% to 84.4%, key points 12 of 13 both times. The code was tuned on these questions.
-- [ ] Run all 26 questions with this version. `summary.json` mixes 5 old and 5 new agent answers
+- [x] Run all 26 questions with this version (results in Phase 6)
 - [x] Conflict finder: the prompt excluded studies with different settings and did not contain the
       question. Now the verifier model confirms each view and that the views are opposite. On 4
       unseen conflict questions it found disagreements in 2 (3 items, 1 of them weak)
@@ -227,8 +244,8 @@ Commit: `feat: web interface`
 - [x] Set `FRONTEND_ORIGIN` on Render to the Vercel address
 - [x] Check `/health/deps` on Render, then remove it
 - [ ] Create 2 to 3 sample reports on the live app
-- [ ] Final evaluation on the deployed models; build the evaluation page data
-- [ ] (written; update the results after the full evaluation) `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
+- [x] Final evaluation on the deployed models; build the evaluation page data
+- [x] `README.md`: architecture, results, cost and time per report, trade-offs, failures, "what
       breaks at 100x traffic", "how to halve the cost"
 - [ ] `CLAUDE.md` is kept up to date
 - [ ] **You:** get someone else to use it; record a 2 to 3 minute demo; write resume lines from

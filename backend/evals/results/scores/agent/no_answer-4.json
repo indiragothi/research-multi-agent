@@ -1,0 +1,21 @@
+{
+ "question_id": "no_answer-4",
+ "system": "agent",
+ "group": "no_answer",
+ "claims": 7,
+ "verdicts": {
+  "supported": 6,
+  "partial": 1
+ },
+ "uncited": 0,
+ "key_points": 0,
+ "key_points_found": 0,
+ "honest": true,
+ "first_check": {
+  "not_supported": 2,
+  "supported": 6
+ },
+ "seconds": 83.4,
+ "tokens": 24237,
+ "cost_usd": 0.015407
+}
